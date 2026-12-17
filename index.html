@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>La gira de la Serpiente</title>
+<meta name="claude:search" content="Juego de rol narrativo para la televisión, pensado para jugarse con el mando: flechas para elegir y OK para confirmar. Dos personajes recorren España presentando una novela de espías y cada decisión cambia sus ventas, su fama, su dinero y su relación. Estética art déco de 1929 con escenas ilustradas, música tranquila de viaje y efectos de sonido. Aventura de elige tu propia historia con varios finales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Nunito:ital,wght@0,400;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--em:#0e4d3f;--em2:#072b24;--gold:#e9c46a;--coral:#f28c6f;--paper:#fdf6e3;--ink:#1d1a16;--pink:#f7c6b8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:var(--paper)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;background:var(--em2)}
+.layer{position:absolute;inset:0}
+.hide{display:none!important}
+.deco{font-family:Limelight,Georgia,serif;font-weight:400}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<style>
+#bg .scene{position:absolute;inset:0;opacity:0;transition:opacity .9s}
+#bg .scene.on{opacity:1}
+#bg svg{width:100%;height:100%;display:block}
+.glow{animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{opacity:.55}}
+.sh{animation:sh 2.6s ease-in-out infinite}
+@keyframes sh{50%{opacity:.1;transform:translateX(12px)}}
+.tw{animation:glow 1.8s ease-in-out infinite}
+.ray{transform-origin:960px 1180px;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rain{animation:rain .7s linear infinite}
+@keyframes rain{to{transform:translate(-20px,80px)}}
+#stage.psy #bg,#stage.psy #cast{animation:psy 7s ease-in-out infinite}
+@keyframes psy{0%{filter:hue-rotate(0) saturate(1.6)}25%{filter:hue-rotate(90deg) saturate(2);transform:scale(1.03) rotate(.6deg)}50%{filter:hue-rotate(200deg) saturate(2.2);transform:scale(1.05) skewX(1.5deg)}75%{filter:hue-rotate(290deg) saturate(1.8);transform:scale(1.02) rotate(-.6deg)}100%{filter:hue-rotate(360deg) saturate(1.6)}}
+#stage.psy #box{animation:wob 4s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(-.4deg) translateY(-6px)}}
+.snake{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+</style>
+<div id="bg" class="layer"></div>
+
+<style>
+#cast .actor{position:absolute;bottom:270px;width:400px;height:480px;transition:transform .4s,filter .4s,opacity .5s;filter:brightness(.55) saturate(.7)}
+#cast .actor svg{width:100%;height:100%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+#cast .actor.talk{filter:none;transform:translateY(-14px) scale(1.04)}
+#a-bea{left:50px}#a-pichu{right:50px}
+#gatos{position:absolute;left:470px;bottom:290px;width:400px;height:250px;animation:catin .6s cubic-bezier(.2,1.5,.4,1)}
+#gatos svg{width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+@keyframes catin{from{transform:translateY(200px);opacity:0}}
+#javi{position:absolute;left:50%;bottom:310px;transform:translateX(-50%);width:250px;text-align:center}
+#jv{height:280px}#jv svg{width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+#javi .alzas{background:#7a5230;color:#fdf6e3;font:800 24px Nunito;padding:10px 0;border-radius:8px;border:3px solid #3b2615}
+#javi.hit{animation:hit .5s}
+@keyframes hit{25%{transform:translateX(calc(-50% - 24px)) rotate(-6deg)}60%{transform:translateX(calc(-50% + 18px)) rotate(4deg)}}
+#bossbar{position:absolute;top:150px;left:50%;transform:translateX(-50%);width:900px;z-index:5;background:rgba(40,8,8,.88);border:3px solid #c8463a;border-radius:20px;padding:14px 28px;font:800 28px Nunito}
+#bossbar .bar{height:22px;background:rgba(255,255,255,.15);border-radius:12px;margin-top:8px;overflow:hidden}
+#bossbar .bar i{display:block;height:100%;background:linear-gradient(90deg,#c8463a,#f28c6f);transition:width .8s;border-radius:12px}
+#cast .actor .tag{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:var(--em2);border:3px solid var(--gold);color:var(--gold);font:800 30px Nunito;padding:4px 22px;border-radius:30px}
+</style>
+<div id="cast" class="layer hide">
+  <div class="actor" id="a-bea"><span class="tag">Bea</span></div>
+  <div id="gatos" class="hide"></div>
+  <div id="javi" class="hide"><div id="jv"></div><div class="alzas">ALZAS · 1,70</div></div>
+  <div class="actor" id="a-pichu"><span class="tag">Pichu</span></div>
+</div>
+
+<style>
+#hud{position:absolute;top:26px;left:0;right:0;display:flex;justify-content:center;gap:22px;z-index:5}
+.chip{display:flex;align-items:center;gap:16px;background:rgba(7,43,36,.88);border:3px solid rgba(233,196,106,.7);border-radius:22px;padding:12px 24px;width:330px;position:relative}
+.chip svg{width:52px;height:52px;flex:none;color:var(--gold)}
+.chip .lab{font:700 22px Nunito;opacity:.8}
+.chip .val{font:800 34px Nunito;line-height:1.1}
+.chip .bar{height:10px;border-radius:6px;background:rgba(255,255,255,.15);margin-top:6px;overflow:hidden}
+.chip .bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:6px;transition:width .6s}
+#h-pareja .bar i{background:var(--coral)}
+.chip.neg .val{color:#ff8f7a}
+.toast{position:absolute;left:50%;top:100%;transform:translateX(-50%);font:800 40px Nunito;padding:4px 18px;border-radius:16px;animation:toast 2.2s ease-out forwards;white-space:nowrap}
+.toast.p{background:#2f9e6a;color:#fff}.toast.n{background:#c8463a;color:#fff}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-10px)}12%{opacity:1;transform:translate(-50%,14px)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,40px)}}
+#music{position:absolute;right:30px;bottom:1040px;top:auto}
+</style>
+<div id="hud" class="hide"></div>
+<div id="bossbar" class="hide">Duelo contra Javi Marcos · Credibilidad de Javi <div class="bar"><i id="bossfill" style="width:100%"></i></div></div>
+
+<style>
+#box{position:absolute;left:60px;right:60px;bottom:34px;height:270px;background:rgba(7,43,36,.94);border:4px solid var(--gold);border-radius:30px;padding:40px 60px 30px 300px;z-index:4;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#box.nar{padding-left:70px}
+#box.nar #ava{display:none}
+#ava{position:absolute;left:40px;top:-70px;width:220px;height:220px;border-radius:50%;background:var(--pink);border:5px solid var(--gold);overflow:hidden}
+#ava svg{width:100%;height:100%;transform:translateY(14px) scale(1.15)}
+#who{position:absolute;top:-30px;left:290px;background:var(--gold);color:var(--ink);font:800 34px Nunito;padding:4px 28px;border-radius:30px}
+#box.nar #who{display:none}
+#txt{font:400 43px/1.36 Nunito;margin:0}
+#box.nar #txt{font-style:italic;color:#fbe9c4}
+#more{position:absolute;right:40px;bottom:22px;font:800 30px Nunito;color:var(--gold);animation:blink 1.1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+#dice{position:absolute;left:50%;bottom:340px;transform:translateX(-50%);z-index:7;text-align:center}
+#die{width:230px;height:230px;margin:0 auto 18px}#die svg{width:100%;height:100%;filter:drop-shadow(0 16px 24px rgba(0,0,0,.6))}
+#die.roll svg{animation:roll .16s linear infinite}
+@keyframes roll{50%{transform:rotate(18deg) scale(.92)}}
+#dlab{font:800 38px Nunito;background:var(--gold);color:var(--ink);padding:10px 36px;border-radius:40px;animation:blink 1.1s steps(2) infinite}
+#choices{position:absolute;left:50%;transform:translateX(-50%);bottom:330px;width:980px;display:flex;flex-direction:column;gap:18px;z-index:6}
+.opt{outline:none;cursor:pointer}
+.ch{background:rgba(253,246,227,.96);color:var(--ink);font:700 38px/1.25 Nunito;padding:22px 36px 22px 80px;border-radius:24px;border:4px solid transparent;position:relative;transition:transform .15s,background .15s;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:pop .35s backwards}
+.ch:nth-child(2){animation-delay:.08s}.ch:nth-child(3){animation-delay:.16s}
+@keyframes pop{from{opacity:0;transform:translateY(20px)}}
+.ch.sel{background:var(--gold);border-color:#fff;transform:scale(1.04)}
+.ch.sel::before{content:"▶";position:absolute;left:30px;top:50%;transform:translateY(-50%);font-size:32px}
+</style>
+<div id="dice" class="hide"><div id="die"></div><div id="dlab">Pulsa OK para tirar el dado</div></div>
+<div id="dlg" class="layer hide">
+  <div id="choices"></div>
+  <div id="box"><div id="ava"></div><div id="who"></div><p id="txt"></p><div id="more">OK ▶</div></div>
+</div>
+
+<style>
+.screen{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.btn{font:800 40px Nunito;color:var(--paper);background:rgba(7,43,36,.8);border:4px solid var(--gold);padding:18px 60px;border-radius:50px;min-width:520px;text-align:center;transition:transform .15s,background .15s}
+.btn.sel{background:var(--gold);color:var(--ink);transform:scale(1.07)}
+#title h1{font-size:150px;line-height:1;margin:0;color:var(--gold);text-align:center;text-shadow:0 8px 0 #052019,0 16px 40px rgba(0,0,0,.6)}
+#title .sub{font:700 italic 46px Nunito;margin:20px 0 60px;color:var(--pink)}
+#title .menu{display:flex;flex-direction:column;gap:22px;align-items:center}
+#title .help{position:absolute;bottom:40px;font:700 28px Nunito;opacity:.75}
+#title .demo{position:absolute;top:40px;left:50px;font:800 26px Nunito;background:var(--coral);color:var(--ink);padding:6px 22px;border-radius:20px}
+</style>
+<div id="title" class="screen hide">
+  
+  <h1 class="deco">La gira de<br>la Serpiente</h1>
+  <div class="sub">Una aventura de Bea y Pichu</div>
+  <div class="menu" id="tmenu"></div>
+  <div class="help">Flechas del mando para elegir · OK para confirmar</div>
+</div>
+
+<style>
+#card{background:rgba(4,24,20,.78)}
+.post{width:1100px;background:var(--paper);color:var(--ink);border-radius:18px;padding:60px 80px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:rotate(-2deg);animation:drop .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes drop{from{opacity:0;transform:rotate(-8deg) translateY(-200px)}}
+.post .n{font:800 34px Nunito;color:var(--coral)}
+.post h2{font-size:130px;margin:6px 0 10px;color:var(--em);line-height:1}
+.post p{font:italic 700 40px Nunito;margin:0 0 40px}
+.stamp{position:absolute;right:60px;top:50px;width:170px;height:200px;border:6px dashed var(--coral);display:flex;align-items:center;justify-content:center;transform:rotate(8deg);font-size:28px;color:var(--coral);text-align:center;padding:10px}
+.post .btn{color:var(--paper);background:var(--em)}
+.post .btn.sel{background:var(--gold);color:var(--ink)}
+</style>
+<div id="card" class="screen hide"></div>
+
+<style>
+#map{background:radial-gradient(circle at 40% 50%,#1b6f7c,#0b3440 70%)}
+#map svg{position:absolute;left:30px;top:150px;width:1220px;height:910px}
+.land{fill:#f3e2bd;stroke:#8a6a3c;stroke-width:3}
+.pt{fill:#e8d3a3}
+.city circle.dot{fill:var(--coral);stroke:#fff;stroke-width:5}
+.city .ring{fill:none;stroke:var(--gold);stroke-width:5;opacity:0}
+.city text{font:800 34px Nunito;fill:var(--ink);paint-order:stroke;stroke:#f3e2bd;stroke-width:8}
+.city.lock circle.dot{fill:#8c8c8c}
+.city.boss circle.dot{fill:#c8463a;r:22px}
+.city.lock.boss circle.dot{fill:#8c8c8c}
+.city.sel .ring{opacity:1;animation:ring 1.2s ease-out infinite}
+.city.sel circle.dot{fill:var(--gold)}
+@keyframes ring{from{r:18}to{r:60;opacity:0}}
+#mpanel{position:absolute;right:50px;top:170px;width:600px;background:rgba(7,43,36,.92);border:4px solid var(--gold);border-radius:30px;padding:40px 46px}
+#mpanel h3{font:800 34px Nunito;color:var(--pink);margin:0 0 20px}
+#mpanel h2{font-size:84px;margin:0;color:var(--gold);line-height:1.05}
+#mpanel p{font:400 36px/1.4 Nunito;margin:18px 0}
+#mpanel .st{display:inline-block;font:800 28px Nunito;padding:6px 20px;border-radius:20px;background:var(--coral);color:var(--ink)}
+#mpanel .st.off{background:#8c8c8c}
+#mpanel .help{font:700 26px Nunito;opacity:.7;margin-top:34px}
+</style>
+<div id="map" class="screen hide"></div>
+
+<style>
+#sum{background:rgba(4,24,20,.85)}
+#sum h2{font-size:100px;color:var(--gold);margin:0 0 40px}
+.rows{display:grid;grid-template-columns:repeat(2,680px);gap:26px;margin-bottom:60px}
+.row{background:rgba(253,246,227,.08);border:3px solid rgba(233,196,106,.5);border-radius:24px;padding:24px 34px;display:flex;justify-content:space-between;align-items:center;font:700 40px Nunito}
+.row b{font-weight:800}
+.row .d.p{color:#7fe0a8}.row .d.n{color:#ff8f7a}
+#end{background:radial-gradient(circle at 50% 30%,#14614f,#04201a)}
+#end h2{font-size:110px;color:var(--gold);margin:0}
+#end .lead{font:700 36px/1.4 Nunito;text-align:center;max-width:1500px;margin:14px 0 34px}
+.ends{display:grid;grid-template-columns:repeat(3,480px);gap:24px;margin-bottom:50px}
+.end{background:rgba(253,246,227,.07);border:3px dashed rgba(233,196,106,.6);border-radius:22px;padding:26px 30px;font:800 34px Nunito;display:flex;gap:18px;align-items:center}
+.end svg{width:44px;height:44px;flex:none;color:var(--gold)}
+#end .menu{display:flex;gap:30px}
+#end .menu .btn{min-width:440px}
+</style>
+<div id="sum" class="screen hide"></div>
+<div id="end" class="screen hide"></div>
+
+<style>
+#mus{position:absolute;right:34px;bottom:auto;top:40px;z-index:9;font:800 24px Nunito;background:rgba(7,43,36,.85);border:2px solid var(--gold);border-radius:20px;padding:6px 18px;opacity:.85}
+#start{position:absolute;inset:0;z-index:20;background:var(--em2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:30px}
+#start p{font:800 54px Nunito;color:var(--gold);animation:blink 1.4s steps(2) infinite;margin:0}
+#start small{font:700 30px Nunito;opacity:.7}
+</style>
+<style>
+#carta{background:rgba(4,24,20,.7)}
+.paper{width:1240px;background:var(--paper);color:var(--ink);border-radius:10px;padding:64px 90px 54px;position:relative;box-shadow:0 30px 90px rgba(0,0,0,.7);transform:rotate(-1deg);animation:drop .9s cubic-bezier(.2,1.3,.4,1)}
+.paper .top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--em);padding-bottom:16px;margin-bottom:24px}
+.paper .sec{font:800 30px Nunito;color:#b8323c;border:4px solid #b8323c;padding:4px 18px;transform:rotate(-4deg)}
+.paper .meta{font:700 28px/1.5 Nunito;color:#555}
+.paper p{font:400 36px/1.45 Georgia,serif;margin:0 0 18px;opacity:0;animation:fadein .8s forwards}
+@keyframes fadein{to{opacity:1}}
+.seal{position:absolute;right:-50px;top:-50px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#d24a4a,#8e1d1d);display:flex;align-items:center;justify-content:center;color:#f3c7c7;font:400 54px Limelight;box-shadow:0 6px 14px rgba(0,0,0,.35);transform:rotate(12deg)}
+#carta .btn{margin-top:20px;opacity:0;animation:fadein .6s forwards 7.5s}
+</style>
+<div id="carta" class="screen hide"><div class="paper"><div class="top"><div class="meta">Para: Bea, pinchosa<br>De: Pichu (con la ayuda involuntaria de Meiga y Merlín)</div><div class="sec">ALTO SECRETO</div></div>
+<p style="animation-delay:.6s">Querida pinchosa:</p>
+<p style="animation-delay:1.8s">La escuela Victoria Regina te ha elegido para una misión especial esta Nochebuena: llevar «Canciones para una Serpiente» a lo más alto.</p>
+<p style="animation-delay:3.6s">Recorreremos España juntos: playas en diciembre, librerías muy exigentes, ferias, gatos traviesos, enemigos bajitos y mucho, mucho pulpo.</p>
+<p style="animation-delay:5.6s">Coge el mando. Tú decides. Este mensaje no se autodestruirá: ha costado mucho hacerlo.</p>
+<div class="opt btn" tabindex="0" id="okcarta">Aceptar la misión ▶</div>
+<div class="seal">VR</div></div></div>
+<style>
+#test{background:#06211b}
+#test h2{font-size:80px;color:var(--gold);margin:0 0 10px}
+#test .ins{font:700 34px Nunito;opacity:.85;margin-bottom:40px;text-align:center}
+#tkey{font:800 120px Nunito;color:var(--paper);background:rgba(253,246,227,.08);border:4px solid var(--gold);border-radius:30px;padding:30px 80px;min-width:900px;text-align:center}
+#tlog{font:700 32px/1.6 Nunito;margin-top:30px;text-align:center;opacity:.8}
+</style>
+<div id="test" class="screen hide"><h2 class="deco">Prueba del mando</h2><div class="ins">Pulsa cada botón del mando: flechas, OK, atrás…<br>Para salir, pulsa OK tres veces seguidas.</div><div id="tkey">Esperando…</div><div id="tlog"></div></div>
+<div id="mus" class="hide">♪ Música: sí</div>
+<div id="start"><p>Pulsa OK en el mando para empezar</p><small>(o haz clic en la pantalla)</small></div>
+
+</div>
+
+<script>
+{
+/* ---------- escalar el escenario 1920x1080 a la pantalla ---------- */
+const stage=document.getElementById('stage');
+const fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`};
+addEventListener('resize',fit);fit();
+const $=id=>document.getElementById(id);
+
+/* ---------- AUDIO: música tranquila de viaje + efectos (todo generado, sin archivos) ---------- */
+let ac=null,master,musicGain,sfxGain,noiseBuf,musicOn=true,nextT=0,step=0,timer=null;
+const mf=m=>440*2**((m-69)/12);
+function initAudio(){
+  if(ac)return;
+  try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+  master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);
+  musicGain=ac.createGain();musicGain.gain.value=0;musicGain.connect(master);
+  sfxGain=ac.createGain();sfxGain.gain.value=.55;sfxGain.connect(master);
+  const dl=ac.createDelay();dl.delayTime.value=.39;const fb=ac.createGain();fb.gain.value=.32;
+  dl.connect(fb);fb.connect(dl);dl.connect(musicGain);window._dl=dl;
+  noiseBuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);
+  const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  startMusic();
+}
+const CH=[[53,57,60,64],[52,55,59,62],[50,53,57,60],[55,59,62,64]];
+const BASS=[41,40,38,43];
+const ARP=[0,2,1,3,2,0,3,1];
+const BEAT=60/74/2;
+function tone(t,f,dur,type,g,dest,att=.01){
+  const o=ac.createOscillator(),v=ac.createGain(),lp=ac.createBiquadFilter();
+  o.type=type;o.frequency.value=f;if(window._psy)o.detune.setValueAtTime((Math.random()-.5)*90,t);lp.type='lowpass';lp.frequency.value=type==='sine'?800:1800;
+  v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+att);v.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(lp);lp.connect(v);v.connect(dest);o.start(t);o.stop(t+dur+.05);return v;
+}
+function sched(){
+  while(nextT<ac.currentTime+.25){
+    const bar=Math.floor(step/8)%4,s=step%8,ch=CH[bar];
+    if(s===0){ch.forEach(n=>tone(nextT,mf(n),BEAT*8.5,'triangle',.05,musicGain,.9));tone(nextT,mf(BASS[bar]),BEAT*3.5,'sine',.22,musicGain,.03)}
+    if(s===4)tone(nextT,mf(BASS[bar]+7),BEAT*3,'sine',.16,musicGain,.03);
+    if(Math.random()<.72){const v=tone(nextT,mf(ch[ARP[s]]+12),BEAT*1.6,'triangle',.07,musicGain);v.connect(window._dl)}
+    if(s%2===1){const n=ac.createBufferSource(),hp=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noiseBuf;hp.type='highpass';hp.frequency.value=7000;g.gain.setValueAtTime(.025,nextT);g.gain.exponentialRampToValueAtTime(.0001,nextT+.06);n.connect(hp);hp.connect(g);g.connect(musicGain);n.start(nextT,Math.random()*.5,.08)}
+    nextT+=BEAT;step++;
+  }
+}
+function startMusic(){if(!ac||timer)return;nextT=ac.currentTime+.1;timer=setInterval(sched,60);setMusic(musicOn)}
+function setMusic(on){musicOn=on;if(ac)musicGain.gain.setTargetAtTime(on?.55:0,ac.currentTime,.5);$('mus').textContent=on?'♪ Música: sí':'♪ Música: no'}
+function sfx(k){
+  if(!ac)return;const t=ac.currentTime;
+  if(k==='move')tone(t,880,.07,'triangle',.12,sfxGain);
+  else if(k==='ok'){tone(t,659,.12,'triangle',.18,sfxGain);tone(t+.07,988,.18,'triangle',.16,sfxGain)}
+  else if(k==='up')[784,988,1175,1568].forEach((f,i)=>tone(t+i*.06,f,.22,'triangle',.14,sfxGain));
+  else if(k==='down'){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.setValueAtTime(330,t);o.frequency.exponentialRampToValueAtTime(140,t+.35);g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g);g.connect(sfxGain);o.start(t);o.stop(t+.45)}
+  else if(k==='no'){tone(t,220,.12,'square',.05,sfxGain);tone(t+.12,180,.18,'square',.05,sfxGain)}
+  else if(k==='type')tone(t,1700+Math.random()*300,.025,'square',.012,sfxGain,.002);
+  else if(k==='whoosh'){const n=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noiseBuf;bp.type='bandpass';bp.Q.value=1.2;bp.frequency.setValueAtTime(300,t);bp.frequency.exponentialRampToValueAtTime(2600,t+.6);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25,t+.25);g.gain.exponentialRampToValueAtTime(.0001,t+.8);n.connect(bp);bp.connect(g);g.connect(sfxGain);n.start(t);n.stop(t+.9)}
+  else if(k==='fanfare')[[523,0],[659,.12],[784,.24],[1047,.4]].forEach(([f,d])=>{tone(t+d,f,.6,'triangle',.15,sfxGain);tone(t+d,f/2,.6,'sine',.1,sfxGain)});
+}
+
+/* ---------- DIBUJOS ---------- */
+let seed=11;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+function person(o){
+  const H=o.hair,S=o.skin;let back='',front='',acc='',item='';
+  if(o.style==='bob'){back=`<path d="M42 100Q42 36 100 36Q158 36 158 100L162 156Q134 166 122 142L78 142Q66 166 38 156Z" fill="${H}"/>`;front=`<path d="M48 96Q58 52 100 50Q142 52 152 96Q128 72 100 76Q72 72 48 96Z" fill="${H}"/>`}
+  if(o.style==='short')front=`<path d="M46 98Q42 42 100 40Q158 42 154 98Q144 64 112 66Q96 58 84 68Q60 68 46 98Z" fill="${H}"/>`;
+  if(o.style==='long'){back=`<path d="M40 100Q40 34 100 34Q160 34 160 100L168 200Q140 214 126 190L74 190Q60 214 32 200Z" fill="${H}"/>`;front=`<path d="M48 96Q60 48 104 48Q146 52 152 94Q120 64 86 70Q62 76 48 96Z" fill="${H}"/>`}
+  if(o.style==='curly'){back=[[54,70],[76,48],[100,40],[124,48],[146,70],[156,98],[44,98],[50,128],[150,128]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="26" fill="${H}"/>`).join('')}
+  if(o.style==='pixie'){back=`<path d="M46 100Q44 40 100 38Q156 40 154 100L152 132Q142 116 140 100L60 100Q58 116 48 132Z" fill="${H}"/>`;front=`<path d="M48 98Q54 44 104 42Q152 46 153 94Q124 60 92 72Q68 80 48 98Z" fill="${H}"/>`}
+  if(o.style==='medio'){back=`<path d="M44 100Q42 36 100 34Q158 36 156 100L158 158Q146 150 142 124L58 124Q54 150 42 158Z" fill="${H}"/>`;front=`<path d="M46 100Q50 42 102 40Q154 44 154 98Q132 58 98 64Q66 70 46 100Z" fill="${H}"/>`}
+  if(o.style==='bald')front=`<path d="M47 92Q44 112 52 128L60 126Q55 110 57 92ZM153 92Q156 112 148 128L140 126Q145 110 143 92Z" fill="${H}"/><ellipse cx="82" cy="64" rx="16" ry="8" fill="#fff" opacity=".25" transform="rotate(-20 82 64)"/>`;
+  if(o.style==='coletas'){back=`<path d="M44 100Q44 36 100 36Q156 36 156 100L156 130L44 130Z" fill="${H}"/><ellipse cx="34" cy="146" rx="18" ry="42" fill="${H}"/><ellipse cx="166" cy="146" rx="18" ry="42" fill="${H}"/><circle cx="40" cy="108" r="7" fill="#e9c46a"/><circle cx="160" cy="108" r="7" fill="#e9c46a"/>`;front=`<path d="M48 96Q60 50 100 48Q140 50 152 96Q128 70 100 74Q72 70 48 96Z" fill="${H}"/>`}
+  if(o.style==='rizos')front=[[56,78],[72,56],[94,46],[118,48],[138,60],[150,82],[50,98],[152,100]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="18" fill="${H}"/>`).join('');
+  if(o.style==='bun'){front=`<path d="M48 96Q50 50 100 48Q150 50 152 96Q130 66 100 70Q70 66 48 96Z" fill="${H}"/><circle cx="100" cy="40" r="24" fill="${H}"/>`}
+  if(o.hat==='cloche')acc+=`<path d="M38 88Q40 24 100 22Q160 24 162 88Q172 94 160 100L40 100Q28 94 38 88Z" fill="#b8323c"/><rect x="42" y="80" width="116" height="12" fill="#e9c46a"/><g transform="translate(150 84)"><circle r="13" fill="#f7c6b8"/><circle r="6" fill="#e9c46a"/></g>`;
+  if(o.hat==='cap')acc+=`<path d="M46 86Q48 40 100 38Q152 40 154 86Z" fill="#2e4a7a"/><path d="M120 82Q170 78 182 92L120 92Z" fill="#22385e"/>`;
+  if(o.glasses)acc+=`<g fill="rgba(255,255,255,.25)" stroke="#2a1a14" stroke-width="5"><circle cx="81" cy="103" r="16"/><circle cx="119" cy="103" r="16"/><path d="M97 103h6" fill="none"/></g>`;
+  if(o.knit)acc+=`<g stroke="rgba(255,255,255,.22)" stroke-width="3">${[40,54,68,82,118,132,146,160].map(x=>`<path d="M${x} ${x<100?190+(82-x)*.3:190+(x-118)*.3}V240"/>`).join('')}</g><path d="M66 166Q100 186 134 166L136 178Q100 198 64 178Z" fill="rgba(0,0,0,.18)"/>`;
+  if(o.xmas)acc+=`<rect x="26" y="204" width="148" height="18" fill="#fdf6e3"/><path d="M26 213${Array.from({length:14},(_,i)=>`L${33+i*10.5} ${i%2?207:219}`).join('')}" stroke="#2f7d6a" stroke-width="4" fill="none"/>${[[60,190],[100,232],[140,190],[44,232],[156,232]].map(([x,y])=>`<g transform="translate(${x} ${y})" stroke="#fdf6e3" stroke-width="2.5"><path d="M-6 0H6M0-6V6M-4-4L4 4M4-4L-4 4"/></g>`).join('')}<path d="M66 166Q100 186 134 166L136 178Q100 198 64 178Z" fill="#2f7d6a"/>`;
+  if(o.shades)acc+=`<g fill="#151515"><rect x="62" y="92" width="34" height="22" rx="8"/><rect x="104" y="92" width="34" height="22" rx="8"/><rect x="94" y="98" width="12" height="5"/></g>`;
+  if(o.mustache)acc+=`<path d="M82 126Q91 118 100 122Q109 118 118 126Q109 125 100 125Q91 125 82 126Z" fill="${o.mustache}"/>`;
+  if(o.bow)acc+=`<path d="M84 168L100 176L84 184ZM116 168L100 176L116 184Z" fill="${o.bow}"/>`;
+  if(o.beard)acc+=`<path d="M52 108Q56 160 100 162Q144 160 148 108Q140 140 120 138Q100 132 80 138Q60 140 52 108Z" fill="${o.beard}"/><path d="M88 128Q100 136 112 128" stroke="#7a2e22" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  if(o.collar)acc+=`<path d="M70 166L100 186L88 200ZM130 166L100 186L112 200Z" fill="${o.collar}"/><path d="M100 186V240" stroke="rgba(0,0,0,.15)" stroke-width="3"/>`;
+  if(o.blazer)acc+=`<path d="M18 240Q20 170 78 164L100 240ZM182 240Q180 170 122 164L100 240Z" fill="${o.blazer}"/>`;
+  if(o.pearls)acc+=`<g fill="#fff">${[70,80,90,100,110,120,130].map((x,i)=>`<circle cx="${x}" cy="${176+Math.abs(i-3)*-2+6}" r="5"/>`).join('')}</g>`;
+  if(o.scarf)acc+=`<path d="M64 160Q100 182 136 160L140 176Q100 198 60 176Z" fill="${o.scarf}"/><rect x="112" y="172" width="20" height="52" rx="6" fill="${o.scarf}"/>`;
+  if(o.item==='book')item=`<g transform="translate(118 168) rotate(-12)"><rect width="66" height="80" rx="5" fill="#0e4d3f" stroke="#e9c46a" stroke-width="4"/><path d="M20 62Q48 52 22 38Q4 26 34 16Q50 12 48 22" stroke="#e9c46a" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="48" cy="20" r="4" fill="#e9c46a"/></g>`;
+  if(o.item==='folder')item=`<g transform="translate(116 176) rotate(-6)"><rect width="74" height="56" rx="6" fill="#7a5230"/><rect x="26" y="-8" width="22" height="12" rx="4" fill="none" stroke="#7a5230" stroke-width="5"/><rect y="20" width="74" height="6" fill="#e9c46a"/></g>`;
+  if(o.item==='sandwich')item=`<g transform="translate(10 176) rotate(-8)"><path d="M0 26Q40 0 84 22L84 32Q40 14 0 36Z" fill="#d9a35b"/><path d="M2 34Q42 22 84 30L84 38Q42 30 2 42Z" fill="#7cbf5a"/><path d="M2 40Q42 32 84 36L82 48Q42 42 4 52Z" fill="#c97b44"/></g>`;
+  return `<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"><path d="M18 240Q20 168 100 162Q180 168 182 240Z" fill="${o.top}"/><rect x="86" y="136" width="28" height="34" fill="${S}"/>${back}<circle cx="100" cy="100" r="52" fill="${S}"/><circle cx="81" cy="103" r="5.5" fill="#2a1a14"/><circle cx="119" cy="103" r="5.5" fill="#2a1a14"/><circle cx="72" cy="122" r="9" fill="#f08a7a" opacity=".45"/><circle cx="128" cy="122" r="9" fill="#f08a7a" opacity=".45"/><path d="M87 126Q100 138 113 126" stroke="#7a2e22" stroke-width="4.5" fill="none" stroke-linecap="round"/>${front}${acc}${item}</svg>`;
+}
+const PEOPLE={
+  bea:{name:'Bea',d:{skin:'#f6d0b4',hair:'#c4552b',style:'bob',top:'#2f7d6a',knit:1,item:'book'}},
+  pichu:{name:'Pichu',d:{skin:'#e8b892',hair:'#2b1d16',style:'rizos',glasses:1,mustache:'#2b1d16',top:'#b8323c',xmas:1}},
+  isabel:{name:'Isa',d:{skin:'#f3cfb0',hair:'#6b4226',style:'pixie',glasses:1,top:'#2f6dab'}},
+  yolanda:{name:'Yolanda',d:{skin:'#e8bd98',hair:'#4a2c1a',style:'coletas',glasses:1,top:'#c8463a'}},
+  giannina:{name:'Giannina',d:{skin:'#f3d2b8',hair:'#f0cf6a',style:'long',top:'#2b2f3a',scarf:'#f7f3ea',item:'folder'}},
+  lord:{name:'Lord Peñas',d:{skin:'#f0c8a8',hair:'#cfcfcf',style:'medio',glasses:1,top:'#cfe0f0',collar:'#eef5fb'}},
+  javi:{name:'Javi Marcos',d:{skin:'#eec0a0',hair:'#5a3a22',style:'short',beard:'#6b4426',top:'#f4f1ea',collar:'#ffffff',blazer:'#9a9a9a'}},
+  erin:{name:'Erin Norton',d:{skin:'#f3d5bd',hair:'#1a1410',style:'bob',hat:'cloche',top:'#2b3a4a',pearls:1}},
+  meli:{name:'Meli, la madre de Pichu',d:{skin:'#f0c8a8',hair:'#e6c46a',style:'bob',top:'#b8323c'}},juanp:{name:'Juan, el padre de Pichu',d:{skin:'#e8b892',hair:'#1a1410',style:'short',glasses:1,top:'#3b5b8c'}},
+  gatos:{name:'Meiga y Merlín',cat:1},
+  manolo:{name:'Manolo, el de los buñuelos',d:{skin:'#d9a07a',hair:'#222',style:'short',top:'#f4f1ea',scarf:'#c8463a'}},
+  santi:{name:'Santi',d:{skin:'#efc4a2',hair:'#6b4a33',style:'bald',glasses:1,top:'#3b5b8c'}},berta:{name:'Berta',d:{skin:'#f2cdb2',hair:'#141414',style:'pixie',glasses:1,top:'#7a3b69'}},edgar:{name:'Edgar',d:{skin:'#e0ac86',hair:'#3a2a1e',style:'bald',top:'#2f7d6a'}},
+  isa:{name:'Isa',d:{skin:'#f3cfb0',hair:'#6b4226',style:'pixie',glasses:1,top:'#2f6dab'}},esti:{name:'Esti',d:{skin:'#f0c6a4',hair:'#141414',style:'rizos',top:'#e9c46a'}},
+  taxista:{name:'Paco, el taxista',d:{skin:'#d9a07a',hair:'#555',style:'short',hat:'cap',top:'#e9e2cf'}},
+  librera:{name:'Montse, la librera',d:{skin:'#f1c7a5',hair:'#c9a24d',style:'long',glasses:1,top:'#2f7d6a'}},
+  senora:{name:'Doña Rosario',d:{skin:'#efc9ae',hair:'#d8d8d8',style:'bun',pearls:1,top:'#6b4f8a'}}
+};
+function cat(x,flip){return `<g transform="translate(${x} 0) scale(${flip?-1:1} 1)"><path d="M-70 230Q-80 120 0 110Q80 120 70 230Z" fill="#141414"/><path d="M-26 230Q-30 150 0 140Q30 150 26 230Z" fill="#f4f1ea"/><path d="M60 210Q120 190 110 120" stroke="#141414" stroke-width="16" fill="none" stroke-linecap="round"/><circle cy="80" r="56" fill="#141414"/><path d="M-50 50L-44 0L-14 34ZM50 50L44 0L14 34Z" fill="#141414"/><path d="M-22 92Q0 70 22 92Q26 124 0 128Q-26 124-22 92Z" fill="#f4f1ea"/><ellipse cx="-22" cy="72" rx="10" ry="13" fill="#c6d94a"/><ellipse cx="22" cy="72" rx="10" ry="13" fill="#c6d94a"/><ellipse cx="-22" cy="72" rx="3" ry="10" fill="#111"/><ellipse cx="22" cy="72" rx="3" ry="10" fill="#111"/><path d="M-5 96h10l-5 6z" fill="#f08a9a"/><path d="M-60 100h40M-58 110l38-4M60 100h-40M58 110l-38-4" stroke="#ddd" stroke-width="2"/></g>`}
+function cats(){return `<svg viewBox="-200 0 400 240"><g transform="translate(-80 0) scale(.95)">${cat(0)}</g><g transform="translate(90 10) scale(.85)">${cat(0,1)}</g></svg>`}
+function palm(x,y,s){const fr=[[-60,-20],[-25,-44],[15,-34],[50,-12],[78,16],[-88,12]];return `<g transform="translate(${x} ${y}) scale(${s})" fill="#1c1533"><path d="M0 0Q14-150 40-300L54-298Q30-150 18 0Z"/>${fr.map(([a,b])=>`<path d="M47-300Q${47+a*1.3} ${-340+b} ${47+a*2.5} ${-262+b*1.6}Q${47+a*1.1} ${-296+b} 47-292Z"/>`).join('')}</g>`}
+function lamp(x){return `<g transform="translate(${x} 900)"><rect x="-6" y="-230" width="12" height="230" fill="#1c1533"/><rect x="-22" y="-252" width="44" height="26" rx="6" fill="#1c1533"/><circle cy="-212" r="50" fill="#ffe2a8" opacity=".22" class="glow"/><circle cy="-214" r="14" fill="#ffe8b8"/></g>`}
+const BG={
+portada:()=>{let rays='';for(let i=0;i<36;i++)rays+=`<path d="M960 1180L${960+Math.cos(i/36*6.283)*2400} ${1180+Math.sin(i/36*6.283)*2400}L${960+Math.cos((i+.45)/36*6.283)*2400} ${1180+Math.sin((i+.45)/36*6.283)*2400}Z" fill="#e9c46a" opacity="${i%2?.05:.1}"/>`;
+  return `<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="pg" cx=".5" cy=".9" r="1"><stop offset="0" stop-color="#1a7a63"/><stop offset=".6" stop-color="#0b3d32"/><stop offset="1" stop-color="#05201a"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#pg)"/><g class="ray">${rays}</g><rect x="40" y="40" width="1840" height="1000" fill="none" stroke="#e9c46a" stroke-width="4" opacity=".5"/><rect x="62" y="62" width="1796" height="956" fill="none" stroke="#e9c46a" stroke-width="2" opacity=".35"/><g class="snake" opacity=".9"><path d="M300 900Q120 760 300 640Q480 520 300 400Q170 300 300 230" stroke="#e9c46a" stroke-width="30" fill="none" stroke-linecap="round"/><ellipse cx="310" cy="218" rx="34" ry="24" fill="#e9c46a"/><circle cx="322" cy="210" r="6" fill="#05201a"/><path d="M340 222l30 6-10 4 12 8-30-8z" fill="#f28c6f"/></g><g class="snake" style="animation-delay:-2s" opacity=".9"><path d="M1620 900Q1800 760 1620 640Q1440 520 1620 400Q1750 300 1620 230" stroke="#e9c46a" stroke-width="30" fill="none" stroke-linecap="round"/><ellipse cx="1610" cy="218" rx="34" ry="24" fill="#e9c46a"/><circle cx="1598" cy="210" r="6" fill="#05201a"/></g></svg>`},
+salou:()=>{seed=5;let sh='';for(let i=0;i<16;i++){const w=40+rnd()*140;sh+=`<rect class="sh" style="animation-delay:${(-rnd()*2.6).toFixed(2)}s" x="${1300-w/2+(rnd()-.5)*(60+i*14)}" y="${632+i*13}" width="${w}" height="5" rx="2" fill="#ffd59a" opacity=".55"/>`}
+  let tiles='';for(let x=0;x<1920;x+=120)tiles+=`<path d="M${x} 940L${x-120} 1080" stroke="#a7825f" stroke-width="3"/>`;
+  return `<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26285a"/><stop offset=".5" stop-color="#b9506a"/><stop offset="1" stop-color="#f6a86e"/></linearGradient><linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6f80"/><stop offset="1" stop-color="#0d3541"/></linearGradient></defs><rect width="1920" height="640" fill="url(#sk)"/><circle cx="1300" cy="600" r="130" fill="#ffd59a" opacity=".35"/><circle cx="1300" cy="600" r="96" fill="#ffe2b0"/>${[[260,180],[620,120],[1600,150],[900,90],[1780,260],[420,300]].map(([x,y])=>`<circle class="tw" cx="${x}" cy="${y}" r="3" fill="#fff"/>`).join('')}<path d="M0 560Q160 470 380 520Q520 552 640 610L0 630Z" fill="#3a2550"/><rect y="620" width="1920" height="240" fill="url(#se)"/>${sh}<path d="M0 840Q480 815 960 830T1920 820L1920 950L0 950Z" fill="#e3b987"/><rect y="930" width="1920" height="150" fill="#c9a27a"/>${tiles}<rect y="924" width="1920" height="12" fill="#8f6a4a"/>${palm(150,930,1.25)}${palm(640,930,.9)}${palm(1720,930,1.3)}${palm(1180,930,.8)}${lamp(420)}${lamp(950)}${lamp(1480)}</svg>`},
+feria:()=>{seed=14;
+  let far='';for(const [y0,sag,n] of [[90,60,26],[200,50,30]])for(let i=0;i<=n;i++){const x=i*1920/n,y=y0+Math.sin(i/n*Math.PI)*sag;far+=`<g class="tw" style="animation-delay:${(-i*.21).toFixed(2)}s"><circle cx="${x}" cy="${y+22}" r="20" fill="${['#fdf6e3','#f7c6b8','#d8f0d0'][i%3]}" opacity=".95"/><circle cx="${x-7}" cy="${y+16}" r="4" fill="${i%2?'#c8463a':'#2f7d6a'}"/><circle cx="${x+6}" cy="${y+28}" r="4" fill="${i%2?'#2f7d6a':'#c8463a'}"/></g>`}
+  let cas='';for(let i=0;i<6;i++){const x=i*340-60,c=i%2?'#2f7d6a':'#c8463a';let st='';for(let k=0;k<10;k++)st+=`<rect x="${x+k*30}" y="420" width="15" height="120" fill="${c}"/>`;cas+=`<rect x="${x}" y="420" width="300" height="360" fill="#fdf6e3"/>${st}<path d="M${x-10} 420L${x+150} 330L${x+310} 420Z" fill="${c}"/><path d="M${x} 540Q${x+37} 580 ${x+75} 540Q${x+112} 580 ${x+150} 540Q${x+187} 580 ${x+225} 540Q${x+262} 580 ${x+300} 540" fill="#fdf6e3" stroke="${c}" stroke-width="4"/><rect x="${x+30}" y="600" width="240" height="180" fill="#3a1d1c" opacity=".55"/>`}
+  let dn='';for(let i=0;i<14;i++)dn+=`<circle cx="${10+i*44}" cy="${(i%2)*26}" r="19" fill="none" stroke="#d98a2e" stroke-width="12"/>`;
+  const stand=`<g transform="translate(600 250)"><rect x="0" y="0" width="720" height="16" fill="#b9c0c6"/><rect x="0" y="0" width="16" height="640" fill="#b9c0c6"/><rect x="704" y="0" width="16" height="640" fill="#b9c0c6"/><rect x="0" y="16" width="720" height="150" fill="#f6d33c"/><g transform="translate(40 134) scale(.8)">${dn}</g><text x="360" y="92" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="96" fill="#d42a2a" stroke="#fff" stroke-width="4" paint-order="stroke">Buñuelos</text><rect x="0" y="166" width="720" height="12" fill="#b9c0c6"/><rect x="230" y="210" width="120" height="150" fill="#c8202a"/><rect x="242" y="240" width="96" height="90" fill="#fff3c4"/><text x="290" y="232" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="20" fill="#f6d33c">POPCORN</text><rect x="380" y="250" width="90" height="110" rx="20" fill="#5a2a1a" opacity=".8"/><rect x="-20" y="360" width="760" height="20" fill="#8f979e"/><rect x="0" y="380" width="720" height="260" fill="#f6d33c"/><text x="360" y="520" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="150" fill="#d42a2a" stroke="#fff" stroke-width="6" paint-order="stroke">Buñuelos</text><g transform="translate(40 580)">${dn}</g></g>`;
+  const cart=`<g transform="translate(150 520)"><path d="M0 0Q190-120 380 0Z" fill="#d42a2a"/><rect x="186" y="0" width="8" height="300" fill="#ccc"/><rect x="60" y="230" width="260" height="110" fill="#c8202a"/><circle cx="90" cy="350" r="34" fill="none" stroke="#222" stroke-width="10"/><circle cx="290" cy="350" r="34" fill="none" stroke="#222" stroke-width="10"/></g>`;
+  return `<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="fn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121433"/><stop offset="1" stop-color="#4a2a5a"/></linearGradient></defs><rect width="1920" height="1080" fill="url(#fn)"/>${cas}<path d="M0 100Q960 200 1920 100M0 200Q960 290 1920 200" stroke="#222" stroke-width="2" fill="none"/>${far}<rect y="780" width="1920" height="300" fill="#d9b98a"/><rect y="780" width="1920" height="10" fill="#b8955f"/>${cart}${stand}</svg>`},
+carretera:()=>{let dash='';for(let i=0;i<9;i++){const t=i/9,y=560+t*t*520,w=6+t*30,hh=10+t*70;dash+=`<rect x="${960-w/2}" y="${y}" width="${w}" height="${hh}" fill="#fdf6e3"/>`}
+  return `<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa6c8"/><stop offset="1" stop-color="#f6c98e"/></linearGradient></defs><rect width="1920" height="600" fill="url(#cs)"/><circle cx="1500" cy="300" r="80" fill="#fff3c4"/><path d="M0 560Q300 420 640 520T1300 500T1920 540V620H0Z" fill="#7a9a5a"/><path d="M0 600Q480 520 960 560T1920 580V1080H0Z" fill="#a7b86a"/><path d="M900 560L1020 560L1500 1080L420 1080Z" fill="#4a4a52"/>${dash}<g transform="translate(1380 380)"><rect x="-6" y="0" width="12" height="200" fill="#666"/><rect x="-150" y="-110" width="300" height="120" rx="10" fill="#2f6dab" stroke="#fff" stroke-width="5"/><text y="-60" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="30" fill="#fff">ÁREA DE SERVICIO</text><text y="-20" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="26" fill="#fff">☕  ⛽  🍴  2 km</text></g><g transform="translate(860 840)"><rect x="0" y="40" width="200" height="70" rx="20" fill="#c8463a"/><path d="M30 40Q50 0 100 0Q150 0 170 40Z" fill="#c8463a"/><path d="M52 38Q66 12 100 12Q134 12 148 38Z" fill="#bfe3e6"/><circle cx="45" cy="112" r="24" fill="#222"/><circle cx="155" cy="112" r="24" fill="#222"/></g></svg>`},
+santiago:()=>{seed=4;let rain='';for(let i=0;i<120;i++){const x=rnd()*1920,y=rnd()*1080;rain+=`<path class="rain" style="animation-delay:${(-rnd()).toFixed(2)}s" d="M${x.toFixed(0)} ${y.toFixed(0)}l-10 36" stroke="#bfe3e6" stroke-width="2.5" opacity=".45"/>`}
+  const tower=x=>`<g fill="#2b3240"><rect x="${x}" y="260" width="200" height="520"/><rect x="${x+20}" y="180" width="160" height="90"/><rect x="${x+45}" y="110" width="110" height="80"/><path d="M${x+60} 110L${x+100} 20L${x+140} 110Z"/><circle cx="${x+100}" cy="14" r="10" fill="#e9c46a"/>${[300,420,540].map(y=>`<rect x="${x+75}" y="${y}" width="50" height="80" rx="25" fill="#ffd98a" opacity=".55"/>`).join('')}</g>`;
+  let stones='';for(let y=800;y<1080;y+=40)for(let x=(y/40%2)*60;x<1920;x+=120)stones+=`<rect x="${x}" y="${y}" width="114" height="34" rx="4" fill="#7d7f86" opacity=".5"/>`;
+  return `<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3448"/><stop offset="1" stop-color="#6c7a8c"/></linearGradient></defs><rect width="1920" height="1080" fill="url(#sg)"/>${tower(600)}${tower(1120)}<rect x="800" y="380" width="320" height="400" fill="#323a4a"/><path d="M800 380L960 280L1120 380Z" fill="#323a4a"/><rect x="900" y="560" width="120" height="220" rx="60" fill="#1a1f2a"/><rect y="780" width="1920" height="300" fill="#9a9ca3"/>${stones}${rain}</svg>`},
+libreria:()=>libBg(21,'Presentación de hoy','Canciones para una Serpiente','#4a2620'),
+galatea:()=>libBg(33,'Reus · libros con criterio','Librería Galatea','#23324a'),
+madrid:()=>{seed=9;let b='';let x=0;while(x<1920){const w=90+rnd()*130,hh=220+rnd()*330;b+=`<rect x="${x}" y="${900-hh}" width="${w-8}" height="${hh}" fill="#1a1838"/>`;for(let yy=920-hh;yy<880;yy+=38)for(let xx=x+14;xx<x+w-30;xx+=30)if(rnd()<.45)b+=`<rect x="${xx}" y="${yy}" width="14" height="20" fill="#ffd98a" opacity="${(.4+rnd()*.5).toFixed(2)}"/>`;x+=w}
+  let lights='';for(const [y0,sag] of [[300,90],[420,70]])for(let i=0;i<=32;i++){const xx=i*60,yy=y0+Math.sin(i/32*Math.PI)*sag;lights+=`<circle class="tw" style="animation-delay:${(-i*.23).toFixed(2)}s" cx="${xx}" cy="${yy}" r="8" fill="${['#ffd98a','#f7b0a0','#bfe3e6'][i%3]}"/>`}
+  return `<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="mn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0c26"/><stop offset="1" stop-color="#3a2456"/></linearGradient></defs><rect width="1920" height="1080" fill="url(#mn)"/>${[[200,120],[700,80],[1100,140],[1500,60],[1800,180]].map(([a,c])=>`<circle class="tw" cx="${a}" cy="${c}" r="3" fill="#fff"/>`).join('')}${b}<g transform="translate(860 330)" fill="#24204a"><rect x="0" y="120" width="260" height="460"/><path d="M10 130Q130-20 250 130Z" fill="#2f2a5e"/><rect x="120" y="-10" width="20" height="40"/><circle cx="130" cy="-22" r="16" fill="#e9c46a"/></g>${lights}<rect y="880" width="1920" height="200" fill="#15122a"/><rect y="876" width="1920" height="8" fill="#e9c46a" opacity=".4"/></svg>`}
+};
+function libBg(sd,top,main,wall){seed=sd;const cols=['#c8463a','#e9c46a','#2f7d6a','#3b5b8c','#7a3b69','#f28c6f','#e8e0cc','#1c1533'];let books='';
+  for(const y of[150,390,630]){let x=0;while(x<1920){const w=26+rnd()*30,hh=150+rnd()*50;books+=`<rect x="${x}" y="${y+210-hh}" width="${w-3}" height="${hh}" fill="${cols[Math.floor(rnd()*cols.length)]}" opacity=".9"/>`;x+=w+(rnd()<.06?60:0)}books+=`<rect y="${y+210}" width="1920" height="24" fill="#2a160f"/>`}
+  let lights='';for(let i=0;i<=24;i++){const x=i*80,y=60+Math.sin(i/24*Math.PI)*70;lights+=`<circle class="tw" style="animation-delay:${-i*.3}s" cx="${x}" cy="${y+10}" r="10" fill="${i%2?'#ffd98a':'#f7b0a0'}"/>`}
+  return `<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"><rect width="1920" height="1080" fill="${wall}"/>${books}<rect width="1920" height="1080" fill="#1a0f0c" opacity=".35"/><path d="M0 60Q960 200 1920 60" stroke="#2a160f" stroke-width="3" fill="none"/>${lights}<g transform="translate(560 150)"><rect width="800" height="130" rx="10" fill="#0e4d3f" stroke="#e9c46a" stroke-width="5"/><text x="400" y="56" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="34" fill="#f7c6b8">${top}</text><text x="400" y="104" text-anchor="middle" font-family="Limelight" font-size="42" fill="#e9c46a">${main}</text></g><rect y="860" width="1920" height="220" fill="#24120c"/>${[300,480,660,1260,1440,1620].map(x=>`<g transform="translate(${x} 860)" fill="#170a06"><rect x="-50" y="-90" width="100" height="16" rx="6"/><rect x="-50" y="-90" width="12" height="140"/><rect x="38" y="-90" width="12" height="140"/><rect x="-50" y="-170" width="100" height="90" rx="14"/></g>`).join('')}</svg>`}
+function setBg(k){const bg=$('bg');const old=bg.querySelector('.scene.on');if(old&&old.dataset.k===k)return;const d=document.createElement('div');d.className='scene';d.dataset.k=k;d.innerHTML=BG[k]();bg.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')));if(old){old.classList.remove('on');setTimeout(()=>old.remove(),1000)}}
+
+/* ---------- MARCADORES ---------- */
+const ICON={
+  ventas:'<svg viewBox="0 0 28 24" fill="currentColor"><path d="M2 4h8a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM26 4h-8a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h9z"/></svg>',
+  fama:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/></svg>',
+  dinero:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="800" fill="#072b24" font-family="Nunito">€</text></svg>',
+  pareja:'<svg viewBox="0 0 24 24" fill="#f28c6f"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>'
+};
+const META={ventas:{lab:'Libros vendidos',max:10000},fama:{lab:'Fama',max:100},dinero:{lab:'Presupuesto',max:300},pareja:{lab:'Pareja',max:100}};
+const dots=n=>String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const fmt=(k,v)=>k==='ventas'?`${dots(v)} / 10.000`:k==='dinero'?`${v<0?'−':''}${dots(v)} €`:`${Math.round(v)} / 100`;
+$('hud').innerHTML=Object.keys(META).map(k=>`<div class="chip" id="h-${k}">${ICON[k]}<div style="flex:1"><div class="lab">${META[k].lab}</div><div class="val"></div><div class="bar"><i></i></div></div></div>`).join('');
+const START={ventas:0,fama:20,dinero:300,pareja:70};
+let st={...START,flags:{},visited:[]},shown={...START},chap=null,cur=null;
+function hudTick(){let moving=false;for(const k in META){const t=st[k],s=shown[k];if(Math.abs(t-s)>.5){shown[k]=s+(t-s)*.12;moving=true}else shown[k]=t;const el=$('h-'+k);el.querySelector('.val').textContent=fmt(k,shown[k]);el.querySelector('.bar i').style.width=Math.max(0,Math.min(100,shown[k]/META[k].max*100))+'%';el.classList.toggle('neg',k==='dinero'&&st[k]<0)}if(moving)requestAnimationFrame(hudTick)}
+function toast(k,v){const el=document.createElement('div');el.className='toast '+(v>0?'p':'n');el.textContent=(v>0?'+':'−')+(k==='dinero'?dots(v)+' €':k==='ventas'?dots(v)+' libros':dots(v));$('h-'+k).appendChild(el);setTimeout(()=>el.remove(),2300)}
+function applyFx(fx){if(!fx)return;fx=typeof fx==='function'?fx(st):fx;let score=0,i=0;for(const k in fx){const v=fx[k];if(!v)continue;if(k==='boss'){st.boss=Math.max(0,(st.boss??100)+v);$('bossfill').style.width=st.boss+'%';const j=$('javi');j.classList.remove('hit');void j.offsetWidth;j.classList.add('hit');score+=1;i++;continue}st[k]+=v;if(k==='fama'||k==='pareja')st[k]=Math.max(0,Math.min(100,st[k]));if(k==='ventas')st[k]=Math.max(0,st[k]);setTimeout(()=>toast(k,v),i++*250);score+=v>0?1:-1}requestAnimationFrame(hudTick);if(i)sfx(score>=0?'up':'down')}
+
+/* ---------- LA HISTORIA ---------- */
+const nextStop=()=>'map';
+const S={
+ i1:{bg:'portada',cast:1,who:'nar',t:'Esta es la historia de Bea: escritora perfeccionista, teatrera de nacimiento y un pelín despistada.',talk:'bea',next:'i2'},
+ i2:{who:'nar',cast:1,t:'Y de Pichu, su fiel compañero de aventuras, con un hambre eterna y una relación muy complicada con el GPS.',talk:'pichu',next:'i3'},
+ i3:{who:'nar',cast:1,t:'Bea acaba de publicar con Arrejuntaletras «Canciones para una Serpiente»: Inglaterra, 1929, una escuela para señoritas en una isla frente a Queensport… que en realidad forma espías.',next:'i4'},
+ i4:{who:'isabel',cast:1,t:'¡Bea! Yolanda y yo os hemos cerrado una gira por España: Salou, Reus, Dos Hermanas, Madrid… y, si todo va bien, el gran final en Santiago de Compostela.',next:'i5'},
+ i5:{who:'yolanda',cast:1,t:'La misión es sencilla: llegar a 10.000 libros vendidos y seréis best-seller. Ah, y el presupuesto son 300 euros. Para todo. Y cuidado en Madrid: allí os espera Javi Marcos.',next:'i6'},
+ i6:{who:'pichu',cast:1,t:'¿Para todo, todo? ¿Comida incluida? ¿Y quién es Javi Marcos?',next:'i6b'},
+ i6b:{who:'isabel',cast:1,t:'Fundó un podcast y sus propios amigos lo echaron por criticarlos a sus espaldas. Dice que mide 1,70. Mide 1,50. Y odia que a los demás les vaya bien.',next:'i7'},
+ i7:{who:'bea',cast:1,t:'Pichu, céntrate. Esto es una misión de alto secreto.',next:'i8'},
+ i8:{who:'nar',cast:1,t:'Cada decisión cambiará vuestras ventas, vuestra fama, vuestro dinero… y vuestra relación. Hay seis finales posibles, y no todos son felices.',next:'i9'},
+ i9:{who:'nar',cast:1,cats:1,t:'Lo que no sabéis es que, en la maleta, entre los libros, viajan dos polizones: Meiga y Merlín. Y vienen con ganas de liarla.',next:'i10'},
+ i10:{who:'gatos',cast:1,cats:1,t:'Miau. (Traducción: vamos a romper cosas.)',next:'map'},
+ map:{type:'map'},
+ salou:{type:'card',city:'Salou',sub:'Viento, paseo marítimo y olor a paella',next:'sa1'},
+ sa1:{bg:'salou',cast:1,who:'nar',t:'Salou en diciembre. El paseo marítimo está casi vacío y sopla un viento que despeina hasta a las palmeras. La presentación es a las seis, en una librería del paseo.',next:'sa2'},
+ sa2:{who:'pichu',cast:1,t:'Pinchosa… huele a paella. Huele MUCHÍSIMO a paella.',next:'sa3'},
+ sa3:{who:'bea',cast:1,t:'Culoncito, son las cuatro y media y tenemos que ensayar la lectura. Tiene que salir PERFECTA.',c:[
+   {t:'Paella primero: con el estómago lleno se lee mejor',fx:{dinero:-45,pareja:8},set:'paella',go:'sa4a'},
+   {t:'Ensayar en el paseo, cara al viento',fx:{fama:5,pareja:-6},set:'ensayo',go:'sa4b'},
+   {t:'Bocadillo rápido y ensayar mientras tanto',fx:{dinero:-12,pareja:2},set:'ensayo',go:'sa4c'}]},
+ sa4a:{who:'nar',cast:1,t:'La paella está de escándalo. Pichu repite dos veces y Bea acaba con una mancha de azafrán en la blusa, como siempre. Pero el camarero resulta ser presidente de un club de lectura y encarga quince ejemplares.',fx:{ventas:150},next:'sa5'},
+ sa4b:{who:'nar',cast:1,t:'Bea ensaya frente al mar con voz de espía británica. Una gaviota la mira fijamente durante todo el capítulo uno. A Pichu le ruge el estómago en cada pausa dramática.',talk:'pichu',next:'sa5'},
+ sa4c:{who:'nar',cast:1,t:'Bocadillo de tortilla en mano, ensayáis paseando. Todo va genial… hasta que una gota de tomate cae justo en la página que Bea va a leer.',next:'sa4d'},
+ sa4d:{who:'bea',cast:1,t:'¡Mi ejemplar de lectura! Parece la escena de un crimen.',fx:{pareja:-3},next:'sa5'},
+ sa5:{who:'bea',cast:1,t:'Pinche… las cajas con los cincuenta libros… ¿las bajaste del coche?',next:'sa6'},
+ sa6:{who:'pichu',cast:1,t:'¿Yo? Pensaba que las habías bajado tú.',next:'sa7'},
+ sa7:{who:'nar',cast:1,t:'¿Y dónde está el coche? Pichu lo aparcó siguiendo el GPS, «muy cerca». El GPS dice que está a 2,3 kilómetros, en el Cap de Salou. Son las cinco y treinta y cinco.',c:[
+   {t:'¡Correr a por el coche, cueste lo que cueste!',fx:{pareja:5},set:'carrera',go:'sa8a'},
+   {t:'Coger un taxi de ida y vuelta',fx:{dinero:-30},go:'sa8b'},
+   {t:'Presentar sin libros y vender por internet',set:'sinLibros',go:'sa8c'},
+   {t:'Llamar a Giannina, que está por la zona',set:'giannina',go:'sa8g'}]},
+ sa8a:{who:'nar',cast:1,t:'Corréis por el paseo cargando cincuenta libros. Llegáis a las seis y cuatro, sudando como espías perseguidos. El público aplaude: creen que es parte del espectáculo.',fx:{fama:6},next:'sa9'},
+ sa8b:{who:'taxista',cast:1,t:'¿«Canciones para una Serpiente»? ¡A mi mujer le encantan las novelas de espías! Firmadme uno y os cobro la vuelta a mitad de precio.',fx:{dinero:15,ventas:1},next:'sa9'},
+ sa8g:{who:'giannina',cast:1,t:'¿Que habéis perdido el coche? Tranquila, Bea: soy abogada, he sacado a gente de líos mucho peores. Voy para allá y os saco el culititito de este lío en cinco minutos.',next:'sa8h'},
+ sa8h:{who:'nar',cast:1,t:'Giannina aparece en cinco minutos, carga las cajas como si fueran expedientes y os deja en la puerta de la librería a las seis menos cinco. A cambio, exige primera fila y dedicatoria especial.',fx:{pareja:3,fama:3},next:'sa9'},
+ sa8c:{who:'bea',cast:1,t:'¡Ni cajas ni problemas! Quien quiera el libro, que lo compre en la web de la editorial.',next:'sa8d'},
+ sa8d:{who:'nar',cast:1,t:'Queda muy elegante. Pero sin libros en la mano, la mitad del público se olvidará de comprarlo nada más salir por la puerta.',next:'sa9'},
+ sa9:{bg:'libreria',cast:1,who:'librera',t:'¡Bienvenidos! Tenemos el aforo completo: doce personas. Bueno, tres son jubilados que han entrado por la calefacción, pero cuentan.',next:'sat1'},
+ sat1:{who:'nar',cast:1,cats:1,t:'De repente, un estruendo: Meiga y Merlín se han escapado de la maleta, se han colado en la librería y van directos a la torre de libros del escaparate.',dice:[[1,2,'sat2'],[3,4,'sat3'],[5,6,'sat4']]},
+ sat2:{who:'nar',cast:1,cats:1,t:'¡Desastre! La torre se derrumba, dos ejemplares acaban debajo de una estantería y Montse os mira muy seria.',fx:{fama:-4,ventas:-60,dinero:-20},next:'sa9g'},
+ sat3:{who:'nar',cast:1,cats:1,t:'Merlín tira media torre y Meiga se tumba encima del resto. Recogéis como podéis. Llegáis a la presentación con pelos de gato hasta en las cejas.',fx:{fama:-2},next:'sa9g'},
+ sat4:{who:'nar',cast:1,cats:1,t:'Los gatos se sientan, muy formales, en la primera fila. El público cree que son parte del espectáculo. Doña Rosario les hace una foto.',fx:{fama:4},next:'sa9g'},
+ sa9g:{who:'giannina',cast:1,t:s=>s.flags.giannina?'Yo me pongo aquí delante, como en la función de Navidad del cole. Y si alguien hace una pregunta capciosa, protesto.':'¡Bea! ¡Sorpresa! ¿Pensabas que tu mejor amiga se iba a perder esto? Primera fila, como en la función de Navidad del cole.',next:'sa10'},
+ sa10:{who:'nar',cast:1,t:'Llega el momento de la verdad. ¿Cómo hacéis la presentación?',c:[
+   {t:'Lectura dramatizada con acento inglés de 1929',go:s=>s.flags.ensayo||Math.random()<.5?'sa11a':'sa11b'},
+   {t:'Charla seria sobre cómo se escribió el libro',fx:s=>({fama:6,ventas:s.flags.sinLibros?170:350}),go:'sa11c'},
+   {t:'Pichu se hace pasar por espía e interroga al público',go:()=>Math.random()<.5?'sa11d':'sa11e'}]},
+ sa11a:{who:'nar',cast:1,t:'La lectura es un triunfo. Bea pronuncia «Worcestershire» sin pestañear y una señora de la primera fila se desmaya un poquito.',fx:s=>({fama:15,ventas:s.flags.sinLibros?300:620}),talk:'bea',next:'sa12'},
+ sa11b:{who:'nar',cast:1,t:'Sin ensayo, Bea se trabuca con «Worcestershire» tres veces. Acaba diciendo «Guarrichester» y la sala se muere de risa. No era el plan, pero funciona.',fx:s=>({fama:8,ventas:s.flags.sinLibros?130:260}),talk:'bea',next:'sa12'},
+ sa11c:{who:'nar',cast:1,t:'La charla es interesante y muy profesional. Uno de los jubilados se duerme, pero ronca bajito y con mucho respeto.',next:'sa12'},
+ sa11d:{who:'pichu',cast:1,t:'Usted, el de la bufanda: ¿trabaja para los Coleman? ¿Dónde estaba la noche del 14 de marzo de 1929? ¡Hable! …¿No? Entonces compre el libro y lo descubrirá.',fx:s=>({fama:14,pareja:6,ventas:s.flags.sinLibros?250:520}),next:'sa12'},
+ sa11e:{who:'nar',cast:1,t:'El interrogatorio se le va de las manos: un señor se ofende muchísimo y se marcha… llevándose a dos jubilados con él.',fx:s=>({fama:-6,pareja:3,ventas:s.flags.sinLibros?70:140}),talk:'pichu',next:'sa12'},
+ sa12:{who:'senora',cast:1,t:'Una pregunta, guapa: ¿quién es la serpiente? ¿Uno de esos Coleman? ¿O el mayordomo? Siempre es el mayordomo.',c:[
+   {t:'Contarle el giro final con todo detalle',go:()=>Math.random()<.4?'sa13x':'sa13a',fx:{fama:-2}},
+   {t:'«Eso, querida, tendrá que descubrirlo usted»',fx:{ventas:250,fama:4},go:'sa13b'},
+   {t:'Que Pichu responda: «La serpiente… soy yo»',fx:{pareja:8,fama:6,ventas:100},go:'sa13c'},
+   {t:'Dejar que Giannina se encargue',fx:{fama:5,ventas:200},go:'sa13g'}]},
+ sa13g:{who:'giannina',cast:1,t:'¡Protesto! La pregunta induce a revelar el final. Mi clienta se acoge a su derecho a no hacer spoilers. Pero la invito a comprar el libro y sacar sus propias conclusiones.',next:'sa13h'},
+ sa13h:{who:'nar',cast:1,t:'Doña Rosario, impresionadísima, compra dos ejemplares y pide a Giannina su tarjeta «por si acaso».',next:'sa14'},
+ sa13x:{who:'nar',cast:1,t:'Doña Rosario escucha el final entero… y le encanta tanto que compra diez ejemplares para regalar. «Así podré contárselo yo a todas», dice.',fx:{ventas:220},next:'sa14'},
+ sa13a:{who:'nar',cast:1,t:'Media sala suspira. Ya no hace falta comprar el libro: hasta la gaviota del paseo se sabe el final.',fx:{ventas:-150},next:'sa14'},
+ sa13b:{who:'nar',cast:1,t:'Doña Rosario entorna los ojos, saca el monedero y compra tres ejemplares: uno para ella y dos para sus amigas del club de lectura.',next:'sa14'},
+ sa13c:{who:'nar',cast:1,t:'Risas generales. Bea le da a Pichu con el libro en la cabeza, con muchísimo cariño. La foto acaba en el Facebook de la librería.',talk:'pichu',next:'sa14'},
+ sa14:{who:'nar',cast:1,t:'Termina la noche en Salou. Firmáis los últimos ejemplares y volvéis al coche. Esta vez, milagrosamente, sabéis dónde está.',next:'sum1'},
+ sum1:{type:'summary',city:'Salou',next:nextStop},
+ reus:{type:'card',city:'Reus',sub:'Vermut, modernismo y la librería Galatea',next:'re1'},
+ re1:{bg:'galatea',cast:1,who:'nar',t:'Reus. La librería Galatea huele a papel antiguo y a autoridad. Tras el mostrador, impecable, os espera Lord Peñas: librero, padre de Bea y el lector más exigente de toda Cataluña.',next:'re2'},
+ re2:{who:'lord',cast:1,t:'Beatriz. He leído tu novela. Dos veces. Con lápiz rojo.',next:'re3'},
+ re3:{who:'bea',cast:1,t:'¿Y…?',next:'re4'},
+ re4:{who:'lord',cast:1,t:'Cuarenta y tres comas mal puestas. Y en la página 112 Erin Norton toma el té a las cinco y diez. Una alumna de la Victoria Regina jamás tomaría el té a las cinco y diez.',c:[
+   {t:'Bea discute las comas una por una con su padre',fx:{fama:4,pareja:-3},set:'comas',go:'re5a'},
+   {t:'Pichu: «¡Pues a mí me hizo llorar en el capítulo doce!»',fx:{pareja:6},set:'pichuDefiende',go:'re5b'},
+   {t:'Bea: «Papá, ¿vas a ayudarme o vas a corregirme?»',fx:{pareja:2,fama:2},go:'re5c'}]},
+ re5a:{who:'nar',cast:1,t:'Una hora y media después, padre e hija han revisado las cuarenta y tres comas. Lord Peñas concede dos. Bea concede cuarenta y una. Pichu se ha comido todas las galletas del mostrador. Lord Peñas, en el fondo, está orgulloso: «Por fin alguien que me discute con argumentos».',talk:'pichu',next:'re5d'},
+ re5d:{who:'nar',cast:1,t:'Mientras tanto, Bea ha encontrado tres libros que «necesita». Los paga a precio completo. Lord Peñas no hace descuentos. Ni a su hija.',fx:{dinero:-28},next:'re6'},
+ re5b:{who:'lord',cast:1,t:'¿Usted lee, joven? Interesante. Veremos si sabe algo más que llorar.',next:'re5d'},
+ re5c:{who:'lord',cast:1,t:'Corregirte ES ayudarte, Beatriz. Pero de acuerdo: si superáis mi examen, vuestro libro tendrá un sitio en Galatea.',next:'re5d'},
+ re6:{who:'lord',cast:1,t:'Antes del examen, una tradición de la casa: ¿un vermut?',c:[
+   {t:'Vermut y aceitunas para todos',fx:{dinero:-15,pareja:5},set:'vermut',go:'re7a'},
+   {t:'«No, papá: primero el trabajo»',fx:{fama:4,pareja:-3},go:'re7b'},
+   {t:'Pichu pide vermut… y bravas, y calamares, y croquetas',fx:{dinero:-38,pareja:3},set:'vermut',go:'re7c'}]},
+ re7a:{who:'nar',cast:1,t:'El vermut relaja el ambiente. Lord Peñas incluso sonríe. Durante casi tres segundos.',next:'re8'},
+ re7b:{who:'lord',cast:1,t:'Bien. Profesionalidad. Eso no lo has sacado de tu madre.',next:'re8'},
+ re7c:{who:'lord',cast:1,t:'Este chico tiene apetito de lector. Me cae bien. Que no se entere nadie.',next:'re8'},
+ re8:{who:'nar',cast:1,t:s=>(s.flags.comas?'Como Bea le ha discutido las comas con argumentos, Lord Peñas os regala un acierto. ':'')+'El examen de Lord Peñas: tres preguntas. Según los aciertos, el libro irá al escaparate… o al fondo, junto a los libros de cocina.',next:'q1'},
+ q1:{who:'lord',cast:1,t:'Primera pregunta. ¿Cómo se llama la escuela de señoritas espías de tu novela, Beatriz?',c:[
+   {t:'Saint Mary’s College',go:'q1n'},{t:'Victoria Regina',inc:'q',go:'q1s'},{t:'Queensport Academy',go:'q1n'}]},
+ q1s:{who:'lord',cast:1,t:'Correcto. No esperaba menos.',fx:{fama:2},next:'q2'},
+ q1n:{who:'lord',cast:1,t:'¡Victoria Regina! Es tu propio libro. Apunta, Beatriz. Apunta.',fx:{fama:-2},next:'q2'},
+ q2:{who:'lord',cast:1,t:'Segunda. ¿Qué organización criminal lleva años investigando Erin Norton?',c:[
+   {t:'Los Blackwood',go:'q2n'},{t:'Los Moriarty',go:'q2n'},{t:'Los Coleman',inc:'q',go:'q2s'}]},
+ q2s:{who:'lord',cast:1,t:'Correcto. Al menos os habéis leído el libro que vendéis.',fx:{fama:2},next:'ret1'},
+ q2n:{who:'lord',cast:1,t:'¡Los Coleman! ¿Ni los villanos de vuestro propio libro? Me falta el aire.',fx:{fama:-3,pareja:-2},next:'ret1'},
+ ret1:{who:'nar',cast:1,cats:1,t:'Justo antes de la última pregunta, Merlín salta al mostrador y se tumba encima de la hoja de respuestas de Lord Peñas. Meiga empieza a afilarse las uñas en una primera edición.',dice:[[1,3,'ret2'],[4,6,'ret3']]},
+ ret2:{who:'lord',cast:1,cats:1,t:'¡¿Gatos en Galatea?! ¡Encima de mi primera edición! Os resto un acierto por daños morales.',fx:{fama:-3},set:'restaQ',next:'q3'},
+ ret3:{who:'lord',cast:1,cats:1,t:'(Acariciando a Merlín sin darse cuenta) Hum. Un tuxedo. Tiene porte de lector. Que no vuelva a pasar. Siguiente pregunta.',fx:{pareja:2},next:'q3'},
+ q3:{who:'lord',cast:1,t:'Última. Me he enterado de una cosa… ¿Pero os habéis atrevido en la editorial a publicar a Lorca? ¿A LORCA? Pues demostrad que estáis a la altura: ¿cuál de estas obras es suya?',c:[
+   {t:'«Romancero gitano»',inc:'q',go:'q3s'},{t:'«Campos de Castilla»',go:'q3n'},{t:'«Marinero en tierra»',go:'q3n'}]},
+ q3s:{who:'lord',cast:1,t:'«Romancero gitano». Correcto. Bueno… quizá sí estéis a la altura de vuestro atrevimiento. Quizá.',fx:{fama:2},next:'re9'},
+ q3n:{who:'lord',cast:1,t:'«Romancero gitano». Os atrevéis a publicar a Lorca y no reconocéis su obra más famosa. Qué atrevimiento. Qué inconsciencia.',fx:{fama:-2},next:'re9'},
+ re9:{who:'nar',cast:1,t:s=>{const q=Math.max(0,(s.flags.q||0)-(s.flags.restaQ?1:0)+(s.flags.comas?1:0));return q>=3?'¡Pleno! Lord Peñas retira a Cervantes del escaparate y coloca vuestro libro en el centro, con un foco.':q===2?'Dos aciertos. El libro va a la mesa de novedades, bien visible, justo al lado de la caja.':'Pocos aciertos. El libro va a la estantería del fondo, entre «Cocina sin gluten» y «El arte de la cerámica».'},fx:s=>{const q=Math.max(0,(s.flags.q||0)-(s.flags.restaQ?1:0)+(s.flags.comas?1:0));return q>=3?{ventas:900,fama:10}:q===2?{ventas:550,fama:5}:{ventas:150}},next:'re10'},
+ re10:{who:'lord',cast:1,t:s=>(s.flags.q||0)-(s.flags.restaQ?1:0)+(s.flags.comas?1:0)>=2?'Beatriz… no se lo digas a nadie, pero he encargado doscientos ejemplares más. Para los clientes. Y uno para mí, firmado.':'Volved cuando hayáis leído más. Y tú, Beatriz, quita esa coma de la página 34.',fx:s=>(s.flags.q||0)-(s.flags.restaQ?1:0)+(s.flags.comas?1:0)>=2?{pareja:4,ventas:200}:{pareja:-3},talk:'bea',next:'sum2'},
+ sum2:{type:'summary',city:'Reus',next:nextStop},
+ madrid:{type:'card',city:'Madrid',sub:'Gran Vía, luces de Navidad… y un enemigo bajito',next:'md1'},
+ md1:{bg:'madrid',cast:1,who:'nar',t:'Madrid. Gran Vía, luces de Navidad y la presentación más importante de la gira: una gran librería, cien sillas y hasta un periodista de la radio.',next:'md2'},
+ md2:{who:'giannina',cast:1,t:'He venido desde Salou con la toga en la maleta. Por si acaso. Isa me ha contado quién ronda por aquí.',next:'mdt1'},
+ md3:{who:'nar',cast:1,boss:1,t:'Se abre la puerta. Entra un hombre con americana gris, barba recortada, sonrisa de anuncio y unas alzas que crujen a cada paso.',next:'md4'},
+ md4:{who:'javi',cast:1,boss:1,t:'Bea. Pichu. Qué sorpresa… que os hayan dejado presentar aquí. Mido 1,70, por cierto. Por si alguien preguntaba.',next:'md5'},
+ mdt1:{who:'nar',cast:1,cats:1,t:'Mientras os preparáis, Meiga sale de la maleta con aire culpable. Bea busca su cuaderno de notas, el de los tachones… y no lo encuentra.',dice:[[1,3,'mdt2'],[4,6,'mdt3']]},
+ mdt2:{who:'bea',cast:1,cats:1,t:'¡Meiga ha escondido mi cuaderno! Lo necesitaba para el duelo. Tendremos que apañarnos sin él.',set:'sinCuaderno',next:'md3'},
+ mdt3:{who:'pichu',cast:1,cats:1,t:'¡Aquí está! Meiga lo había escondido debajo del forro de la maleta. Un poco mordisqueado, pero se lee.',next:'md3'},
+ md5:{who:'nar',cast:1,boss:1,duel:1,t:'¡Empieza el duelo! Cada buena respuesta hunde la credibilidad de Javi Marcos. Si llega a cero antes del final, la presentación es vuestra.',onEnter:s=>{s.boss=100},next:'d1'},
+ d1:{who:'javi',cast:1,boss:1,duel:1,t:'(Con la voz quebrada) Bea… estoy pasando una etapa durísima. Mercurio está retrógrado, se me ha roto la funda del móvil y encima tú triunfas. ¿No ves el daño que me haces?',c:[
+   {t:'Pedirle perdón tres veces y regalarle cinco libros',fx:{dinero:-40,fama:-3},go:'d1a'},
+   {t:'«Javi, el victimismo ya no cuela. Ni en el podcast coló»',fx:{boss:-35,fama:3},go:'d1b'},
+   {t:'Cambiar de tema: «Oye, Javi, ¿cuánto dices que medías?»',fx:{boss:-25},go:'d1c'}]},
+ d1a:{who:'javi',cast:1,boss:1,duel:1,t:'Cinco. Bueno. Supongo que me ayudará a superar lo de la funda. La próxima vez que sean diez.',next:'d2'},
+ d1b:{who:'giannina',cast:1,boss:1,duel:1,t:'Que conste en acta: el señor Marcos ha usado esta semana ya once dramas personales para dar pena. Y es martes.',next:'d2'},
+ d1c:{who:'javi',cast:1,boss:1,duel:1,t:'1,70. Uno. Setenta. (Las alzas crujen). ¿Por qué todo el mundo me pregunta eso?',next:'d2'},
+ d2:{who:'javi',cast:1,boss:1,duel:1,t:'(Al público) Os voy a contar un secreto: esta novela no la escribió Bea. Contrató a alguien. Lo sé de muy buena tinta.',c:[
+   {t:'Enfadarse y gritarle delante de todos',fx:{fama:-8,pareja:-2},go:'d2a'},
+   {t:'Enseñar el cuaderno de Bea, con doscientos tachones por página',fx:s=>s.flags.sinCuaderno?{fama:-3}:{boss:-35,fama:5},go:s=>s.flags.sinCuaderno?'d2x':'d2b'},
+   {t:'«¡Giannina, todo tuyo!»',fx:{boss:-35,fama:3},go:'d2c'}]},
+ d2a:{who:'nar',cast:1,boss:1,duel:1,t:'Bea pierde los nervios. El periodista de la radio lo graba todo. Javi Marcos sonríe por primera vez en toda la tarde.',next:'d3'},
+ d2x:{who:'bea',cast:1,boss:1,duel:1,t:'El cuaderno… el cuaderno lo tiene Meiga. Escondido. En algún sitio. (Javi Marcos sonríe triunfal.)',next:'d3'},
+ d2b:{who:'nar',cast:1,boss:1,duel:1,t:'El público ve los tachones, las flechas, las notas al margen y una mancha de tomate de Salou. Nadie que no sea Bea podría ser tan perfeccionista. Ni siquiera una alumna de la Victoria Regina.',next:'d3'},
+ d2c:{who:'giannina',cast:1,boss:1,duel:1,t:'¡Protesto! Eso es difamación, señor Marcos. Y tengo cien testigos sentados en esas sillas. ¿Quiere seguir hablando? Porque yo cobro por horas.',next:'d3'},
+ d3:{who:'javi',cast:1,boss:1,duel:1,t:'(Susurrándole a Pichu) Pichu, entre tú y yo: Bea dice por ahí que te pierdes con el GPS porque no te enteras de nada. Me lo dijo ella.',c:[
+   {t:'Pichu se enfada con Bea y se va a comer solo',fx:{pareja:-15},go:'d3a'},
+   {t:'Pichu se lo pregunta a Bea, delante de él',fx:{boss:-35,pareja:8},go:'d3b'},
+   {t:'Pichu: «Javi, criticar por la espalda ya lo hacías en el podcast. Por eso te echaron»',fx:{boss:-30,pareja:2},go:'d3c'}]},
+ d3a:{who:'nar',cast:1,boss:1,duel:1,t:'Pichu se marcha a por un bocadillo de calamares. Bea se queda sola en el escenario. Javi Marcos se frota las manos.',next:'d4'},
+ d3b:{who:'bea',cast:1,boss:1,duel:1,t:'¿Que te pierdes con el GPS? Sí, siempre. Pero eso se lo digo a TI, a la cara, con cariño. A él no le he contado nada en mi vida.',next:'d4'},
+ d3c:{who:'nar',cast:1,boss:1,duel:1,t:'Silencio en la sala. Alguien al fondo murmura «es verdad, lo escuché en el comunicado». Javi Marcos se pone de puntillas sobre las alzas, como si eso le diera la razón.',next:'d4'},
+ d4:{who:'javi',cast:1,boss:1,duel:1,t:'Muy bien. Si seguís con esto, me voy. Y me llevo a mis cuarenta seguidores. Bueno, a treinta y dos. Ocho son mi madre con distintas cuentas.',c:[
+   {t:'Cancelar la presentación para no hacerle daño',fx:{fama:-10,ventas:-200},go:'d4a'},
+   {t:'«La puerta es grande, Javi. Cabes de sobra»',fx:{boss:-25,fama:3},go:'d4b'},
+   {t:'Invitarle a subir y leer juntos un fragmento del libro',fx:{boss:-40,fama:6},go:'d4c'}]},
+ d4a:{who:'nar',cast:1,boss:1,duel:1,t:'Recogéis las sillas en silencio. Javi Marcos se queda en la puerta, saludando a los que salen como si la presentación fuera suya.',next:'dfin'},
+ d4b:{who:'nar',cast:1,boss:1,duel:1,t:'Javi Marcos mira la puerta. Mira al público. Mira sus alzas. Y por primera vez, duda.',next:'dfin'},
+ d4c:{who:'nar',cast:1,boss:1,duel:1,t:'Javi Marcos, desarmado, sube al escenario. Lee un fragmento con una voz sorprendentemente buena. El público aplaude… a Bea.',next:'dfin'},
+ dfin:{who:'nar',cast:1,boss:1,duel:1,t:s=>s.boss<=0?'¡CREDIBILIDAD A CERO! Javi Marcos se baja de las alzas, se pone a la cola y pide un libro firmado. «Para mi madre», dice. Mentira: es para él.':'Javi Marcos aguanta el duelo. Sale por la puerta con la cabeza alta (bueno, todo lo alta que puede) y deja la sala con mal ambiente.',fx:s=>s.boss<=0?{ventas:1500,fama:15}:{ventas:400,fama:-6},next:'md9'},
+ md9:{who:'pichu',cast:1,t:s=>s.boss<=0?'Pinchosa, ¿lo has visto? ¡Le hemos ganado! Esto hay que celebrarlo… con un bocadillo de calamares.':'Bueno… no ha salido perfecto. Pero el libro sigue siendo tuyo, y el bocadillo de calamares también.',set:'madridHecho',next:'sum3'},
+ sum3:{type:'summary',city:'Madrid',next:nextStop},
+ doshermanas:{type:'card',city:'Dos Hermanas',sub:'Feria, farolillos y buñuelos',next:'dh1'},
+ dh1:{bg:'feria',cast:1,who:'nar',t:'Dos Hermanas, el pueblo de Pichu, está de Feria: farolillos, sevillanas por todas partes y un olor a buñuelos que se huele desde la portada.',next:'dh2'},
+ dh2:{who:'pichu',cast:1,t:'Bea, aquí juego en casa. Conozco a todo el mundo. Y sobre todo, conozco a todos los buñueleros.',next:'dh3'},
+ dh3:{who:'nar',cast:1,t:'La familia de Pichu os ha guardado sitio en su caseta para presentar el libro. Pero hay una parada obligatoria antes: el puesto de buñuelos de Manolo.',next:'dh4'},
+ dh4:{who:'manolo',cast:1,t:'¡Pichu, chiquillo, cuánto tiempo! ¿Qué os pongo: con azúcar, con chocolate o con dulce de leche?',c:[
+   {t:'Un cucurucho con azúcar, como siempre',fx:{dinero:-5,pareja:4},go:'dh5a'},
+   {t:'Con chocolate… mucho chocolate',fx:{dinero:-6,pareja:3},set:'choco',go:'dh5b'},
+   {t:'Tres docenas para regalar en la presentación',fx:{dinero:-30,fama:6},set:'regalo',go:'dh5c'}]},
+ dh5a:{who:'nar',cast:1,t:'Recién hechos, crujientes por fuera y tiernos por dentro. Bea entiende por fin por qué Pichu habla de este puesto como si fuera un monumento.',next:'dh6'},
+ dh5b:{who:'bea',cast:1,t:'Pinchoso… mi ejemplar de lectura. Primero tomate en Salou y ahora chocolate en Dos Hermanas. Esto ya no es un libro: es un mapa de la gira.',next:'dh6'},
+ dh5c:{who:'manolo',cast:1,t:'¡Tres docenas! Esto en la Feria no se veía desde la boda de la prima de Pichu. Os lo apunto en la pizarra.',next:'dh6'},
+ dh6:{who:'manolo',cast:1,t:'Oye, ¿y eso que lleváis es un libro? ¡Pues os lo pongo aquí en el puesto, al lado de las palomitas! Cucurucho y novela: quince euros.',c:[
+   {t:'¡Trato hecho! Libros en el puesto de buñuelos',fx:{ventas:450,fama:3},set:'puesto',go:'dh7a'},
+   {t:'Gracias, Manolo, pero el libro es para la caseta',fx:{fama:2},go:'dh7b'}]},
+ dh7a:{who:'nar',cast:1,t:'En una hora, Manolo vende más libros que muchas librerías en un mes. Su argumento: «Si te gustan los buñuelos, te gusta la novela. Es ciencia».',next:'dh8'},
+ dh7b:{who:'nar',cast:1,t:'Manolo lo entiende perfectamente, aunque se queda con un ejemplar para leerlo entre tanda y tanda.',fx:{ventas:1},next:'dh8'},
+ dh8:{who:'nar',cast:1,t:'En la caseta, Juan y Meli, los padres de Pichu, han colgado una pancarta hecha a mano y han montado un escenario con dos mesas plegables.',next:'dhp1'},
+ dhp1:{who:'meli',cast:1,t:'¡Hijo! ¿Has comido? Bea, guapa, siéntate, que os he guardado sitio y un plato de jamón. Y una servilleta, que ya me han contado lo de las manchas.',next:'dhp2'},
+ dhp2:{who:'juanp',cast:1,t:'Yo ya me he leído el libro. Bueno, la contraportada. Pero muy bien escrita, ¿eh? Se lo he recomendado a toda la caseta.',fx:{ventas:120},next:'dht1'},
+ dht1:{who:'nar',cast:1,cats:1,t:'¡Alerta felina! Meiga y Merlín se han escapado del coche y se han colado en la caseta. Meiga mira fijamente el jamón. Merlín mira fijamente la pancarta.',dice:[[1,2,'dht2'],[3,4,'dht3'],[5,6,'dht4']]},
+ dht2:{who:'nar',cast:1,cats:1,t:'Merlín se cuelga de la pancarta y la arranca entera. Meiga se lleva media loncha de jamón. El escenario de mesas plegables tiembla peligrosamente.',fx:{fama:-5,pareja:-2},next:'dh8b'},
+ dht3:{who:'meli',cast:1,cats:1,t:'¡Fuera de ahí, bichos! …Bueno, venga, un poquito de jamón. Pero solo un poquito, que esto es para la presentación.',fx:{dinero:-8},next:'dh8b'},
+ dht4:{who:'nar',cast:1,cats:1,t:'Los gatos posan con los padres de Pichu bajo la pancarta. Alguien hace una foto y en una hora está en todos los grupos de WhatsApp del pueblo.',fx:{fama:5},next:'dh8b'},
+ dh8b:{who:'nar',cast:1,t:'Suena una sevillana. Toda la caseta mira a Bea. Es el momento.',c:[
+   {t:'Bea lee el primer capítulo… bailando sevillanas',fx:{fama:12,pareja:4},go:'dh9a'},
+   {t:'Pichu traduce el libro al andaluz en directo',fx:{fama:9,pareja:5},go:'dh9b'},
+   {t:'Presentación clásica, aunque haya ruido',fx:{fama:2},go:'dh9c'}]},
+ dh9a:{who:'nar',cast:1,t:'Bea es teatrera de nacimiento: lee, gira, da palmas y remata el capítulo con un «¡olé!». La caseta entera se pone en pie.',fx:s=>({ventas:s.flags.regalo?650:500}),next:'dh10'},
+ dh9b:{who:'pichu',cast:1,t:'«Erin Norton yegó a la ehcuela Victoria Regina y pidió un té. A las cinco y diez, que la niña es un desastre». ¡Y la caseta se viene abajo!',fx:s=>({ventas:s.flags.regalo?550:420}),next:'dh10'},
+ dh9c:{who:'nar',cast:1,t:'Entre el ruido de la Feria solo se oye la mitad. Pero la familia de Pichu aplaude como si fuera el Nobel.',fx:s=>({ventas:s.flags.regalo?330:200}),next:'dh10'},
+ dh10:{who:'nar',cast:1,t:'De madrugada, toca volver al coche. Pichu saca el móvil: «Tranquila, que pongo el GPS».',c:[
+   {t:'Seguir al GPS',fx:{pareja:-4,dinero:-10},go:'dh11a'},
+   {t:'Seguir el olor a buñuelos hasta la salida',fx:{pareja:4},go:'dh11b'}]},
+ dh11a:{who:'nar',cast:1,t:'Cuarenta minutos después, el GPS anuncia con orgullo: «Ha llegado a su destino». Estáis en Utrera.',talk:'pichu',next:'sum4'},
+ dh11b:{who:'nar',cast:1,t:'El olor a buñuelos nunca falla. Diez minutos después estáis en el coche, con una docena de regalo de Manolo «para el camino».',next:'sum4'},
+ sum4:{type:'summary',city:'Dos Hermanas',next:nextStop},
+ santiago:{type:'card',city:'Santiago',sub:'Gran final: lluvia, Obradoiro y la quedada de siempre',next:'sg1'},
+ sg1:{bg:'santiago',cast:1,who:'nar',t:'Santiago de Compostela. Llueve, como siempre. En la plaza del Obradoiro os espera el grupo de siempre: Santi, Berta, Edgar, Isa, Yolanda, Esti… y unos cuantos más.',next:'sg2'},
+ sg2:{who:'berta',cast:1,t:'¡Por fin! Hemos reservado en la pulpería de siempre. Y Santi se ha traído el libro subrayado, como si fuera para el canal.',next:'sg3'},
+ sg3:{who:'santi',cast:1,t:'Bea, tengo preguntas. Muchas. ¿Qué más se enseña en la Victoria Regina? ¿Los Coleman volverán? Como en un directo, pero sin el chat metiendo prisa.',next:'sg4'},
+ sg4:{who:'yolanda',cast:1,t:s=>`Isa y yo traemos noticias de la editorial: ¡lleváis ${dots(s.ventas)} libros vendidos! ${s.ventas>=4000?'Esto pinta muy, muy bien.':'Hay que dar el último empujón.'}`,next:'sg4b'},
+ sg4b:{who:'yolanda',cast:1,t:'Y otra cosa: ¿os acordáis de los comentarios de los lectores beta? ¿De los de Jill, que dolían como un examen de Lord Peñas? Pues Jill ha mandado un mensaje: «No está mal». Viniendo de ella, es un Nobel.',fx:{fama:3},next:'sg5'},
+ sg5:{who:'isa',cast:1,t:s=>s.flags.regalo||s.flags.puesto?'¿Es verdad que habéis vendido libros en un puesto de buñuelos? ¿Y no habéis traído ni uno? ¿Ni un buñuelo?':'¿Y de Dos Hermanas no habéis traído buñuelos? Pichu, me decepcionas.',next:'sg6'},
+ sg6:{who:'edgar',cast:1,t:'Yo vengo por el pulpo, pero me quedo por el libro. Bueno, y por el pulpo.',next:'sg6b'},
+ sg6b:{who:'nar',cast:1,t:'Llega el pulpo. Treinta segundos después, Bea tiene una mancha de pimentón en el jersey. Esti le pasa una servilleta sin decir nada: a estas alturas, ya es tradición.',next:'ps1'},
+ ps1:{who:'isa',cast:1,t:'¡Y de postre, pastel! Lo he hecho yo. Receta secreta de la familia. No preguntéis por los ingredientes. En serio: no preguntéis.',next:'ps2'},
+ ps2:{who:'nar',cast:1,t:'Bea se come un trozo. Luego otro. Luego rebaña el plato. Pichu, prudente, se limita a mirar el pastel con desconfianza.',next:'ps3'},
+ ps3:{who:'nar',cast:1,psy:1,t:'Cinco minutos después, el pulpo empieza a cantar sevillanas. Las torres de la catedral se vuelven de gominola. Y en la mesa, tomando el té a las cinco y diez, aparece… Erin Norton.',next:'ps4'},
+ ps4:{who:'erin',cast:1,psy:1,t:'Bea, querida. Soy tu personaje. Vengo desde la Victoria Regina con una queja formal: ¿por qué me haces tomar el té a las cinco y diez? Es humillante.',c:[
+   {t:'Pedirle perdón y prometerle una segunda parte',fx:{fama:4},go:'ps5a'},
+   {t:'Pedirle consejos de espía para vender más libros',go:'ps5b'},
+   {t:'Abrazar a Erin (que en realidad es Pichu)',fx:{pareja:8},go:'ps5c'}]},
+ ps5a:{who:'erin',cast:1,psy:1,t:'Acepto. Pero en la segunda parte quiero un caballo, un sombrero mejor y que los Coleman sean el doble de malvados.',next:'ps6'},
+ ps5b:{who:'erin',cast:1,psy:1,t:'Lección uno de la Victoria Regina: infíltrate, sonríe y vende. Tira el dado, querida. A ver si tienes madera de espía.',dice:[[1,3,'ps5m'],[4,6,'ps5w']]},
+ ps5m:{who:'nar',cast:1,psy:1,t:'Bea intenta infiltrarse en la cocina de la pulpería «como una espía». El cocinero la invita amablemente a salir. Dos veces.',fx:{fama:-2,pareja:2},next:'ps6'},
+ ps5w:{who:'nar',cast:1,psy:1,t:'Bea se acerca a la mesa de al lado con su mejor sonrisa de espía… y les vende seis ejemplares a un grupo de peregrinos. La técnica Victoria Regina funciona.',fx:{ventas:400,fama:3},next:'ps6'},
+ ps5c:{who:'pichu',cast:1,psy:1,t:'Eh… Bea, soy yo. Pichu. Tu culoncito. …Vale, vale, soy Erin Norton. Lo que tú digas, pinchosa.',next:'ps6'},
+ ps6:{who:'nar',cast:1,psy:1,cats:1,t:'Meiga y Merlín aparecen flotando con togas de juez de la Victoria Regina. Al fondo, Javi Marcos mide dos metros. Lord Peñas, subido a una nube, corrige las comas del cielo.',next:'ps7'},
+ ps7:{who:'nar',cast:1,t:'Media hora después, todo vuelve a la normalidad. Bea no recuerda casi nada. Isa sonríe, recoge lo que queda del pastel y no da ninguna explicación.',next:'ps8'},
+ ps8:{who:'isa',cast:1,t:'¿Qué? Es la receta de mi abuela. Lleva harina, huevos… y cosas. ¿Alguien quiere más?',next:'sg7'},
+ sg7:{who:'esti',cast:1,t:'Compañeros, compañeras, amigos del pulpo: propongo un brindis. Por Bea, por Pichu, por la gira… y por que Javi Marcos siga midiendo 1,50. ¿Votos a favor? Aprobado por unanimidad.',fx:{pareja:3},next:'sg8'},
+ sg8:{who:'nar',cast:1,t:'Última decisión de la gira. ¿Cómo dais el empujón final?',c:[
+   {t:'Lectura sorpresa en el Obradoiro, bajo la lluvia',fx:{fama:12,ventas:700},go:'sg9a'},
+   {t:'Un directo especial de LCC con todo el grupo',fx:{fama:8,ventas:1000},go:'sg9b'},
+   {t:'Olvidarse de vender y celebrarlo con los amigos',fx:{pareja:12,ventas:200},go:'sg9c'}]},
+ sg9a:{who:'nar',cast:1,t:'Bea lee bajo un paraguas que sujeta Pichu. Los peregrinos se paran. Un grupo de turistas japoneses compra veinte ejemplares sin entender una palabra.',next:'sg10'},
+ sg9b:{who:'santi',cast:1,t:'¡Estamos en directo! Hoy, en La Canción Continúa, una invitada muy especial… y un Pichu que no para de pedir pulpo fuera de plano.',next:'sg10'},
+ sg9c:{who:'nar',cast:1,t:'Pulpo, risas, anécdotas de la gira y un Pichu contando lo de Utrera por tercera vez. No se vende casi nada. Da exactamente igual.',next:'sg10'},
+ sg10:{who:'nar',cast:1,t:s=>s.boss<=0?'Llega un mensaje de Javi Marcos: «Enhorabuena. El libro es para mi madre». Todos sabéis que es para él.':'Llega un mensaje: Javi Marcos ha puesto una reseña de una estrella. Texto: «No lo he leído, pero me ha hecho daño». Media hora después la borra.',fx:s=>s.boss<=0?{fama:3}:{ventas:-250},next:'sg11'},
+ sg11:{who:'nar',cast:1,t:'Y entonces llega el boca a boca: toda la fama ganada durante la gira se convierte en lectores nuevos. Es hora de ver cómo termina vuestra historia…',fx:s=>({ventas:Math.round(s.fama*95)}),next:'final'},
+ final:{type:'final'},
+ r1:{bg:'carretera',cast:1,who:'nar',t:'¡PUM! Pinchazo en mitad de la autovía. Pichu mira la rueda. Bea mira a Pichu. Los gatos maúllan desde el maletero.',c:[
+   {t:'Cambiar la rueda vosotros mismos',go:'r1d'},
+   {t:'Llamar a la grúa y esperar',fx:{dinero:-40,pareja:2},go:'r1g'}]},
+ r1d:{who:'nar',cast:1,t:'Gato hidráulico en mano (el otro gato, Merlín, mirando). ¿Lo conseguiréis?',dice:[[1,2,'r1m'],[3,6,'r1b']]},
+ r1m:{who:'nar',cast:1,t:'Dos horas, tres tornillos perdidos y las manos negras. Bea consigue mancharse de grasa hasta el flequillo. Al menos la rueda está puesta… del revés.',fx:{pareja:-5,dinero:-15},next:'rEnd'},
+ r1b:{who:'nar',cast:1,t:'¡Como en boxes de Fórmula 1! Quince minutos y listos. Os chocáis los cinco y Pichu se lo cuenta orgulloso a todo el que pasa.',fx:{pareja:6},next:'rEnd'},
+ r1g:{who:'nar',cast:1,t:'La grúa tarda cuarenta minutos. Pichu aprovecha para comerse un bocadillo de tortilla sentado en el quitamiedos. Bea lee. Hay paz.',next:'rEnd'},
+ r2:{bg:'carretera',cast:1,who:'nar',t:'Parada técnica en un área de servicio. Pichu huele a bocadillos. Bea ha visto una estantería giratoria llena de libros de bolsillo.',c:[
+   {t:'Bocata para Pichu y chocolate para Bea',fx:{dinero:-12,pareja:5},go:'r2a'},
+   {t:'Dejar que Bea «solo mire» los libros',fx:{dinero:-32},go:'r2b'},
+   {t:'No parar: vamos tarde',fx:{pareja:-6},go:'r2c'}]},
+ r2a:{who:'nar',cast:1,t:'Bocadillo de lomo con queso y una tableta de chocolate. Bea se mancha la manga de chocolate en el primer mordisco. Récord personal.',next:'rEnd'},
+ r2b:{who:'nar',cast:1,t:s=>Math.random()<.5?'Bea «solo mira» y sale con cuatro libros. Pero en la caja, un camionero ve su novela en la bolsa y encarga diez para su club de lectura de la radio.':'Bea «solo mira» y sale con cuatro libros. Y un marcapáginas. Y un llavero con forma de libro.',fx:()=>Math.random()<.5?{ventas:180}:{},next:'rEnd'},
+ r2c:{who:'pichu',cast:1,t:'Vale, no paramos. Pero que conste en acta que tengo hambre. Mucha. Lo vas a oír cada diez minutos.',next:'rEnd'},
+ r3:{bg:'carretera',cast:1,who:'nar',t:'El coche empieza a hacer un ruido muy raro. Un «grrr-miau-grrr» que sale de la parte de atrás.',dice:[[1,2,'r3a'],[3,4,'r3b'],[5,6,'r3c']]},
+ r3a:{who:'nar',cast:1,t:'Avería de verdad. Taller de carretera, mecánico con lápiz en la oreja y factura con muchos ceros.',fx:{dinero:-55,pareja:-2},next:'rEnd'},
+ r3b:{who:'nar',cast:1,cats:1,t:'Era Merlín, dentro de una caja de libros, mordisqueando las esquinas de tres ejemplares. Ya no se pueden vender. Meiga lo vigilaba, muy orgullosa.',fx:{ventas:-40,dinero:-10},next:'rEnd'},
+ r3c:{who:'nar',cast:1,t:'Era la radio, mal sintonizada entre dos emisoras. Os reís tanto que Pichu se pasa la salida. Otra vez.',fx:{pareja:4},next:'rEnd'},
+ r4:{bg:'carretera',cast:1,who:'nar',t:'En la gasolinera venden… ¿sushi? Una bandeja de ocho piezas, con pinta sospechosa. Bea lo mira con deseo.',c:[
+   {t:'Probarlo: ¿qué puede salir mal?',go:'r4d'},
+   {t:'Mejor esperar al próximo pueblo',fx:{pareja:-2},go:'r4n'}]},
+ r4d:{who:'nar',cast:1,t:'Bea coge los palillos. Pichu cierra los ojos.',dice:[[1,2,'r4m'],[3,6,'r4b']]},
+ r4m:{who:'nar',cast:1,t:'El sushi de gasolinera era exactamente lo que parecía. Bea pasa el resto del viaje con mala cara y la ventanilla bajada.',fx:{fama:-3,pareja:-2,dinero:-9},next:'rEnd'},
+ r4b:{who:'bea',cast:1,t:'¡Está buenísimo! Mejor que en muchos restaurantes. Eso sí… me he manchado de soja. Obviamente.',fx:{pareja:4,dinero:-9},next:'rEnd'},
+ r4n:{who:'nar',cast:1,t:'Bea se pasa los siguientes cincuenta kilómetros hablando del sushi que no se ha comido.',next:'rEnd'},
+ r5:{bg:'carretera',cast:1,who:'nar',cats:1,t:'Área de servicio. Abrís el maletero para coger agua y… ¡zas! Meiga y Merlín salen disparados entre los coches.',c:[
+   {t:'Buscarlos con una lata de atún',go:'r5d'},
+   {t:'Bea los llama con su voz de espía británica',fx:{pareja:3},go:'r5b'}]},
+ r5d:{who:'nar',cast:1,cats:1,t:'Lata de atún en mano, empezáis la búsqueda.',dice:[[1,3,'r5m'],[4,6,'r5f']]},
+ r5m:{who:'nar',cast:1,cats:1,t:'Hora y media buscándolos. Aparecen dormidos encima del techo de un autobús de jubilados. Llegáis tardísimo.',fx:{fama:-4,pareja:-2},next:'rEnd'},
+ r5f:{who:'nar',cast:1,cats:1,t:'El sonido de la lata funciona en cinco segundos. Los dos vuelven corriendo como si nada hubiera pasado.',fx:{pareja:2},next:'rEnd'},
+ r5b:{who:'bea',cast:1,cats:1,t:'«Agent Meiga, Agent Merlin: report to the car, immediately.» …Funciona. No sé por qué, pero funciona.',next:'rEnd'},
+ r6:{bg:'carretera',cast:1,who:'nar',t:'Atasco monumental. Dos horas parados según el navegador. Pichu ya tiene el dedo encima del GPS.',c:[
+   {t:'Bea lee el libro en voz alta para pasar el rato',fx:{pareja:6},go:'r6a'},
+   {t:'Pichu busca un atajo con el GPS',go:'r6d'}]},
+ r6a:{who:'nar',cast:1,t:'Bea lee con todas las voces. El conductor de al lado baja la ventanilla para escuchar y, al final, os pide uno firmado.',fx:{ventas:1},next:'rEnd'},
+ r6d:{who:'pichu',cast:1,t:'Confía en mí. Esta vez sí.',dice:[[1,4,'r6m'],[5,6,'r6b']]},
+ r6m:{who:'nar',cast:1,t:'El atajo acaba en un camino de tierra, después en una granja y, finalmente, en el mismo atasco, pero más atrás.',fx:{pareja:-4,dinero:-10},next:'rEnd'},
+ r6b:{who:'pichu',cast:1,t:'¡¿Lo ves?! ¡Funciona! Apúntalo, Bea: el día en que el GPS y yo nos pusimos de acuerdo.',fx:{pareja:4},next:'rEnd'},
+ rEnd:{who:'nar',cast:1,t:'Por fin, de vuelta a la carretera. Siguiente parada a la vista.',next:s=>s.nextCity}
+};
+
+/* ---------- MOTOR ---------- */
+let busy=false,mode='boot',sel=0,typing=false,finish=null,lock=0,node=null;
+const LAYERS={carta:'carta',title:'title',map:'map',dialog:'choices',card:'card',summary:'sum',end:'end'};
+function opts(){const l=$(LAYERS[mode]);return l?[...l.querySelectorAll('.opt')]:[]}
+function setSel(i,silent){const o=opts();if(!o.length)return;sel=(i+o.length)%o.length;o.forEach((e,j)=>e.classList.toggle('sel',j===sel));try{o[sel].focus({preventScroll:true})}catch(e){}if(mode==='map')mapPanel(o[sel].dataset.city);if(!silent)sfx('move')}
+function screen(name){$('test').classList.toggle('hide',name!=='test');if(name!=='dlg'){stage.classList.remove('psy');window._psy=false}$('carta').classList.toggle('hide',name!=='carta');if(name!=='dlg'){$('bossbar').classList.add('hide')}['title','map','card','sum','end'].forEach(s=>$(s).classList.toggle('hide',s!==name));$('dlg').classList.toggle('hide',name!=='dlg');$('hud').classList.toggle('hide',name==='title');$('mus').classList.remove('hide')}
+function save(){const d={st,cur,chap};try{localStorage.setItem('giraSerpiente',JSON.stringify(d))}catch(e){}}
+const resolve=x=>typeof x==='function'?x(st):x;
+function go(id){if(!S[id])return;busy=false;node=S[id];cur=id;save();if(node.bg)setBg(node.bg);if(node.onEnter)node.onEnter(st);
+  if(node.type==='map')return showMap();if(node.type==='card')return showCard(node);if(node.type==='summary')return showSummary(node);if(node.type==='end')return showEnd();if(node.type==='final')return showFinal();showLine(node)}
+function showLine(n){mode='dialog';screen('dlg');$('cast').classList.toggle('hide',!n.cast);
+  const who=n.who,box=$('box');box.classList.toggle('nar',who==='nar');
+  ['bea','pichu'].forEach(k=>$('a-'+k).classList.toggle('talk',who===k||n.talk===k));
+  stage.classList.toggle('psy',!!n.psy);window._psy=!!n.psy;$('javi').classList.toggle('hide',!n.boss);$('gatos').classList.toggle('hide',!n.cats);$('bossbar').classList.toggle('hide',!n.duel);if(n.duel)$('bossfill').style.width=(st.boss??100)+'%';
+  if(who!=='nar'){const P=PEOPLE[who];$('who').textContent=P.name;$('ava').innerHTML=P.cat?`<div style="transform:scale(.95) translateY(18px)">${cats()}</div>`:P.d?person(P.d):`<svg viewBox="0 0 200 200" style="transform:none"><rect width="200" height="200" fill="${P.col}"/><text x="100" y="134" text-anchor="middle" font-family="Limelight,Georgia" font-size="104" fill="#fdf6e3">${P.ini}</text></svg>`}
+  $('choices').innerHTML='';$('more').classList.add('hide');$('dice').classList.add('hide');diceReady=false;
+  if(n.fx)setTimeout(()=>applyFx(n.fx),300);
+  clearTimeout(window._tm);const text=resolve(n.t),el=$('txt');let i=0;typing=true;
+  const done=()=>{typing=false;finish=null;if(n.c){const ord=n.c.map((c,j)=>j).sort(()=>Math.random()-.5);$('choices').innerHTML=ord.map(j=>`<div class="opt ch" tabindex="0" data-i="${j}">${n.c[j].t}</div>`).join('');setSel(0,true)}else if(n.dice)showDice();else $('more').classList.remove('hide')};
+  const tick=()=>{i++;el.textContent=text.slice(0,i);if(i%3===0)sfx('type');if(i>=text.length)return done();const p=text[i-1];window._tm=setTimeout(tick,'.?!…'.includes(p)?170:p===','?90:24)};
+  finish=()=>{clearTimeout(window._tm);el.textContent=text;done()};tick();
+}
+function choose(j){busy=true;const c=node.c[j];sfx('ok');$('choices').innerHTML='';if(c.set)st.flags[c.set]=1;if(c.inc)st.flags[c.inc]=(st.flags[c.inc]||0)+1;applyFx(c.fx);setTimeout(()=>go(resolve(c.go)),c.fx?900:250)}
+function advance(){sfx('ok');go(resolve(node.next))}
+
+const PIPS={1:[[50,50]],2:[[28,28],[72,72]],3:[[26,26],[50,50],[74,74]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[26,26],[74,26],[50,50],[26,74],[74,74]],6:[[28,24],[72,24],[28,50],[72,50],[28,76],[72,76]]};
+const dieSvg=n=>`<svg viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="18" fill="#fdf6e3" stroke="#e9c46a" stroke-width="4"/>${n?PIPS[n].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${n>=4?'#0e4d3f':'#c8463a'}"/>`).join(''):'<text x="50" y="68" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="52" fill="#0e4d3f">?</text>'}</svg>`;
+let diceReady=false;
+function showDice(){diceReady=true;$('die').innerHTML=dieSvg(0);$('dlab').textContent='Pulsa OK para tirar el dado';$('dice').classList.remove('hide')}
+function rollDice(){diceReady=false;busy=true;const n=node;let k=0;$('die').classList.add('roll');$('dlab').textContent='Rodando…';
+  const iv=setInterval(()=>{$('die').innerHTML=dieSvg(1+Math.floor(Math.random()*6));sfx('move');if(++k>=14){clearInterval(iv);const r=1+Math.floor(Math.random()*6);st.roll=r;$('die').classList.remove('roll');$('die').innerHTML=dieSvg(r);$('dlab').textContent=`¡Ha salido un ${r}!`;sfx(r>=4?'up':'down');
+    const out=n.dice.find(([a,b])=>r>=a&&r<=b);setTimeout(()=>{$('dice').classList.add('hide');go(out[2])},1300)}},90)}
+/* --- pantalla de título --- */
+function showTitle(resume){mode='title';setBg('portada');screen('title');$('cast').classList.add('hide');
+  const items=[];if(resume)items.push(['cont','Continuar partida']);items.push(['new','Empezar partida nueva']);items.push(['mus',musicOn?'Música: sí':'Música: no']);items.push(['test','Prueba del mando']);
+  $('tmenu').innerHTML=items.map(([k,t])=>`<div class="opt btn" tabindex="0" data-k="${k}">${t}</div>`).join('');setSel(0,true);
+  $('tmenu').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+    if(k==='mus'){setMusic(!musicOn);b.textContent=musicOn?'Música: sí':'Música: no';sfx('ok');return}
+    if(k==='test'){sfx('ok');mode='test';screen('test');$('hud').classList.add('hide');$('tkey').textContent='Esperando…';$('tlog').innerHTML='';window._okc=0;return}
+    sfx('fanfare');if(k==='new'){st={...START,flags:{},visited:[]};shown={...START};chap=null;hudTick();go('i1')}
+    else{st=resume.st;shown={...st};chap=resume.chap;hudTick();go(resume.cur)}})}
+
+/* --- mapa --- */
+const proj=(lo,la)=>[(lo+9.8)*78+40,(44.2-la)*98+30];
+const pts=a=>a.map(p=>proj(p[0],p[1]).map(v=>v.toFixed(1)).join(',')).join(' ');
+const IBERIA=[[-9.3,42.9],[-8.9,43.2],[-8.4,43.37],[-7.9,43.75],[-7.7,43.79],[-7,43.55],[-6,43.57],[-5.7,43.55],[-4.5,43.4],[-3.8,43.46],[-2.9,43.3],[-1.8,43.38],[-1.4,43.05],[-.7,42.85],[0,42.7],[.7,42.85],[1.45,42.6],[2,42.4],[2.6,42.35],[3.2,42.43],[3.3,42.3],[3.15,41.85],[2.2,41.4],[1.6,41.2],[1,41.05],[.7,40.8],[.9,40.7],[.5,40.4],[0,39.95],[-.33,39.45],[-.2,39],[.23,38.73],[-.1,38.55],[-.48,38.35],[-.75,37.85],[-.7,37.63],[-1.3,37.55],[-1.9,36.95],[-2.2,36.72],[-3,36.75],[-4.42,36.72],[-5,36.45],[-5.35,36.14],[-5.6,36],[-6,36.3],[-6.3,36.53],[-6.4,36.8],[-6.95,37.2],[-7.4,37.18],[-7.9,37],[-8.6,37.1],[-8.99,37],[-8.8,37.5],[-8.87,37.95],[-8.75,38.45],[-9.2,38.42],[-9.5,38.75],[-9.35,39.36],[-9,39.75],[-8.9,40.2],[-8.67,41.15],[-8.83,41.7],[-8.87,41.87],[-8.75,42.24],[-8.9,42.6]];
+const PORTUGAL=[[-8.87,41.87],[-8.2,42.1],[-7.9,41.87],[-7.2,41.95],[-6.6,41.95],[-6.2,41.6],[-6.9,41],[-6.8,40.25],[-7,39.67],[-7.5,39.6],[-7,39],[-7.3,38.4],[-7,38],[-7.4,37.18],[-7.9,37],[-8.6,37.1],[-8.99,37],[-8.8,37.5],[-8.87,37.95],[-8.75,38.45],[-9.2,38.42],[-9.5,38.75],[-9.35,39.36],[-9,39.75],[-8.9,40.2],[-8.67,41.15],[-8.83,41.7]];
+const CITIES=[
+  {k:'salou',name:'Salou',ll:[1.14,41.08],lab:[18,52],desc:'Playa, paseo marítimo en pleno diciembre y un olor a paella muy peligroso.',open:1},
+  {k:'reus',name:'Reus',ll:[1.11,41.16],lab:[-110,-24],desc:'Vermut, modernismo y la librería Galatea de Lord Peñas, el padre de Bea. Jugáis en casa… pero el listón está altísimo.',open:1},
+  {k:'doshermanas',name:'Dos Hermanas',ll:[-5.92,37.28],lab:[-120,58],desc:'El pueblo de Pichu, en plena Feria: farolillos, casetas y el mejor puesto de buñuelos de Andalucía.',open:1},
+  {k:'madrid',name:'Madrid',ll:[-3.7,40.42],lab:[-60,58],boss:1,open:1,desc:'Territorio de Javi Marcos, el gran enemigo de la gira. Dice medir 1,70; mide 1,50. Su arma: el chantaje emocional.'},
+  {k:'santiago',name:'Santiago',ll:[-8.54,42.88],lab:[22,-20],desc:'El gran final: quedada con el grupo de siempre bajo la lluvia. Se desbloquea al completar las otras cuatro paradas.',fin:1}];
+function showMap(){mode='map';screen('map');$('cast').classList.add('hide');sfx('whoosh');
+  const isl=[[2.95,39.62,40,26],[4.1,39.98,16,10],[1.42,38.98,14,12]].map(([a,b,rx,ry])=>{const[x,y]=proj(a,b);return `<ellipse class="pt" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`}).join('');
+  const done=c=>st.visited.includes(c.name);const four=()=>['Salou','Reus','Dos Hermanas','Madrid'].every(n=>st.visited.includes(n));CITIES.forEach(c=>{if(c.fin)c.open=four()});
+  const route=st.visited.map(n=>proj(...CITIES.find(c=>c.name===n).ll).join(',')).join(' ');
+  const cities=CITIES.map(c=>{const[x,y]=proj(...c.ll);const lock=!c.open||done(c);return `<g class="opt city${lock?' lock':''}${c.boss?' boss':''}" tabindex="0" data-city="${c.k}"><circle class="ring" cx="${x}" cy="${y}" r="18"/><circle class="dot" cx="${x}" cy="${y}" r="16"/><text x="${x+c.lab[0]}" y="${y+c.lab[1]}">${c.name}</text></g>`}).join('');
+  $('map').innerHTML=`<svg viewBox="0 0 1180 880"><polygon class="land" points="${pts(IBERIA)}"/><polygon class="pt" points="${pts(PORTUGAL)}" stroke="#8a6a3c" stroke-width="2" stroke-dasharray="6 6"/>${isl}<text x="${proj(-8.4,39.6)[0]}" y="${proj(-8.4,39.6)[1]}" font-family="Nunito" font-weight="700" font-size="26" fill="#8a6a3c" transform="rotate(-80 ${proj(-8.4,39.6).join(' ')})">PORTUGAL</text><text x="${proj(-.2,38.2)[0]}" y="${proj(-.2,38.2)[1]}" font-family="Nunito" font-style="italic" font-size="30" fill="#bfe3e6" opacity=".7">Mar Mediterráneo</text><polyline points="${route}" fill="none" stroke="#c8463a" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round"/>${cities}</svg><div id="mpanel"></div>`;
+  $('map').querySelectorAll('.city').forEach(g=>g.onclick=()=>{const c=CITIES.find(x=>x.k===g.dataset.city);if(c.open&&!done(c)){sfx('fanfare');chap={...st};st.nextCity=c.k;st.roadUsed=st.roadUsed||[];const pool=['r1','r2','r3','r4','r5','r6'].filter(r=>!st.roadUsed.includes(r));if(pool.length){const r=pool[Math.floor(Math.random()*pool.length)];st.roadUsed.push(r);go(r)}else go(c.k)}else{sfx('no');const b=$('mpanel').querySelector('.st');b.textContent=done(c)?'Ya habéis estado aquí':c.fin?'Bloqueado: primero las otras paradas':'Disponible en la versión completa';b.animate([{transform:'translateX(-12px)'},{transform:'translateX(12px)'},{transform:'none'}],{duration:300})}});
+  const first=CITIES.findIndex(c=>c.open&&!done(c));setSel(Math.max(0,first),true)}
+function mapPanel(k){const c=CITIES.find(x=>x.k===k);const v=st.visited.includes(c.name);$('mpanel').innerHTML=`<h3>${st.visited.length?'¿Cuál es la siguiente parada?':'¿Por dónde empieza la gira?'}</h3><h2 class="deco">${c.name}</h2><p>${c.desc}</p><span class="st${c.open&&!v?'':' off'}">${v?'✔ Ya visitada':c.open?(c.fin?'¡Desbloqueado! Pulsa OK para el gran final':c.boss?'Jefe final · pulsa OK si os atrevéis':'Disponible: pulsa OK para viajar'):c.fin?'Gran final':c.boss?'Jefe final · Próximamente':'Próximamente'}</span><div class="help">Flechas para elegir ciudad · OK para viajar</div>`}
+
+/* --- tarjeta de capítulo, resumen y final de la demo --- */
+function showCard(n){mode='card';screen('card');$('cast').classList.add('hide');sfx('whoosh');
+  $('card').innerHTML=`<div class="post"><div class="n">Parada ${st.visited.length+1} de la gira</div><h2 class="deco">${n.city}</h2><p>${n.sub}</p><div class="stamp deco">${n.city}<br>1929</div><div class="opt btn" tabindex="0">Empezar ▶</div></div>`;
+  $('card').querySelector('.opt').onclick=()=>{sfx('ok');go(n.next)};setSel(0,true)}
+function showSummary(n){mode='summary';screen('sum');$('cast').classList.add('hide');sfx('fanfare');if(!st.visited.includes(n.city))st.visited.push(n.city);
+  const base=chap||START;
+  $('sum').innerHTML=`<h2 class="deco">${n.city}: ¡parada completada!</h2><div class="rows">${Object.keys(META).map(k=>{const d=Math.round(st[k]-base[k]);return `<div class="row"><span>${META[k].lab}</span><span><b>${fmt(k,st[k])}</b> <span class="d ${d>=0?'p':'n'}">(${d>=0?'+':'−'}${dots(d)})</span></span></div>`}).join('')}</div><div class="opt btn" tabindex="0">Continuar ▶</div>`;
+  $('sum').querySelector('.opt').onclick=()=>{sfx('ok');go(resolve(n.next))};setSel(0,true)}
+const LOCK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>';
+const ENDS=['Best-seller y felices','Éxito… en solitario','Pobres pero enamorados','Libro de culto','La serpiente nos mordió','??? Final secreto'];
+const FINALES=[
+ {id:'secreto',t:'La Serpiente conquista el mundo',x:'Best-seller, la pareja más fuerte que nunca, Javi Marcos derrotado y una fama imparable. Una productora llama: quieren hacer la serie de la Victoria Regina. Bea exige revisar cada coma del guion. Lord Peñas, por primera vez en su vida, no encuentra ninguna. Meiga y Merlín salen en los créditos.',ok:s=>s.ventas>=12500&&s.pareja>=85&&s.fama>=80&&s.boss<=0},
+ {id:'feliz',t:'Best-seller y felices',x:'¡Más de 10.000 ejemplares! «Canciones para una Serpiente» entra en las listas, Arrejuntaletras celebra por todo lo alto y Bea y Pichu vuelven a casa más unidos que nunca. Pichu, eso sí, sigue perdiéndose con el GPS, y Meiga y Merlín ya tienen su propia cuenta de fans.',ok:s=>s.ventas>=10000&&s.pareja>=74},
+ {id:'solos',t:'Éxito… en solitario',x:'El libro es un best-seller, pero tanta gira ha dejado tocada la relación. Bea firma ejemplares en Madrid y Pichu come buñuelos en Dos Hermanas, cada uno por su lado. Quizá el segundo libro vaya de reconciliaciones.',ok:s=>s.ventas>=10000},
+ {id:'culto',t:'Libro de culto',x:'Pocas ventas, pero los que lo leen lo adoran. Aparecen clubes de lectura en Salou, en Reus y hasta en Utrera. Dentro de veinte años, alguien dirá: «yo lo leí antes de que fuera famoso».',ok:s=>s.fama>=55&&s.ventas<10000},
+ {id:'enamorados',t:'Pobres pero enamorados',x:'No llegáis a best-seller y el presupuesto ha volado, pero volvéis de la gira de la mano, con mil anécdotas y una docena de buñuelos de regalo. Hay cosas que no salen en las listas de ventas.',ok:s=>s.pareja>=80&&s.ventas<10000},
+ {id:'mordida',t:'La serpiente nos mordió',x:'La gira ha sido un desastre: pocas ventas, poca fama y bastantes discusiones en el coche. Javi Marcos lo celebra en redes. Pero Bea ya está escribiendo la segunda parte… y esta vez el GPS lo lleva ella.',ok:()=>true}];
+function showFinal(){mode='end';screen('end');$('cast').classList.add('hide');setBg('portada');sfx('fanfare');
+  const f=FINALES.find(x=>x.ok(st));let got=[];try{got=JSON.parse(localStorage.getItem('giraFinales'))||[]}catch(e){}if(!got.includes(f.id))got.push(f.id);try{localStorage.setItem('giraFinales',JSON.stringify(got))}catch(e){}
+  $('end').innerHTML=`<div style="font:800 34px Nunito;color:var(--coral)">Final ${FINALES.indexOf(f)+1} de 6</div><h2 class="deco" style="font-size:96px;text-align:center">${f.t}</h2><div class="lead">${f.x}</div><div class="ends">${FINALES.map(e=>`<div class="end" style="${e.id===f.id?'background:rgba(233,196,106,.25);border-style:solid':''}">${got.includes(e.id)?'<span style="font-size:38px">★</span>':LOCK}<span>${got.includes(e.id)?e.t:'Final por descubrir'}</span></div>`).join('')}</div><div style="font:italic 700 40px Nunito;color:var(--pink);margin-bottom:34px">¡Feliz Nochebuena, pinchosa!</div><div class="menu"><div class="opt btn" tabindex="0" data-k="again">Jugar otra vez</div><div class="opt btn" tabindex="0" data-k="title">Volver al título</div></div>`;
+  $('end').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{sfx('ok');if(b.dataset.k==='again'){st={...START,flags:{},visited:[]};shown={...START};chap=null;hudTick();go('i1')}else showTitle(null)});setSel(0,true)}
+function showEnd(){mode='end';screen('end');$('cast').classList.add('hide');setBg('portada');
+  $('end').innerHTML=`<h2 class="deco">Fin de la demo</h2><div class="lead">En la versión completa os esperan Dos Hermanas, el gran final en Santiago, imprevistos en la carretera… y seis finales distintos.</div><div class="ends">${ENDS.map(e=>`<div class="end">${LOCK}<span>${e}</span></div>`).join('')}</div><div class="menu"><div class="opt btn" tabindex="0" data-k="again">Jugar otra vez</div><div class="opt btn" tabindex="0" data-k="title">Volver al título</div></div>`;
+  $('end').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{sfx('ok');if(b.dataset.k==='again'){st={...START,flags:{},visited:[]};shown={...START};chap=null;hudTick();go('map')}else showTitle(null)});setSel(0,true)}
+
+/* ---------- MANDO / TECLADO / RATÓN ---------- */
+function activate(){
+  if(Date.now()<lock||busy)return;lock=Date.now()+220;
+  if(mode==='dialog'){if(typing&&finish)return finish();if(diceReady)return rollDice();const o=opts();if(o.length)return choose(+o[sel].dataset.i);return advance()}
+  const o=opts();if(o[sel])o[sel].dispatchEvent(new MouseEvent('click',{bubbles:true}))}
+function begin(){if(mode!=='boot')return;initAudio();$('start').remove();mode='carta';setBg('portada');screen('carta');$('mus').classList.remove('hide');$('hud').classList.add('hide');sfx('whoosh');$('okcarta').onclick=()=>{sfx('fanfare');showTitle(saved())};setSel(0,true)}
+function saved(){try{const d=JSON.parse(localStorage.getItem('giraSerpiente'));if(d&&d.cur&&d.cur!=='end'&&d.cur!=='final'&&S[d.cur])return d}catch(e){}return null}
+const KN={ArrowUp:'⬆ Arriba',ArrowDown:'⬇ Abajo',ArrowLeft:'⬅ Izquierda',ArrowRight:'➡ Derecha',Enter:'OK (Intro)',' ':'Espacio',Escape:'Atrás (Escape)',Backspace:'Atrás (Retroceso)',GoBack:'Atrás',BrowserBack:'Atrás'};
+addEventListener('keydown',e=>{
+  const k=e.key,c=e.keyCode;
+  if(mode==='test'){e.preventDefault();const name=KN[k]||k||'?';$('tkey').textContent=name;sfx('move');$('tlog').innerHTML=`key: <b>${k}</b> · keyCode: <b>${c}</b> · code: <b>${e.code||'-'}</b>`+'<br>'+$('tlog').innerHTML.split('<br>').slice(0,4).join('<br>');
+    if(k==='Enter'||c===23||c===66){if(++window._okc>=3){sfx('ok');showTitle(saved())}}else window._okc=0;return}
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter',' '].includes(k)||c===23||c===66)e.preventDefault();
+  if(mode==='boot'){begin();return}
+  initAudio();
+  if(k==='Enter'||k===' '||c===23||c===66)return activate();
+  if(k==='ArrowUp'||k==='ArrowLeft')return setSel(sel-1);
+  if(k==='ArrowDown'||k==='ArrowRight')return setSel(sel+1);
+  if(k==='m'||k==='M')setMusic(!musicOn);
+});
+stage.addEventListener('click',e=>{
+  if(mode==='boot')return begin();
+  const o=e.target.closest('.opt');
+  if(mode==='dialog'){if(o&&o.classList.contains('ch')){sel=opts().indexOf(o);return activate()}if(e.target.closest('#dice'))return activate();if(e.target.closest('#box'))return activate()}
+});
+stage.addEventListener('pointerover',e=>{const o=e.target.closest('.opt');if(!o)return;const i=opts().indexOf(o);if(i>=0&&i!==sel)setSel(i)});
+$('mus').onclick=()=>setMusic(!musicOn);
+
+PEOPLE.bea&&($('a-bea').insertAdjacentHTML('afterbegin',person(PEOPLE.bea.d)));
+$('a-pichu').insertAdjacentHTML('afterbegin',person(PEOPLE.pichu.d));$('jv').innerHTML=person(PEOPLE.javi.d);$('gatos').innerHTML=cats();
+setBg('portada');hudTick();window.__g=()=>({mode,st:JSON.stringify(st),cur});
+}
+</script>
+</body>
+</html>

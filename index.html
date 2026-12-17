@@ -53,11 +53,14 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Nunit
 #gatos{position:absolute;left:470px;bottom:290px;width:400px;height:250px;animation:catin .6s cubic-bezier(.2,1.5,.4,1)}
 #gatos svg{width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
 @keyframes catin{from{transform:translateY(200px);opacity:0}}
+#stage.bossing #choices{left:480px;transform:none;width:760px}
+#stage.bossing #javi{left:1245px;transform:none;width:210px}
+#stage.bossing #jv{height:240px}
 #javi{position:absolute;left:50%;bottom:310px;transform:translateX(-50%);width:250px;text-align:center}
 #jv{height:280px}#jv svg{width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
 #javi .alzas{background:#7a5230;color:#fdf6e3;font:800 24px Nunito;padding:10px 0;border-radius:8px;border:3px solid #3b2615}
 #javi.hit{animation:hit .5s}
-@keyframes hit{25%{transform:translateX(calc(-50% - 24px)) rotate(-6deg)}60%{transform:translateX(calc(-50% + 18px)) rotate(4deg)}}
+@keyframes hit{25%{translate:-24px 0;rotate:-6deg}60%{translate:18px 0;rotate:4deg}}
 #bossbar{position:absolute;top:150px;left:50%;transform:translateX(-50%);width:900px;z-index:5;background:rgba(40,8,8,.88);border:3px solid #c8463a;border-radius:20px;padding:14px 28px;font:800 28px Nunito}
 #bossbar .bar{height:22px;background:rgba(255,255,255,.15);border-radius:12px;margin-top:8px;overflow:hidden}
 #bossbar .bar i{display:block;height:100%;background:linear-gradient(90deg,#c8463a,#f28c6f);transition:width .8s;border-radius:12px}
@@ -110,6 +113,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Nunit
 .ch{background:rgba(253,246,227,.96);color:var(--ink);font:700 38px/1.25 Nunito;padding:22px 36px 22px 80px;border-radius:24px;border:4px solid transparent;position:relative;transition:transform .15s,background .15s;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:pop .35s backwards}
 .ch:nth-child(2){animation-delay:.08s}.ch:nth-child(3){animation-delay:.16s}
 @keyframes pop{from{opacity:0;transform:translateY(20px)}}
+.ch.off{background:#b9b2a3;color:#4a4740;box-shadow:none;cursor:default}.ch.off small{display:block;font:800 26px Nunito;color:#8e1d1d}
 .ch.sel{background:var(--gold);border-color:#fff;transform:scale(1.04)}
 .ch.sel::before{content:"▶";position:absolute;left:30px;top:50%;transform:translateY(-50%);font-size:32px}
 </style>
@@ -125,7 +129,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Nunit
 .btn.sel{background:var(--gold);color:var(--ink);transform:scale(1.07)}
 #title h1{font-size:150px;line-height:1;margin:0;color:var(--gold);text-align:center;text-shadow:0 8px 0 #052019,0 16px 40px rgba(0,0,0,.6)}
 #title .sub{font:700 italic 46px Nunito;margin:20px 0 60px;color:var(--pink)}
-#title .menu{display:flex;flex-direction:column;gap:22px;align-items:center}
+#title .menu{display:flex;flex-direction:column;gap:18px;align-items:center}
+#title .help{bottom:28px!important}
 #title .help{position:absolute;bottom:40px;font:700 28px Nunito;opacity:.75}
 #title .demo{position:absolute;top:40px;left:50px;font:800 26px Nunito;background:var(--coral);color:var(--ink);padding:6px 22px;border-radius:20px}
 </style>
@@ -446,11 +451,11 @@ const ICON={
   dinero:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="800" fill="#072b24" font-family="Nunito">€</text></svg>',
   pareja:'<svg viewBox="0 0 24 24" fill="#f28c6f"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>'
 };
-const META={ventas:{lab:'Libros vendidos',max:10000},fama:{lab:'Fama',max:100},dinero:{lab:'Presupuesto',max:300},pareja:{lab:'Pareja',max:100}};
+const META={ventas:{lab:'Libros vendidos',max:10000},fama:{lab:'Fama',max:100},dinero:{lab:'Presupuesto',max:200},pareja:{lab:'Pareja',max:100}};
 const dots=n=>String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const fmt=(k,v)=>k==='ventas'?`${dots(v)} / 10.000`:k==='dinero'?`${v<0?'−':''}${dots(v)} €`:`${Math.round(v)} / 100`;
 $('hud').innerHTML=Object.keys(META).map(k=>`<div class="chip" id="h-${k}">${ICON[k]}<div style="flex:1"><div class="lab">${META[k].lab}</div><div class="val"></div><div class="bar"><i></i></div></div></div>`).join('');
-const START={ventas:0,fama:20,dinero:300,pareja:70};
+const START={ventas:0,fama:20,dinero:200,pareja:70};
 let st={...START,flags:{},visited:[]},shown={...START},chap=null,cur=null;
 function hudTick(){let moving=false;for(const k in META){const t=st[k],s=shown[k];if(Math.abs(t-s)>.5){shown[k]=s+(t-s)*.12;moving=true}else shown[k]=t;const el=$('h-'+k);el.querySelector('.val').textContent=fmt(k,shown[k]);el.querySelector('.bar i').style.width=Math.max(0,Math.min(100,shown[k]/META[k].max*100))+'%';el.classList.toggle('neg',k==='dinero'&&st[k]<0)}if(moving)requestAnimationFrame(hudTick)}
 function toast(k,v){const el=document.createElement('div');el.className='toast '+(v>0?'p':'n');el.textContent=(v>0?'+':'−')+(k==='dinero'?dots(v)+' €':k==='ventas'?dots(v)+' libros':dots(v));$('h-'+k).appendChild(el);setTimeout(()=>el.remove(),2300)}
@@ -463,7 +468,7 @@ const S={
  i2:{who:'nar',cast:1,t:'Y de Pichu, su fiel compañero de aventuras, con un hambre eterna y una relación muy complicada con el GPS.',talk:'pichu',next:'i3'},
  i3:{who:'nar',cast:1,t:'Bea acaba de publicar con Arrejuntaletras «Canciones para una Serpiente»: Inglaterra, 1929, una escuela para señoritas en una isla frente a Queensport… que en realidad forma espías.',next:'i4'},
  i4:{who:'isabel',cast:1,t:'¡Bea! Yolanda y yo os hemos cerrado una gira por España: Salou, Reus, Dos Hermanas, Madrid… y, si todo va bien, el gran final en Santiago de Compostela.',next:'i5'},
- i5:{who:'yolanda',cast:1,t:'La misión es sencilla: llegar a 10.000 libros vendidos y seréis best-seller. Ah, y el presupuesto son 300 euros. Para todo. Y cuidado en Madrid: allí os espera Javi Marcos.',next:'i6'},
+ i5:{who:'yolanda',cast:1,t:'La misión es sencilla: llegar a 10.000 libros vendidos y seréis best-seller. Ah, y el presupuesto son 200 euros. Para todo. Y cuidado en Madrid: allí os espera Javi Marcos.',next:'i6'},
  i6:{who:'pichu',cast:1,t:'¿Para todo, todo? ¿Comida incluida? ¿Y quién es Javi Marcos?',next:'i6b'},
  i6b:{who:'isabel',cast:1,t:'Fundó un podcast y sus propios amigos lo echaron por criticarlos a sus espaldas. Dice que mide 1,70. Mide 1,50. Y odia que a los demás les vaya bien.',next:'i7'},
  i7:{who:'bea',cast:1,t:'Pichu, céntrate. Esto es una misión de alto secreto.',next:'i8'},
@@ -540,7 +545,7 @@ const S={
    {t:'«No, papá: primero el trabajo»',fx:{fama:4,pareja:-3},go:'re7b'},
    {t:'Pichu pide vermut… y bravas, y calamares, y croquetas',fx:{dinero:-38,pareja:3},set:'vermut',go:'re7c'}]},
  re7a:{who:'nar',cast:1,t:'El vermut relaja el ambiente. Lord Peñas incluso sonríe. Durante casi tres segundos.',next:'re8'},
- re7b:{who:'lord',cast:1,t:'Bien. Profesionalidad. Eso no lo has sacado de tu madre.',next:'re8'},
+ re7b:{who:'lord',cast:1,t:'Bien. Profesionalidad. Así me gusta, Beatriz.',next:'re8'},
  re7c:{who:'lord',cast:1,t:'Este chico tiene apetito de lector. Me cae bien. Que no se entere nadie.',next:'re8'},
  re8:{who:'nar',cast:1,t:s=>(s.flags.comas?'Como Bea le ha discutido las comas con argumentos, Lord Peñas os regala un acierto. ':'')+'El examen de Lord Peñas: tres preguntas. Según los aciertos, el libro irá al escaparate… o al fondo, junto a los libros de cocina.',next:'q1'},
  q1:{who:'lord',cast:1,t:'Primera pregunta. ¿Cómo se llama la escuela de señoritas espías de tu novela, Beatriz?',c:[
@@ -612,7 +617,7 @@ const S={
    {t:'Tres docenas para regalar en la presentación',fx:{dinero:-30,fama:6},set:'regalo',go:'dh5c'}]},
  dh5a:{who:'nar',cast:1,t:'Recién hechos, crujientes por fuera y tiernos por dentro. Bea entiende por fin por qué Pichu habla de este puesto como si fuera un monumento.',next:'dh6'},
  dh5b:{who:'bea',cast:1,t:'Pinchoso… mi ejemplar de lectura. Primero tomate en Salou y ahora chocolate en Dos Hermanas. Esto ya no es un libro: es un mapa de la gira.',next:'dh6'},
- dh5c:{who:'manolo',cast:1,t:'¡Tres docenas! Esto en la Feria no se veía desde la boda de la prima de Pichu. Os lo apunto en la pizarra.',next:'dh6'},
+ dh5c:{who:'manolo',cast:1,t:'¡Tres docenas! Eso no me lo pedían desde que Pichu tenía diez años y se las comía él solito. Os lo apunto en la pizarra.',next:'dh6'},
  dh6:{who:'manolo',cast:1,t:'Oye, ¿y eso que lleváis es un libro? ¡Pues os lo pongo aquí en el puesto, al lado de las palomitas! Cucurucho y novela: quince euros.',c:[
    {t:'¡Trato hecho! Libros en el puesto de buñuelos',fx:{ventas:450,fama:3},set:'puesto',go:'dh7a'},
    {t:'Gracias, Manolo, pero el libro es para la caseta',fx:{fama:2},go:'dh7b'}]},
@@ -642,7 +647,7 @@ const S={
  sg1:{bg:'santiago',cast:1,who:'nar',t:'Santiago de Compostela. Llueve, como siempre. En la plaza del Obradoiro os espera el grupo de siempre: Santi, Berta, Edgar, Isa, Yolanda, Esti… y unos cuantos más.',next:'sg2'},
  sg2:{who:'berta',cast:1,t:'¡Por fin! Hemos reservado en la pulpería de siempre. Y Santi se ha traído el libro subrayado, como si fuera para el canal.',next:'sg3'},
  sg3:{who:'santi',cast:1,t:'Bea, tengo preguntas. Muchas. ¿Qué más se enseña en la Victoria Regina? ¿Los Coleman volverán? Como en un directo, pero sin el chat metiendo prisa.',next:'sg4'},
- sg4:{who:'yolanda',cast:1,t:s=>`Isa y yo traemos noticias de la editorial: ¡lleváis ${dots(s.ventas)} libros vendidos! ${s.ventas>=4000?'Esto pinta muy, muy bien.':'Hay que dar el último empujón.'}`,next:'sg4b'},
+ sg4:{who:'yolanda',cast:1,t:s=>`Isa y yo traemos noticias de la editorial: ¡lleváis ${dots(s.ventas)} libros vendidos! ${s.ventas>=3000?'Esto pinta muy, muy bien.':'Hay que dar el último empujón.'}`,next:'sg4b'},
  sg4b:{who:'yolanda',cast:1,t:'Y otra cosa: ¿os acordáis de los comentarios de los lectores beta? ¿De los de Jill, que dolían como un examen de Lord Peñas? Pues Jill ha mandado un mensaje: «No está mal». Viniendo de ella, es un Nobel.',fx:{fama:3},next:'sg5'},
  sg5:{who:'isa',cast:1,t:s=>s.flags.regalo||s.flags.puesto?'¿Es verdad que habéis vendido libros en un puesto de buñuelos? ¿Y no habéis traído ni uno? ¿Ni un buñuelo?':'¿Y de Dos Hermanas no habéis traído buñuelos? Pichu, me decepcionas.',next:'sg6'},
  sg6:{who:'edgar',cast:1,t:'Yo vengo por el pulpo, pero me quedo por el libro. Bueno, y por el pulpo.',next:'sg6b'},
@@ -729,12 +734,12 @@ function go(id){if(!S[id])return;busy=false;node=S[id];cur=id;save();if(node.bg)
 function showLine(n){mode='dialog';screen('dlg');$('cast').classList.toggle('hide',!n.cast);
   const who=n.who,box=$('box');box.classList.toggle('nar',who==='nar');
   ['bea','pichu'].forEach(k=>$('a-'+k).classList.toggle('talk',who===k||n.talk===k));
-  setTheme(n.music||(n.psy?'psico':(n.duel||n.boss)?'duelo':n.cats?'gatos':({feria:'feria',santiago:'celta'})[curBg]||'viaje'));stage.classList.toggle('psy',!!n.psy);window._psy=!!n.psy;$('javi').classList.toggle('hide',!n.boss);$('gatos').classList.toggle('hide',!n.cats);$('bossbar').classList.toggle('hide',!n.duel);if(n.duel)$('bossfill').style.width=(st.boss??100)+'%';
+  setTheme(n.music||(n.psy?'psico':(n.duel||n.boss)?'duelo':n.cats?'gatos':({feria:'feria',santiago:'celta'})[curBg]||'viaje'));stage.classList.toggle('psy',!!n.psy);stage.classList.toggle('bossing',!!n.boss);window._psy=!!n.psy;$('javi').classList.toggle('hide',!n.boss);$('gatos').classList.toggle('hide',!n.cats);$('bossbar').classList.toggle('hide',!n.duel);if(n.duel)$('bossfill').style.width=(st.boss??100)+'%';
   if(who!=='nar'){const P=PEOPLE[who];$('who').textContent=P.name;$('ava').innerHTML=P.cat?`<div style="transform:scale(.95) translateY(18px)">${cats()}</div>`:P.d?person(P.d):`<svg viewBox="0 0 200 200" style="transform:none"><rect width="200" height="200" fill="${P.col}"/><text x="100" y="134" text-anchor="middle" font-family="Limelight,Georgia" font-size="104" fill="#fdf6e3">${P.ini}</text></svg>`}
   $('choices').innerHTML='';$('more').classList.add('hide');$('dice').classList.add('hide');diceReady=false;
   if(n.fx)setTimeout(()=>applyFx(n.fx),300);
   clearTimeout(window._tm);const text=resolve(n.t),el=$('txt');let i=0;typing=true;
-  const done=()=>{typing=false;finish=null;if(n.c){const ord=n.c.map((c,j)=>j).sort(()=>Math.random()-.5);$('choices').innerHTML=ord.map(j=>`<div class="opt ch" tabindex="0" data-i="${j}">${n.c[j].t}</div>`).join('');setSel(0,true)}else if(n.dice)showDice();else $('more').classList.remove('hide')};
+  const done=()=>{typing=false;finish=null;if(n.c){const ord=n.c.map((c,j)=>j).sort(()=>Math.random()-.5);const cost=c=>c.fx&&typeof c.fx==='object'&&c.fx.dinero<0?-c.fx.dinero:0;let poor=ord.filter(j=>cost(n.c[j])>st.dinero);if(poor.length===ord.length)poor=poor.filter(j=>cost(n.c[j])>Math.min(...ord.map(i=>cost(n.c[i]))));$('choices').innerHTML=ord.map(j=>poor.includes(j)?`<div class="ch off">${n.c[j].t}<small>No os llega el presupuesto</small></div>`:`<div class="opt ch" tabindex="0" data-i="${j}">${n.c[j].t}</div>`).join('');setSel(0,true)}else if(n.dice)showDice();else $('more').classList.remove('hide')};
   const tick=()=>{i++;el.textContent=text.slice(0,i);if(i%3===0)sfx('type');if(i>=text.length)return done();const p=text[i-1];window._tm=setTimeout(tick,'.?!…'.includes(p)?170:p===','?90:24)};
   finish=()=>{clearTimeout(window._tm);el.textContent=text;done()};tick();
 }
@@ -758,10 +763,11 @@ function showPrueba(){setTheme('viaje');testing=true;mode='pmenu';screen('pmenu'
     const[,bg,id]=PRUEBAS[+b.dataset.i];st={...START,ventas:6400,fama:70,pareja:85,flags:{},visited:id==='map'?['Salou','Reus']:['Salou','Reus','Dos Hermanas','Madrid'],boss:100};shown={...st};hudTick();if(bg)setBg(bg);go(id)});setSel(0,true)}
 let okTimes=[];
 /* --- pantalla de título --- */
-function showTitle(resume){setTheme('viaje');mode='title';setBg('portada');screen('title');$('cast').classList.add('hide');
-  const items=[];if(resume)items.push(['cont','Continuar partida']);items.push(['new','Empezar partida nueva']);items.push(['mus',musicOn?'Música: sí':'Música: no']);items.push(['prueba','Modo prueba']);items.push(['ajuste','Ajustar pantalla']);items.push(['test','Prueba del mando']);
+function showTitle(resume){if(resume===null)window._sub=false;setTheme('viaje');mode='title';setBg('portada');screen('title');$('cast').classList.add('hide');
+  const items=[];if(window._sub){items.push(['mus',musicOn?'Música: sí':'Música: no'],['prueba','Modo prueba'],['ajuste','Ajustar pantalla'],['test','Prueba del mando'],['volver','◀ Volver'])}else{if(resume)items.push(['cont','Continuar partida']);items.push(['new','Empezar partida nueva'],['opc','Opciones'])}
   $('tmenu').innerHTML=items.map(([k,t])=>`<div class="opt btn" tabindex="0" data-k="${k}">${t}</div>`).join('');setSel(0,true);
   $('tmenu').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+    if(k==='opc'||k==='volver'){sfx('ok');window._sub=k==='opc';return showTitle(resume)}
     if(k==='mus'){setMusic(!musicOn);b.textContent=musicOn?'Música: sí':'Música: no';sfx('ok');return}
     if(k==='prueba'){sfx('ok');showPrueba();return}
     if(k==='ajuste'){sfx('ok');mode='ajuste';screen('ajuste');$('hud').classList.add('hide');showEsc();return}
@@ -805,7 +811,7 @@ const FINALES=[
  {id:'feliz',t:'Best-seller y felices',x:'¡Más de 10.000 ejemplares! «Canciones para una Serpiente» entra en las listas, Arrejuntaletras celebra por todo lo alto y Bea y Pichu vuelven a casa más unidos que nunca. Pichu, eso sí, sigue perdiéndose con el GPS, y Meiga y Merlín ya tienen su propia cuenta de fans.',ok:s=>s.ventas>=10000&&s.pareja>=74},
  {id:'solos',t:'Éxito… en solitario',x:'El libro es un best-seller, pero tanta gira ha dejado tocada la relación. Bea firma ejemplares en Madrid y Pichu come buñuelos en Dos Hermanas, cada uno por su lado. Quizá el segundo libro vaya de reconciliaciones.',ok:s=>s.ventas>=10000},
  {id:'culto',t:'Libro de culto',x:'Pocas ventas, pero los que lo leen lo adoran. Aparecen clubes de lectura en Salou, en Reus y hasta en Utrera. Dentro de veinte años, alguien dirá: «yo lo leí antes de que fuera famoso».',ok:s=>s.fama>=55&&s.ventas<10000},
- {id:'enamorados',t:'Pobres pero enamorados',x:'No llegáis a best-seller y el presupuesto ha volado, pero volvéis de la gira de la mano, con mil anécdotas y una docena de buñuelos de regalo. Hay cosas que no salen en las listas de ventas.',ok:s=>s.pareja>=80&&s.ventas<10000},
+ {id:'enamorados',t:'Pobres pero enamorados',x:'No llegáis a best-seller y el presupuesto ha volado, pero volvéis de la gira de la mano, con mil anécdotas y una docena de buñuelos de regalo. Hay cosas que no salen en las listas de ventas.',ok:s=>s.pareja>=86&&s.ventas<10000},
  {id:'mordida',t:'La serpiente nos mordió',x:'La gira ha sido un desastre: pocas ventas, poca fama y bastantes discusiones en el coche. Javi Marcos lo celebra en redes. Pero Bea ya está escribiendo la segunda parte… y esta vez el GPS lo lleva ella.',ok:()=>true}];
 function showFinal(){setTheme('final');mode='end';screen('end');$('cast').classList.add('hide');setBg('portada');sfx('fanfare');
   const f=FINALES.find(x=>x.ok(st));let got=[];try{got=JSON.parse(localStorage.getItem('giraFinales'))||[]}catch(e){}if(!testing){if(!got.includes(f.id))got.push(f.id);try{localStorage.setItem('giraFinales',JSON.stringify(got))}catch(e){}}

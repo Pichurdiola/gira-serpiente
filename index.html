@@ -75,14 +75,15 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Nunit
 
 <style>
 #hud{position:absolute;top:26px;left:0;right:0;display:flex;justify-content:center;gap:22px;z-index:5}
-.chip{display:flex;align-items:center;gap:16px;background:rgba(7,43,36,.88);border:3px solid rgba(233,196,106,.7);border-radius:22px;padding:12px 24px;width:330px;position:relative}
-.chip svg{width:52px;height:52px;flex:none;color:var(--gold)}
-.chip .lab{font:700 22px Nunito;opacity:.8}
-.chip .val{font:800 34px Nunito;line-height:1.1}
+.chip{display:flex;align-items:center;gap:16px;background:rgba(7,43,36,.9);border:3px solid rgba(233,196,106,.7);border-radius:22px;padding:12px 24px;width:380px;position:relative}
+.chip svg{width:58px;height:58px;flex:none;color:var(--gold)}
+.chip .lab{font:800 28px Nunito;opacity:.9}
+.chip .val{font:800 38px Nunito;line-height:1.1}
 .chip .bar{height:10px;border-radius:6px;background:rgba(255,255,255,.15);margin-top:6px;overflow:hidden}
 .chip .bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:6px;transition:width .6s}
 #h-pareja .bar i{background:var(--coral)}
 .chip.neg .val{color:#ff8f7a}
+.chip.big{animation:big 1.1s ease-out}@keyframes big{0%{transform:scale(1)}25%{transform:scale(1.14);box-shadow:0 0 0 8px rgba(233,196,106,.6),0 0 60px rgba(233,196,106,.8)}100%{transform:scale(1)}}
 .toast{position:absolute;left:50%;top:100%;transform:translateX(-50%);font:800 40px Nunito;padding:4px 18px;border-radius:16px;animation:toast 2.2s ease-out forwards;white-space:nowrap}
 .toast.p{background:#2f9e6a;color:#fff}.toast.n{background:#c8463a;color:#fff}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,-10px)}12%{opacity:1;transform:translate(-50%,14px)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,40px)}}
@@ -145,7 +146,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Nunit
 </div>
 
 <style>
-#card{background:rgba(4,24,20,.78)}
+#card{background:repeating-linear-gradient(45deg,#0b3d32 0 40px,#0e4d3f 40px 80px)}
 .post{width:1100px;background:var(--paper);color:var(--ink);border-radius:18px;padding:60px 80px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:rotate(-2deg);animation:drop .7s cubic-bezier(.2,1.4,.4,1)}
 @keyframes drop{from{opacity:0;transform:rotate(-8deg) translateY(-200px)}}
 .post .n{font:800 34px Nunito;color:var(--coral)}
@@ -171,7 +172,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Nunit
 .city.sel .ring{opacity:1;animation:ring 1.2s ease-out infinite}
 .city.sel circle.dot{fill:var(--gold)}
 @keyframes ring{from{r:18}to{r:60;opacity:0}}
-#mpanel{position:absolute;right:50px;top:170px;width:600px;background:rgba(7,43,36,.92);border:4px solid var(--gold);border-radius:30px;padding:40px 46px}
+#mpanel{position:absolute;right:50px;top:215px;width:600px;background:rgba(7,43,36,.92);border:4px solid var(--gold);border-radius:30px;padding:40px 46px}
 #mpanel h3{font:800 34px Nunito;color:var(--pink);margin:0 0 20px}
 #mpanel h2{font-size:84px;margin:0;color:var(--gold);line-height:1.05}
 #mpanel p{font:400 36px/1.4 Nunito;margin:18px 0}
@@ -201,7 +202,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Nunit
 <div id="end" class="screen hide"></div>
 
 <style>
-#mus{position:absolute;right:34px;bottom:auto;top:40px;z-index:9;font:800 24px Nunito;background:rgba(7,43,36,.85);border:2px solid var(--gold);border-radius:20px;padding:6px 18px;opacity:.85}
+#mus{position:absolute;right:34px;bottom:auto;top:150px;z-index:9;font:800 24px Nunito;background:rgba(7,43,36,.85);border:2px solid var(--gold);border-radius:20px;padding:6px 18px;opacity:.85}
 #start{position:absolute;inset:0;z-index:20;background:var(--em2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:30px}
 #start p{font:800 54px Nunito;color:var(--gold);animation:blink 1.4s steps(2) infinite;margin:0}
 #start small{font:700 30px Nunito;opacity:.7}
@@ -276,6 +277,13 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Nunit
 .card2.cur{outline:8px solid #fff;outline-offset:6px}
 </style>
 <div id="mini" class="screen hide"><div id="mhead"></div><div id="mscore"></div><div id="marena"></div><div id="mbig"></div></div>
+<style>
+#pausa{background:rgba(4,24,20,.9);z-index:25}
+#pausa h2{font-size:100px;color:var(--gold);margin:0 0 40px}
+#pausa .menu{display:flex;flex-direction:column;gap:22px}
+#pausa .note{font:700 28px Nunito;opacity:.75;margin-top:30px}
+</style>
+<div id="pausa" class="screen hide"><h2 class="deco">Pausa</h2><div class="menu" id="pmen"></div><div class="note">La partida queda guardada aunque vuelvas al título.</div></div>
 <div id="mus" class="hide">♪ Música: sí</div>
 <div id="start"><p>Pulsa OK en el mando para empezar</p><small>(o haz clic en la pantalla)</small></div>
 
@@ -485,7 +493,7 @@ const START={ventas:0,fama:20,dinero:200,pareja:70};
 let st={...START,flags:{},visited:[]},shown={...START},chap=null,cur=null;
 function hudTick(){let moving=false;for(const k in META){const t=st[k],s=shown[k];if(Math.abs(t-s)>.5){shown[k]=s+(t-s)*.12;moving=true}else shown[k]=t;const el=$('h-'+k);el.querySelector('.val').textContent=fmt(k,shown[k]);el.querySelector('.bar i').style.width=Math.max(0,Math.min(100,shown[k]/META[k].max*100))+'%';el.classList.toggle('neg',k==='dinero'&&st[k]<0)}if(moving)requestAnimationFrame(hudTick)}
 function toast(k,v){const el=document.createElement('div');el.className='toast '+(v>0?'p':'n');el.textContent=(v>0?'+':'−')+(k==='dinero'?dots(v)+' €':k==='ventas'?dots(v)+' libros':dots(v));$('h-'+k).appendChild(el);setTimeout(()=>el.remove(),2300)}
-function applyFx(fx){if(!fx)return;fx=typeof fx==='function'?fx(st):fx;let score=0,i=0;for(const k in fx){const v=fx[k];if(!v)continue;if(k==='boss'){st.boss=Math.max(0,(st.boss??100)+v);$('bossfill').style.width=st.boss+'%';const j=$('javi');j.classList.remove('hit');void j.offsetWidth;j.classList.add('hit');score+=1;i++;continue}st[k]+=v;if(k==='fama'||k==='pareja')st[k]=Math.max(0,Math.min(100,st[k]));if(k==='ventas')st[k]=Math.max(0,st[k]);setTimeout(()=>toast(k,v),i++*250);score+=v>0?1:-1}requestAnimationFrame(hudTick);if(i)sfx(score>=0?'up':'down')}
+function applyFx(fx){if(!fx)return;fx=typeof fx==='function'?fx(st):fx;let score=0,i=0;for(const k in fx){const v=fx[k];if(!v)continue;if(k==='boss'){st.boss=Math.max(0,(st.boss??100)+v);$('bossfill').style.width=st.boss+'%';const j=$('javi');j.classList.remove('hit');void j.offsetWidth;j.classList.add('hit');score+=1;i++;continue}st[k]+=v;if(k==='fama'||k==='pareja')st[k]=Math.max(0,Math.min(100,st[k]));if(k==='ventas')st[k]=Math.max(0,st[k]);setTimeout(()=>{toast(k,v);if(Math.abs(v)>=(k==='ventas'?400:k==='dinero'?30:8)){const ch=$('h-'+k);ch.classList.remove('big');void ch.offsetWidth;ch.classList.add('big');sfx('fanfare')}},i++*250);score+=v>0?1:-1}requestAnimationFrame(hudTick);if(i)sfx(score>=0?'up':'down')}
 
 /* ---------- LA HISTORIA ---------- */
 const nextStop=()=>'map';
@@ -715,13 +723,25 @@ const S={
  sg10:{who:'nar',cast:1,t:s=>s.boss<=0?'Llega un mensaje de Javi Marcos: «Enhorabuena. El libro es para mi madre». Todos sabéis que es para él.':'Llega un mensaje: Javi Marcos ha puesto una reseña de una estrella. Texto: «No lo he leído, pero me ha hecho daño». Media hora después la borra.',fx:s=>s.boss<=0?{fama:3}:{ventas:-250},next:'sg11'},
  sg11:{who:'nar',cast:1,t:'Y entonces llega el boca a boca: toda la fama ganada durante la gira se convierte en lectores nuevos. Es hora de ver cómo termina vuestra historia…',fx:s=>({ventas:Math.round(s.fama*95)}),next:'final'},
  final:{type:'final'},
- cq0:{bg:'carretera',cast:1,who:'nar',t:'Kilómetros y kilómetros de autovía. Para que no se haga eterno, Bea propone un juego: «¿Cuánto conoces a tu pinche?». Uno pregunta, el otro contesta en voz alta… y el que pregunta decide si ha acertado.',next:'cq1'},
- cq1:{who:'nar',cast:1,turn:'Juzga Pichu',t:'Pregunta para Bea: ¿qué es lo primero que pide Pichu al llegar a cualquier bar?',c:[{t:'¡Acertó!',inc:'cq',fx:{pareja:3},go:'cq2'},{t:'Falló…',fx:{pareja:-1},go:'cq2'}]},
- cq2:{who:'nar',cast:1,turn:'Juzga Bea',t:'Pregunta para Pichu: ¿cuál es el dulce favorito de Bea? (Y no vale decir «todos», aunque sea verdad.)',c:[{t:'¡Acertó!',inc:'cq',fx:{pareja:3},go:'cq3'},{t:'Falló…',fx:{pareja:-1},go:'cq3'}]},
- cq3:{who:'nar',cast:1,turn:'Juzga Pichu',t:'Pregunta para Bea: ¿qué dice o hace Pichu cuando algo le hace muchísima ilusión?',c:[{t:'¡Acertó!',inc:'cq',fx:{pareja:3},go:'cq4'},{t:'Falló…',fx:{pareja:-1},go:'cq4'}]},
- cq4:{who:'nar',cast:1,turn:'Juzga Bea',t:'Pregunta para Pichu: aparte del suyo, ¿qué libro defendería Bea con su vida?',c:[{t:'¡Acertó!',inc:'cq',fx:{pareja:3},go:'cq5'},{t:'Falló…',fx:{pareja:-1},go:'cq5'}]},
- cq5:{who:'nar',cast:1,cats:1,turn:'Juzga Pichu',t:'Pregunta para Bea: ¿quién es el favorito secreto de Pichu, Meiga o Merlín? (Los gatos están escuchando desde el maletero.)',c:[{t:'¡Acertó!',inc:'cq',fx:{pareja:3},go:'cq6'},{t:'Falló…',fx:{pareja:-1},go:'cq6'}]},
- cq6:{who:'nar',cast:1,turn:'Juzga Bea',t:'Última, para Pichu: ¿dónde fue vuestra primera cita? Bea, mírale fijamente mientras contesta.',c:[{t:'¡Acertó!',inc:'cq',fx:{pareja:3},go:'cq7'},{t:'Falló…',fx:{pareja:-2},go:'cq7'}]},
+ cq0:{bg:'carretera',cast:1,who:'nar',t:'Kilómetros y kilómetros de autovía. Para que no se haga eterno, Bea propone un juego: «¿Cuánto conoces a tu pinche?». Cada pregunta es para uno de los dos, con cuatro respuestas posibles. A ver quién conoce mejor a quién.',next:'cq1'},
+ cq1:{who:'nar',cast:1,turn:'Responde Bea',t:"Pregunta para Bea: ¿Cómo se llaman los padres de Pichu?",c:[{"t": "Juan y Meli", "inc": "cq", "fx": {"pareja": 3}, "go": "cq1s"}, {"t": "Manolo y Lola", "fx": {"pareja": -1}, "go": "cq1n"}, {"t": "Juan y Mari", "fx": {"pareja": -1}, "go": "cq1n"}, {"t": "Antonio y Meli", "fx": {"pareja": -1}, "go": "cq1n"}]},
+ cq1s:{who:'nar',cast:1,talk:"bea",t:"¡Correcto! Juan y Meli. Punto para Bea.",next:'cq2'},
+ cq1n:{who:'nar',cast:1,t:"¡Nooo! La respuesta era: Juan y Meli. Eso se paga con un beso de penalización.",next:'cq2'},
+ cq2:{who:'nar',cast:1,turn:'Responde Pichu',t:"Pregunta para Pichu: ¿Qué dos comidas pierden a Bea?",c:[{"t": "Los dulces y el sushi", "inc": "cq", "fx": {"pareja": 3}, "go": "cq2s"}, {"t": "La pizza y la pasta", "fx": {"pareja": -1}, "go": "cq2n"}, {"t": "La paella y las croquetas", "fx": {"pareja": -1}, "go": "cq2n"}, {"t": "Las hamburguesas y las patatas", "fx": {"pareja": -1}, "go": "cq2n"}]},
+ cq2s:{who:'nar',cast:1,talk:"pichu",t:"¡Correcto! Los dulces y el sushi. Punto para Pichu.",next:'cq3'},
+ cq2n:{who:'nar',cast:1,t:"¡Nooo! La respuesta era: Los dulces y el sushi. Eso se paga con un beso de penalización.",next:'cq3'},
+ cq3:{who:'nar',cast:1,cats:1,turn:'Responde Bea',t:"Pregunta para Bea: ¿Cómo son Meiga y Merlín?",c:[{"t": "Blancos y negros, tipo esmoquin", "inc": "cq", "fx": {"pareja": 3}, "go": "cq3s"}, {"t": "Atigrados y gordísimos", "fx": {"pareja": -1}, "go": "cq3n"}, {"t": "Naranjas como el flequillo de Bea", "fx": {"pareja": -1}, "go": "cq3n"}, {"t": "Grises y muy formales", "fx": {"pareja": -1}, "go": "cq3n"}]},
+ cq3s:{who:'nar',cast:1,talk:"bea",t:"¡Correcto! Blancos y negros, tipo esmoquin. Punto para Bea.",next:'cq4'},
+ cq3n:{who:'nar',cast:1,t:"¡Nooo! La respuesta era: Blancos y negros, tipo esmoquin. Eso se paga con un beso de penalización.",next:'cq4'},
+ cq4:{who:'nar',cast:1,turn:'Responde Pichu',t:"Pregunta para Pichu: ¿Cómo se llama la librería de Lord Peñas?",c:[{"t": "Galatea", "inc": "cq", "fx": {"pareja": 3}, "go": "cq4s"}, {"t": "Atenea", "fx": {"pareja": -1}, "go": "cq4n"}, {"t": "Calíope", "fx": {"pareja": -1}, "go": "cq4n"}, {"t": "Minerva", "fx": {"pareja": -1}, "go": "cq4n"}]},
+ cq4s:{who:'nar',cast:1,talk:"pichu",t:"¡Correcto! Galatea. Punto para Pichu.",next:'cq5'},
+ cq4n:{who:'nar',cast:1,t:"¡Nooo! La respuesta era: Galatea. Eso se paga con un beso de penalización.",next:'cq5'},
+ cq5:{who:'nar',cast:1,turn:'Responde Bea',t:"Pregunta para Bea: ¿Qué palabra se inventó Giannina una vez para decir «culito»?",c:[{"t": "Culititito", "inc": "cq", "fx": {"pareja": 3}, "go": "cq5s"}, {"t": "Culetito", "fx": {"pareja": -1}, "go": "cq5n"}, {"t": "Culinchi", "fx": {"pareja": -1}, "go": "cq5n"}, {"t": "Culito-lito", "fx": {"pareja": -1}, "go": "cq5n"}]},
+ cq5s:{who:'nar',cast:1,talk:"bea",t:"¡Correcto! Culititito. Punto para Bea.",next:'cq6'},
+ cq5n:{who:'nar',cast:1,t:"¡Nooo! La respuesta era: Culititito. Eso se paga con un beso de penalización.",next:'cq6'},
+ cq6:{who:'nar',cast:1,turn:'Responde Pichu',t:"Pregunta para Pichu: ¿Frente a qué pueblo está la isla de la escuela Victoria Regina?",c:[{"t": "Queensport", "inc": "cq", "fx": {"pareja": 3}, "go": "cq6s"}, {"t": "Kingsbridge", "fx": {"pareja": -1}, "go": "cq6n"}, {"t": "Queenstown", "fx": {"pareja": -1}, "go": "cq6n"}, {"t": "Portsmouth", "fx": {"pareja": -1}, "go": "cq6n"}]},
+ cq6s:{who:'nar',cast:1,talk:"pichu",t:"¡Correcto! Queensport. Punto para Pichu.",next:'cq7'},
+ cq6n:{who:'nar',cast:1,t:"¡Nooo! La respuesta era: Queensport. Eso se paga con un beso de penalización.",next:'cq7'},
  cq7:{who:'nar',cast:1,t:s=>{const q=s.flags.cq||0;return q>=6?`¡Seis de seis! La Victoria Regina os daría el diploma de pareja de espías con matrícula de honor.`:q>=4?`${q} de 6. Muy bien, culoncitos: os conocéis mejor que el GPS conoce las carreteras. Que tampoco es difícil.`:q>=2?`${q} de 6. Hay margen de mejora. Os queda mucha autovía por delante para repasar.`:`${q} de 6… Mejor no comentarlo. Meiga y Merlín se miran entre ellos, preocupados.`},fx:s=>(s.flags.cq||0)>=4?{fama:3}:{},next:'rEnd'},
  dhm0:{who:'manolo',cast:1,t:'¡Ay, que se me va la freidora! ¡Los buñuelos están saltando por los aires! ¿Me echáis una mano? Coged todos los que podáis con el cucurucho… y cuidado con las chanclas, que la caseta de al lado está de fiesta.',next:'dhm1'},
  dhm1:{type:'mini',game:'catch',next:'dhm2'},
@@ -774,7 +794,7 @@ const S={
 for(const id in S)if(/^(q\d[sn]?|re8)$/.test(id))S[id].music=S[id].music||'examen';
 /* ---------- MOTOR ---------- */
 let busy=false,mode='boot',sel=0,typing=false,finish=null,lock=0,node=null;
-const LAYERS={mini:'mres',pmenu:'pmenu',carta:'carta',title:'title',map:'map',dialog:'choices',card:'card',summary:'sum',end:'end'};
+const LAYERS={pausa:'pausa',mini:'mres',pmenu:'pmenu',carta:'carta',title:'title',map:'map',dialog:'choices',card:'card',summary:'sum',end:'end'};
 function opts(){const l=$(LAYERS[mode]);return l?[...l.querySelectorAll('.opt')]:[]}
 function setSel(i,silent){const o=opts();if(!o.length)return;sel=(i+o.length)%o.length;o.forEach((e,j)=>e.classList.toggle('sel',j===sel));try{o[sel].focus({preventScroll:true})}catch(e){}if(mode==='map')mapPanel(o[sel].dataset.city);if(!silent)sfx('move')}
 function screen(name){$('mini').classList.toggle('hide',name!=='mini');$('pmenu').classList.toggle('hide',name!=='pmenu');$('ajuste').classList.toggle('hide',name!=='ajuste');$('test').classList.toggle('hide',name!=='test');if(name!=='dlg'){stage.classList.remove('psy');window._psy=false}$('carta').classList.toggle('hide',name!=='carta');if(name!=='dlg'){$('bossbar').classList.add('hide')}['title','map','card','sum','end'].forEach(s=>$(s).classList.toggle('hide',s!==name));$('dlg').classList.toggle('hide',name!=='dlg');$('hud').classList.toggle('hide',name==='title');$('mus').classList.remove('hide')}
@@ -790,7 +810,7 @@ function showLine(n){mode='dialog';screen('dlg');$('cast').classList.toggle('hid
   $('choices').innerHTML='';$('more').classList.add('hide');$('dice').classList.add('hide');diceReady=false;
   if(n.fx)setTimeout(()=>applyFx(n.fx),300);
   clearTimeout(window._tm);const text=resolve(n.t),el=$('txt');let i=0;typing=true;
-  const done=()=>{typing=false;finish=null;if(n.c){const ord=n.c.map((c,j)=>j).sort(()=>Math.random()-.5);const cost=c=>c.fx&&typeof c.fx==='object'&&c.fx.dinero<0?-c.fx.dinero:0;let poor=ord.filter(j=>cost(n.c[j])>st.dinero);if(poor.length===ord.length)poor=poor.filter(j=>cost(n.c[j])>Math.min(...ord.map(i=>cost(n.c[i]))));const tl=n.turn||(['Decide Bea','Decide Pichu'][(st.turnN||0)%2]);$('choices').innerHTML=`<div class="turno${/Bea/.test(tl)?' b':''}">${tl}</div>`+ord.map(j=>poor.includes(j)?`<div class="ch off">${n.c[j].t}<small>No os llega el presupuesto</small></div>`:`<div class="opt ch" tabindex="0" data-i="${j}">${n.c[j].t}</div>`).join('');setSel(0,true)}else if(n.dice)showDice();else $('more').classList.remove('hide')};
+  const done=()=>{typing=false;finish=null;if(n.c){const ord=n.c.map((c,j)=>j).sort(()=>Math.random()-.5);const cost=c=>c.fx&&typeof c.fx==='object'&&c.fx.dinero<0?-c.fx.dinero:0;let poor=ord.filter(j=>cost(n.c[j])>st.dinero);if(poor.length===ord.length)poor=poor.filter(j=>cost(n.c[j])>Math.min(...ord.map(i=>cost(n.c[i]))));const tl=n.turn;$('choices').innerHTML=(tl?`<div class="turno${/Bea/.test(tl)?' b':''}">${tl}</div>`:'')+ord.map(j=>poor.includes(j)?`<div class="ch off">${n.c[j].t}<small>No os llega el presupuesto</small></div>`:`<div class="opt ch" tabindex="0" data-i="${j}">${n.c[j].t}</div>`).join('');setSel(0,true)}else if(n.dice)showDice();else $('more').classList.remove('hide')};
   const tick=()=>{i++;el.textContent=text.slice(0,i);if(i%3===0)sfx('type');if(i>=text.length)return done();const p=text[i-1];window._tm=setTimeout(tick,'.?!…'.includes(p)?170:p===','?90:24)};
   finish=()=>{clearTimeout(window._tm);el.textContent=text;done()};tick();
 }
@@ -850,6 +870,14 @@ function memoryGame(){setTheme('examen');$('mhead').innerHTML='<h2 class="deco">
         else{lock=true;sfx('no');setTimeout(()=>{cards[a].classList.remove('up');cards[b].classList.remove('up');lock=false},950)}}}
     else return;if(MG)paint()}};
   cards.forEach((cd,i)=>cd.onclick=()=>{cur=i;MG.key('Enter',13)})}
+let prevMode=null;
+function openPause(){if(['boot','carta','title','pausa','minigame','test','ajuste'].includes(mode))return;prevMode=mode;mode='pausa';$('pausa').classList.remove('hide');sfx('ok');
+  const items=[['seguir','Continuar'],['mus',musicOn?'Música: sí':'Música: no'],['titulo','Volver al título']];
+  $('pmen').innerHTML=items.map(([k,t])=>`<div class="opt btn" tabindex="0" data-k="${k}">${t}</div>`).join('');
+  $('pmen').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=b.dataset.k;sfx('ok');if(k==='mus'){setMusic(!musicOn);b.textContent=musicOn?'Música: sí':'Música: no';return}
+    $('pausa').classList.add('hide');if(k==='seguir'){mode=prevMode;if(mode==='dialog'&&$('choices').querySelector('.opt'))setSel(0,true)}else{busy=false;window._sub=false;testing=false;fpsOn=false;$('fps').classList.add('hide');showTitle(saved())}});setSel(0,true)}
+function armBack(){try{history.pushState({g:1},'')}catch(e){}}
+addEventListener('popstate',()=>{armBack();if(mode==='pausa'){$('pmen').querySelector('.opt').click()}else openPause()});
 /* --- pantalla de título --- */
 function showTitle(resume){if(resume===null)window._sub=false;setTheme('viaje');mode='title';setBg('portada');screen('title');$('cast').classList.add('hide');
   const items=[];if(window._sub){items.push(['mus',musicOn?'Música: sí':'Música: no'],['prueba','Modo prueba'],['ajuste','Ajustar pantalla'],['test','Prueba del mando'],['volver','◀ Volver'])}else{if(resume)items.push(['cont','Continuar partida']);items.push(['new','Empezar partida nueva'],['opc','Opciones'])}
@@ -869,8 +897,8 @@ const pts=a=>a.map(p=>proj(p[0],p[1]).map(v=>v.toFixed(1)).join(',')).join(' ');
 const IBERIA=[[-9.3,42.9],[-8.9,43.2],[-8.4,43.37],[-7.9,43.75],[-7.7,43.79],[-7,43.55],[-6,43.57],[-5.7,43.55],[-4.5,43.4],[-3.8,43.46],[-2.9,43.3],[-1.8,43.38],[-1.4,43.05],[-.7,42.85],[0,42.7],[.7,42.85],[1.45,42.6],[2,42.4],[2.6,42.35],[3.2,42.43],[3.3,42.3],[3.15,41.85],[2.2,41.4],[1.6,41.2],[1,41.05],[.7,40.8],[.9,40.7],[.5,40.4],[0,39.95],[-.33,39.45],[-.2,39],[.23,38.73],[-.1,38.55],[-.48,38.35],[-.75,37.85],[-.7,37.63],[-1.3,37.55],[-1.9,36.95],[-2.2,36.72],[-3,36.75],[-4.42,36.72],[-5,36.45],[-5.35,36.14],[-5.6,36],[-6,36.3],[-6.3,36.53],[-6.4,36.8],[-6.95,37.2],[-7.4,37.18],[-7.9,37],[-8.6,37.1],[-8.99,37],[-8.8,37.5],[-8.87,37.95],[-8.75,38.45],[-9.2,38.42],[-9.5,38.75],[-9.35,39.36],[-9,39.75],[-8.9,40.2],[-8.67,41.15],[-8.83,41.7],[-8.87,41.87],[-8.75,42.24],[-8.9,42.6]];
 const PORTUGAL=[[-8.87,41.87],[-8.2,42.1],[-7.9,41.87],[-7.2,41.95],[-6.6,41.95],[-6.2,41.6],[-6.9,41],[-6.8,40.25],[-7,39.67],[-7.5,39.6],[-7,39],[-7.3,38.4],[-7,38],[-7.4,37.18],[-7.9,37],[-8.6,37.1],[-8.99,37],[-8.8,37.5],[-8.87,37.95],[-8.75,38.45],[-9.2,38.42],[-9.5,38.75],[-9.35,39.36],[-9,39.75],[-8.9,40.2],[-8.67,41.15],[-8.83,41.7]];
 const CITIES=[
-  {k:'salou',name:'Salou',ll:[1.14,41.08],lab:[18,52],desc:'Playa, paseo marítimo en pleno diciembre y un olor a paella muy peligroso.',open:1},
-  {k:'reus',name:'Reus',ll:[1.11,41.16],lab:[-110,-24],desc:'Vermut, modernismo y la librería Galatea de Lord Peñas, el padre de Bea. Jugáis en casa… pero el listón está altísimo.',open:1},
+  {k:'salou',name:'Salou',ll:[1.3,40.98],lab:[22,48],desc:'Playa, paseo marítimo en pleno diciembre y un olor a paella muy peligroso.',open:1},
+  {k:'reus',name:'Reus',ll:[0.95,41.32],lab:[-96,-22],desc:'Vermut, modernismo y la librería Galatea de Lord Peñas, el padre de Bea. Jugáis en casa… pero el listón está altísimo.',open:1},
   {k:'doshermanas',name:'Dos Hermanas',ll:[-5.92,37.28],lab:[-120,58],desc:'El pueblo de Pichu, en plena Feria de Navidad: farolillos, casetas y el mejor puesto de buñuelos de Andalucía.',open:1},
   {k:'madrid',name:'Madrid',ll:[-3.7,40.42],lab:[-60,58],boss:1,open:1,desc:'Territorio de Javi Marcos, el gran enemigo de la gira. Dice medir 1,70; mide 1,50. Su arma: el chantaje emocional.'},
   {k:'santiago',name:'Santiago',ll:[-8.54,42.88],lab:[22,-20],desc:'El gran final: quedada con el grupo de siempre bajo la lluvia. Se desbloquea al completar las otras cuatro paradas.',fin:1}];
@@ -927,7 +955,7 @@ function activate(){
   if(Date.now()<lock||busy)return;lock=Date.now()+220;
   if(mode==='dialog'){if(typing&&finish)return finish();if(diceReady)return rollDice();const o=opts();if(o.length)return choose(+o[sel].dataset.i);return advance()}
   const o=opts();if(o[sel])o[sel].dispatchEvent(new MouseEvent('click',{bubbles:true}))}
-function begin(){if(mode!=='boot')return;initAudio();try{const d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen||(()=>{})).call(d)?.catch?.(()=>{})}catch(e){}setTimeout(()=>{lastFit='';fit()},600);$('start').remove();mode='carta';setBg('portada');screen('carta');$('mus').classList.remove('hide');$('hud').classList.add('hide');sfx('whoosh');$('okcarta').onclick=()=>{sfx('fanfare');showTitle(saved())};setSel(0,true)}
+function begin(){if(mode!=='boot')return;armBack();initAudio();try{const d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen||(()=>{})).call(d)?.catch?.(()=>{})}catch(e){}setTimeout(()=>{lastFit='';fit()},600);$('start').remove();mode='carta';setBg('portada');screen('carta');$('mus').classList.remove('hide');$('hud').classList.add('hide');sfx('whoosh');$('okcarta').onclick=()=>{sfx('fanfare');showTitle(saved())};setSel(0,true)}
 function saved(){try{const d=JSON.parse(localStorage.getItem('giraSerpiente'));if(d&&d.cur&&d.cur!=='end'&&d.cur!=='final'&&S[d.cur])return d}catch(e){}return null}
 const KN={ArrowUp:'⬆ Arriba',ArrowDown:'⬇ Abajo',ArrowLeft:'⬅ Izquierda',ArrowRight:'➡ Derecha',Enter:'OK (Intro)',' ':'Espacio',Escape:'Atrás (Escape)',Backspace:'Atrás (Retroceso)',GoBack:'Atrás',BrowserBack:'Atrás'};
 addEventListener('keydown',e=>{
@@ -937,6 +965,7 @@ addEventListener('keydown',e=>{
     if(k==='Enter'||c===23||c===66){if(++window._okc>=3){sfx('ok');showTitle(saved())}}else window._okc=0;return}
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter',' '].includes(k)||c===23||c===66)e.preventDefault();
   if(mode==='boot'){begin();return}
+  if(k==='Escape'||k==='GoBack'||k==='BrowserBack'||k==='ContextMenu'||c===461||c===10009){e.preventDefault();if(mode==='pausa'){$('pmen').querySelector('.opt').click()}else openPause();return}
   if(mode==='minigame'){if(MG)MG.key(k,c);return}
   initAudio();
   if(k==='Enter'||k===' '||c===23||c===66){if(testing&&mode!=='pmenu'){const t=Date.now();okTimes=okTimes.filter(x=>t-x<1300);okTimes.push(t);if(okTimes.length>=3){okTimes=[];busy=false;diceReady=false;$('dice').classList.add('hide');return showPrueba()}}return activate()}

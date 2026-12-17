@@ -14,7 +14,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:var(--paper)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;background:var(--em2)}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--em2)}
 .layer{position:absolute;inset:0}
 .hide{display:none!important}
 .deco{font-family:Limelight,Georgia,serif;font-weight:400}
@@ -225,6 +225,16 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Nunit
 #tlog{font:700 32px/1.6 Nunito;margin-top:30px;text-align:center;opacity:.8}
 </style>
 <div id="test" class="screen hide"><h2 class="deco">Prueba del mando</h2><div class="ins">Pulsa cada botón del mando: flechas, OK, atrás…<br>Para salir, pulsa OK tres veces seguidas.</div><div id="tkey">Esperando…</div><div id="tlog"></div></div>
+<style>
+#ajuste{background:#06211b;border:10px dashed var(--coral)}
+#ajuste h2{font-size:80px;color:var(--gold);margin:0 0 10px}
+#ajuste .ins{font:700 36px/1.5 Nunito;text-align:center;margin-bottom:30px}
+#escala{font:800 110px Nunito;color:var(--paper)}
+#adiag{font:700 26px Nunito;opacity:.7;margin-top:30px;text-align:center}
+.corner{position:absolute;width:90px;height:90px;border:10px solid var(--gold)}
+</style>
+<div id="ajuste" class="screen hide"><div class="corner" style="left:0;top:0;border-right:0;border-bottom:0"></div><div class="corner" style="right:0;top:0;border-left:0;border-bottom:0"></div><div class="corner" style="left:0;bottom:0;border-right:0;border-top:0"></div><div class="corner" style="right:0;bottom:0;border-left:0;border-top:0"></div>
+<h2 class="deco">Ajustar pantalla</h2><div class="ins">Usa ⬅ ➡ (o ⬆ ⬇) hasta que veas las cuatro esquinas doradas<br>y el borde de rayas justo en el borde de la tele.<br>Pulsa OK para guardar.</div><div id="escala">100 %</div><div id="adiag"></div></div>
 <div id="mus" class="hide">♪ Música: sí</div>
 <div id="start"><p>Pulsa OK en el mando para empezar</p><small>(o haz clic en la pantalla)</small></div>
 
@@ -234,8 +244,11 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Nunit
 {
 /* ---------- escalar el escenario 1920x1080 a la pantalla ---------- */
 const stage=document.getElementById('stage');
-const fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`};
-addEventListener('resize',fit);fit();
+let uScale=1;try{uScale=+localStorage.getItem('giraEscala')||1}catch(e){}
+const dims=()=>{const vv=window.visualViewport;const W=Math.min(vv?vv.width:9e9,innerWidth||9e9,document.documentElement.clientWidth||9e9);const H=Math.min(vv?vv.height:9e9,innerHeight||9e9,document.documentElement.clientHeight||9e9);return{W,H,x:vv?vv.offsetLeft:0,y:vv?vv.offsetTop:0}};
+let lastFit='';
+const fit=()=>{const{W,H,x,y}=dims();const s=Math.min(W/1920,H/1080)*uScale;const k=[W,H,x,y,s].join();if(k===lastFit)return;lastFit=k;const l=x+(W-1920*s)/2,t=y+(H-1080*s)/2;stage.style.transform=`translate(${l}px,${t}px) scale(${s})`};
+addEventListener('resize',fit);window.visualViewport&&visualViewport.addEventListener('resize',fit);window.visualViewport&&visualViewport.addEventListener('scroll',fit);setInterval(fit,1000);fit();
 const $=id=>document.getElementById(id);
 
 /* ---------- AUDIO: música tranquila de viaje + efectos (todo generado, sin archivos) ---------- */
@@ -653,7 +666,7 @@ let busy=false,mode='boot',sel=0,typing=false,finish=null,lock=0,node=null;
 const LAYERS={carta:'carta',title:'title',map:'map',dialog:'choices',card:'card',summary:'sum',end:'end'};
 function opts(){const l=$(LAYERS[mode]);return l?[...l.querySelectorAll('.opt')]:[]}
 function setSel(i,silent){const o=opts();if(!o.length)return;sel=(i+o.length)%o.length;o.forEach((e,j)=>e.classList.toggle('sel',j===sel));try{o[sel].focus({preventScroll:true})}catch(e){}if(mode==='map')mapPanel(o[sel].dataset.city);if(!silent)sfx('move')}
-function screen(name){$('test').classList.toggle('hide',name!=='test');if(name!=='dlg'){stage.classList.remove('psy');window._psy=false}$('carta').classList.toggle('hide',name!=='carta');if(name!=='dlg'){$('bossbar').classList.add('hide')}['title','map','card','sum','end'].forEach(s=>$(s).classList.toggle('hide',s!==name));$('dlg').classList.toggle('hide',name!=='dlg');$('hud').classList.toggle('hide',name==='title');$('mus').classList.remove('hide')}
+function screen(name){$('ajuste').classList.toggle('hide',name!=='ajuste');$('test').classList.toggle('hide',name!=='test');if(name!=='dlg'){stage.classList.remove('psy');window._psy=false}$('carta').classList.toggle('hide',name!=='carta');if(name!=='dlg'){$('bossbar').classList.add('hide')}['title','map','card','sum','end'].forEach(s=>$(s).classList.toggle('hide',s!==name));$('dlg').classList.toggle('hide',name!=='dlg');$('hud').classList.toggle('hide',name==='title');$('mus').classList.remove('hide')}
 function save(){const d={st,cur,chap};try{localStorage.setItem('giraSerpiente',JSON.stringify(d))}catch(e){}}
 const resolve=x=>typeof x==='function'?x(st):x;
 function go(id){if(!S[id])return;busy=false;node=S[id];cur=id;save();if(node.bg)setBg(node.bg);if(node.onEnter)node.onEnter(st);
@@ -680,12 +693,14 @@ function showDice(){diceReady=true;$('die').innerHTML=dieSvg(0);$('dlab').textCo
 function rollDice(){diceReady=false;busy=true;const n=node;let k=0;$('die').classList.add('roll');$('dlab').textContent='Rodando…';
   const iv=setInterval(()=>{$('die').innerHTML=dieSvg(1+Math.floor(Math.random()*6));sfx('move');if(++k>=14){clearInterval(iv);const r=1+Math.floor(Math.random()*6);st.roll=r;$('die').classList.remove('roll');$('die').innerHTML=dieSvg(r);$('dlab').textContent=`¡Ha salido un ${r}!`;sfx(r>=4?'up':'down');
     const out=n.dice.find(([a,b])=>r>=a&&r<=b);setTimeout(()=>{$('dice').classList.add('hide');go(out[2])},1300)}},90)}
+function showEsc(){$('escala').textContent=Math.round(uScale*100)+' %';const d=dims();$('adiag').textContent=`Pantalla detectada: ${Math.round(d.W)} × ${Math.round(d.H)} · ventana ${innerWidth} × ${innerHeight} · píxeles ${devicePixelRatio}`}
 /* --- pantalla de título --- */
 function showTitle(resume){mode='title';setBg('portada');screen('title');$('cast').classList.add('hide');
-  const items=[];if(resume)items.push(['cont','Continuar partida']);items.push(['new','Empezar partida nueva']);items.push(['mus',musicOn?'Música: sí':'Música: no']);items.push(['test','Prueba del mando']);
+  const items=[];if(resume)items.push(['cont','Continuar partida']);items.push(['new','Empezar partida nueva']);items.push(['mus',musicOn?'Música: sí':'Música: no']);items.push(['ajuste','Ajustar pantalla']);items.push(['test','Prueba del mando']);
   $('tmenu').innerHTML=items.map(([k,t])=>`<div class="opt btn" tabindex="0" data-k="${k}">${t}</div>`).join('');setSel(0,true);
   $('tmenu').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
     if(k==='mus'){setMusic(!musicOn);b.textContent=musicOn?'Música: sí':'Música: no';sfx('ok');return}
+    if(k==='ajuste'){sfx('ok');mode='ajuste';screen('ajuste');$('hud').classList.add('hide');showEsc();return}
     if(k==='test'){sfx('ok');mode='test';screen('test');$('hud').classList.add('hide');$('tkey').textContent='Esperando…';$('tlog').innerHTML='';window._okc=0;return}
     sfx('fanfare');if(k==='new'){st={...START,flags:{},visited:[]};shown={...START};chap=null;hudTick();go('i1')}
     else{st=resume.st;shown={...st};chap=resume.chap;hudTick();go(resume.cur)}})}
@@ -741,11 +756,12 @@ function activate(){
   if(Date.now()<lock||busy)return;lock=Date.now()+220;
   if(mode==='dialog'){if(typing&&finish)return finish();if(diceReady)return rollDice();const o=opts();if(o.length)return choose(+o[sel].dataset.i);return advance()}
   const o=opts();if(o[sel])o[sel].dispatchEvent(new MouseEvent('click',{bubbles:true}))}
-function begin(){if(mode!=='boot')return;initAudio();$('start').remove();mode='carta';setBg('portada');screen('carta');$('mus').classList.remove('hide');$('hud').classList.add('hide');sfx('whoosh');$('okcarta').onclick=()=>{sfx('fanfare');showTitle(saved())};setSel(0,true)}
+function begin(){if(mode!=='boot')return;initAudio();try{const d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen||(()=>{})).call(d)?.catch?.(()=>{})}catch(e){}setTimeout(()=>{lastFit='';fit()},600);$('start').remove();mode='carta';setBg('portada');screen('carta');$('mus').classList.remove('hide');$('hud').classList.add('hide');sfx('whoosh');$('okcarta').onclick=()=>{sfx('fanfare');showTitle(saved())};setSel(0,true)}
 function saved(){try{const d=JSON.parse(localStorage.getItem('giraSerpiente'));if(d&&d.cur&&d.cur!=='end'&&d.cur!=='final'&&S[d.cur])return d}catch(e){}return null}
 const KN={ArrowUp:'⬆ Arriba',ArrowDown:'⬇ Abajo',ArrowLeft:'⬅ Izquierda',ArrowRight:'➡ Derecha',Enter:'OK (Intro)',' ':'Espacio',Escape:'Atrás (Escape)',Backspace:'Atrás (Retroceso)',GoBack:'Atrás',BrowserBack:'Atrás'};
 addEventListener('keydown',e=>{
   const k=e.key,c=e.keyCode;
+  if(mode==='ajuste'){e.preventDefault();if(k==='ArrowRight'||k==='ArrowUp')uScale=Math.min(1.3,uScale+.02);else if(k==='ArrowLeft'||k==='ArrowDown')uScale=Math.max(.6,uScale-.02);else if(k==='Enter'||c===23||c===66){try{localStorage.setItem('giraEscala',uScale)}catch(x){}sfx('fanfare');showTitle(saved());return}sfx('move');lastFit='';fit();showEsc();return}
   if(mode==='test'){e.preventDefault();const name=KN[k]||k||'?';$('tkey').textContent=name;sfx('move');$('tlog').innerHTML=`key: <b>${k}</b> · keyCode: <b>${c}</b> · code: <b>${e.code||'-'}</b>`+'<br>'+$('tlog').innerHTML.split('<br>').slice(0,4).join('<br>');
     if(k==='Enter'||c===23||c===66){if(++window._okc>=3){sfx('ok');showTitle(saved())}}else window._okc=0;return}
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter',' '].includes(k)||c===23||c===66)e.preventDefault();

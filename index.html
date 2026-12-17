@@ -463,6 +463,8 @@ function applyFx(fx){if(!fx)return;fx=typeof fx==='function'?fx(st):fx;let score
 
 /* ---------- LA HISTORIA ---------- */
 const nextStop=()=>'map';
+const qScore=s=>Math.max(0,(s.flags.q||0)-(s.flags.restaQ?1:0)+(s.flags.comas?1:0));
+const javiWon=s=>s.visited.includes('Madrid')&&s.boss>0,javiLost=s=>s.visited.includes('Madrid')&&s.boss<=0;
 const S={
  i1:{bg:'portada',cast:1,who:'nar',t:'Esta es la historia de Bea: escritora perfeccionista, teatrera de nacimiento y un pelín despistada.',talk:'bea',next:'i2'},
  i2:{who:'nar',cast:1,t:'Y de Pichu, su fiel compañero de aventuras, con un hambre eterna y una relación muy complicada con el GPS.',talk:'pichu',next:'i3'},
@@ -516,17 +518,18 @@ const S={
  sa11d:{who:'pichu',cast:1,t:'Usted, el de la bufanda: ¿trabaja para los Coleman? ¿Dónde estaba la noche del 14 de marzo de 1929? ¡Hable! …¿No? Entonces compre el libro y lo descubrirá.',fx:s=>({fama:14,pareja:6,ventas:s.flags.sinLibros?250:520}),next:'sa12'},
  sa11e:{who:'nar',cast:1,t:'El interrogatorio se le va de las manos: un señor se ofende muchísimo y se marcha… llevándose a dos jubilados con él.',fx:s=>({fama:-6,pareja:3,ventas:s.flags.sinLibros?70:140}),talk:'pichu',next:'sa12'},
  sa12:{who:'senora',cast:1,t:'Una pregunta, guapa: ¿quién es la serpiente? ¿Uno de esos Coleman? ¿O el mayordomo? Siempre es el mayordomo.',c:[
-   {t:'Contarle el giro final con todo detalle',go:()=>Math.random()<.4?'sa13x':'sa13a',fx:{fama:-2}},
+   {t:'Contarle el giro final con todo detalle',set:'spoiler',go:()=>Math.random()<.4?'sa13x':'sa13a',fx:{fama:-2}},
    {t:'«Eso, querida, tendrá que descubrirlo usted»',fx:{ventas:250,fama:4},go:'sa13b'},
    {t:'Que Pichu responda: «La serpiente… soy yo»',fx:{pareja:8,fama:6,ventas:100},go:'sa13c'},
-   {t:'Dejar que Giannina se encargue',fx:{fama:5,ventas:200},go:'sa13g'}]},
+   {t:'Dejar que Giannina se encargue',set:'protesto',fx:{fama:5,ventas:200},go:'sa13g'}]},
  sa13g:{who:'giannina',cast:1,t:'¡Protesto! La pregunta induce a revelar el final. Mi clienta se acoge a su derecho a no hacer spoilers. Pero la invito a comprar el libro y sacar sus propias conclusiones.',next:'sa13h'},
  sa13h:{who:'nar',cast:1,t:'Doña Rosario, impresionadísima, compra dos ejemplares y pide a Giannina su tarjeta «por si acaso».',next:'sa14'},
  sa13x:{who:'nar',cast:1,t:'Doña Rosario escucha el final entero… y le encanta tanto que compra diez ejemplares para regalar. «Así podré contárselo yo a todas», dice.',fx:{ventas:220},next:'sa14'},
  sa13a:{who:'nar',cast:1,t:'Media sala suspira. Ya no hace falta comprar el libro: hasta la gaviota del paseo se sabe el final.',fx:{ventas:-150},next:'sa14'},
  sa13b:{who:'nar',cast:1,t:'Doña Rosario entorna los ojos, saca el monedero y compra tres ejemplares: uno para ella y dos para sus amigas del club de lectura.',next:'sa14'},
  sa13c:{who:'nar',cast:1,t:'Risas generales. Bea le da a Pichu con el libro en la cabeza, con muchísimo cariño. La foto acaba en el Facebook de la librería.',talk:'pichu',next:'sa14'},
- sa14:{who:'nar',cast:1,t:'Termina la noche en Salou. Firmáis los últimos ejemplares y volvéis al coche. Esta vez, milagrosamente, sabéis dónde está.',next:'sum1'},
+ sa14:{who:'nar',cast:1,t:'Termina la noche en Salou. Firmáis los últimos ejemplares y volvéis al coche. Esta vez, milagrosamente, sabéis dónde está.',next:'jv1'},
+ jv1:{who:'nar',cast:1,t:s=>javiLost(s)?'En el móvil de Bea, un mensaje de Javi Marcos: «Enhorabuena por lo de Salou». Es la primera vez en su vida que felicita a alguien sin un «pero». Madrid le ha cambiado.':javiWon(s)?'Notificación: Javi Marcos ha comentado la foto de Salou: «Se nota que después de lo de Madrid ya no os quedan fuerzas». Pichu bloquea el móvil y respira hondo.':'Notificación en el móvil de Bea. Javi Marcos ha comentado la foto de la presentación: «Qué valiente presentar un libro en temporada baja. Yo no podría». Pichu frunce el bigote.',next:'sum1'},
  sum1:{type:'summary',city:'Salou',next:nextStop},
  reus:{type:'card',city:'Reus',sub:'Vermut, modernismo y la librería Galatea',next:'re1'},
  re1:{bg:'galatea',cast:1,who:'nar',t:'Reus. La librería Galatea huele a papel antiguo y a autoridad. Tras el mostrador, impecable, os espera Lord Peñas: librero, padre de Bea y el lector más exigente de toda Cataluña.',next:'re2'},
@@ -564,7 +567,8 @@ const S={
  q3s:{who:'lord',cast:1,t:'«Romancero gitano». Correcto. Bueno… quizá sí estéis a la altura de vuestro atrevimiento. Quizá.',fx:{fama:2},next:'re9'},
  q3n:{who:'lord',cast:1,t:'«Romancero gitano». Os atrevéis a publicar a Lorca y no reconocéis su obra más famosa. Qué atrevimiento. Qué inconsciencia.',fx:{fama:-2},next:'re9'},
  re9:{who:'nar',cast:1,t:s=>{const q=Math.max(0,(s.flags.q||0)-(s.flags.restaQ?1:0)+(s.flags.comas?1:0));return q>=3?'¡Pleno! Lord Peñas retira a Cervantes del escaparate y coloca vuestro libro en el centro, con un foco.':q===2?'Dos aciertos. El libro va a la mesa de novedades, bien visible, justo al lado de la caja.':'Pocos aciertos. El libro va a la estantería del fondo, entre «Cocina sin gluten» y «El arte de la cerámica».'},fx:s=>{const q=Math.max(0,(s.flags.q||0)-(s.flags.restaQ?1:0)+(s.flags.comas?1:0));return q>=3?{ventas:900,fama:10}:q===2?{ventas:550,fama:5}:{ventas:150}},next:'re10'},
- re10:{who:'lord',cast:1,t:s=>(s.flags.q||0)-(s.flags.restaQ?1:0)+(s.flags.comas?1:0)>=2?'Beatriz… no se lo digas a nadie, pero he encargado doscientos ejemplares más. Para los clientes. Y uno para mí, firmado.':'Volved cuando hayáis leído más. Y tú, Beatriz, quita esa coma de la página 34.',fx:s=>(s.flags.q||0)-(s.flags.restaQ?1:0)+(s.flags.comas?1:0)>=2?{pareja:4,ventas:200}:{pareja:-3},talk:'bea',next:'sum2'},
+ re10:{who:'lord',cast:1,t:s=>(s.flags.q||0)-(s.flags.restaQ?1:0)+(s.flags.comas?1:0)>=2?'Beatriz… no se lo digas a nadie, pero he encargado doscientos ejemplares más. Para los clientes. Y uno para mí, firmado.':'Volved cuando hayáis leído más. Y tú, Beatriz, quita esa coma de la página 34.',fx:s=>(s.flags.q||0)-(s.flags.restaQ?1:0)+(s.flags.comas?1:0)>=2?{pareja:4,ventas:200}:{pareja:-3},talk:'bea',next:'jv2'},
+ jv2:{who:'lord',cast:1,t:s=>javiLost(s)?'Por cierto, Beatriz: me he enterado de lo de Madrid. Un tal Marcos, ¿no? Bien hecho. Nadie corrige a mi hija salvo yo.':javiWon(s)?'Me han contado lo de Madrid, Beatriz. Ese Marcos… Si vuelve a pisar Galatea, lo pongo a ordenar la sección de diccionarios. Por orden alfabético inverso.':'Por cierto, Beatriz: ha llamado un tal Javi Marcos preguntando si tu libro «tiene muchas erratas». Le he dicho que cuarenta y tres comas, pero que las erratas las corrijo yo. Y le he colgado.',next:'sum2'},
  sum2:{type:'summary',city:'Reus',next:nextStop},
  madrid:{type:'card',city:'Madrid',sub:'Gran Vía, luces de Navidad… y un enemigo bajito',next:'md1'},
  md1:{bg:'madrid',cast:1,who:'nar',t:'Madrid. Gran Vía, luces de Navidad y la presentación más importante de la gira: una gran librería, cien sillas y hasta un periodista de la radio.',next:'md2'},
@@ -607,8 +611,8 @@ const S={
  dfin:{who:'nar',cast:1,boss:1,duel:1,t:s=>s.boss<=0?'¡CREDIBILIDAD A CERO! Javi Marcos se baja de las alzas, se pone a la cola y pide un libro firmado. «Para mi madre», dice. Mentira: es para él.':'Javi Marcos aguanta el duelo. Sale por la puerta con la cabeza alta (bueno, todo lo alta que puede) y deja la sala con mal ambiente.',fx:s=>s.boss<=0?{ventas:1500,fama:15}:{ventas:400,fama:-6},next:'md9'},
  md9:{who:'pichu',cast:1,t:s=>s.boss<=0?'Pinchosa, ¿lo has visto? ¡Le hemos ganado! Esto hay que celebrarlo… con un bocadillo de calamares.':'Bueno… no ha salido perfecto. Pero el libro sigue siendo tuyo, y el bocadillo de calamares también.',set:'madridHecho',next:'sum3'},
  sum3:{type:'summary',city:'Madrid',next:nextStop},
- doshermanas:{type:'card',city:'Dos Hermanas',sub:'Feria, farolillos y buñuelos',next:'dh1'},
- dh1:{bg:'feria',cast:1,who:'nar',t:'Dos Hermanas, el pueblo de Pichu, está de Feria: farolillos, sevillanas por todas partes y un olor a buñuelos que se huele desde la portada.',next:'dh2'},
+ doshermanas:{type:'card',city:'Dos Hermanas',sub:'Feria de Navidad, farolillos y buñuelos',next:'dh1'},
+ dh1:{bg:'feria',cast:1,who:'nar',t:'Dos Hermanas, el pueblo de Pichu, celebra una Feria especial de Navidad: farolillos, villancicos por sevillanas y un olor a buñuelos que se huele desde la portada.',next:'dh2'},
  dh2:{who:'pichu',cast:1,t:'Bea, aquí juego en casa. Conozco a todo el mundo. Y sobre todo, conozco a todos los buñueleros.',next:'dh3'},
  dh3:{who:'nar',cast:1,t:'La familia de Pichu os ha guardado sitio en su caseta para presentar el libro. Pero hay una parada obligatoria antes: el puesto de buñuelos de Manolo.',next:'dh4'},
  dh4:{who:'manolo',cast:1,t:'¡Pichu, chiquillo, cuánto tiempo! ¿Qué os pongo: con azúcar, con chocolate o con dulce de leche?',c:[
@@ -638,10 +642,11 @@ const S={
  dh9b:{who:'pichu',cast:1,t:'«Erin Norton yegó a la ehcuela Victoria Regina y pidió un té. A las cinco y diez, que la niña es un desastre». ¡Y la caseta se viene abajo!',fx:s=>({ventas:s.flags.regalo?550:420}),next:'dh10'},
  dh9c:{who:'nar',cast:1,t:'Entre el ruido de la Feria solo se oye la mitad. Pero la familia de Pichu aplaude como si fuera el Nobel.',fx:s=>({ventas:s.flags.regalo?330:200}),next:'dh10'},
  dh10:{who:'nar',cast:1,t:'De madrugada, toca volver al coche. Pichu saca el móvil: «Tranquila, que pongo el GPS».',c:[
-   {t:'Seguir al GPS',fx:{pareja:-4,dinero:-10},go:'dh11a'},
+   {t:'Seguir al GPS',set:'utrera',fx:{pareja:-4,dinero:-10},go:'dh11a'},
    {t:'Seguir el olor a buñuelos hasta la salida',fx:{pareja:4},go:'dh11b'}]},
- dh11a:{who:'nar',cast:1,t:'Cuarenta minutos después, el GPS anuncia con orgullo: «Ha llegado a su destino». Estáis en Utrera.',talk:'pichu',next:'sum4'},
- dh11b:{who:'nar',cast:1,t:'El olor a buñuelos nunca falla. Diez minutos después estáis en el coche, con una docena de regalo de Manolo «para el camino».',next:'sum4'},
+ dh11a:{who:'nar',cast:1,t:'Cuarenta minutos después, el GPS anuncia con orgullo: «Ha llegado a su destino». Estáis en Utrera.',talk:'pichu',next:'jv3'},
+ dh11b:{who:'nar',cast:1,t:'El olor a buñuelos nunca falla. Diez minutos después estáis en el coche, con una docena de regalo de Manolo «para el camino».',next:'jv3'},
+ jv3:{who:'manolo',cast:1,t:s=>javiLost(s)?'Oye, Pichu: ha venido un muchacho con americana gris a comprar «para su madre» el libro y un cucurucho. Decía algo de Madrid y estaba muy calladito.':javiWon(s)?'Oye, Pichu: ha pasado un muchacho bajito por aquí presumiendo de no sé qué duelo en Madrid. Le he cobrado los buñuelos al doble. Por listo.':'Oye, Pichu: ha venido un muchacho con americana gris preguntando por vosotros. Decía que medía 1,70. Le he dado un buñuelo para que se fuera… y se ha subido a una caja para cogerlo.',next:'sum4'},
  sum4:{type:'summary',city:'Dos Hermanas',next:nextStop},
  santiago:{type:'card',city:'Santiago',sub:'Gran final: lluvia, Obradoiro y la quedada de siempre',next:'sg1'},
  sg1:{bg:'santiago',cast:1,who:'nar',t:'Santiago de Compostela. Llueve, como siempre. En la plaza del Obradoiro os espera el grupo de siempre: Santi, Berta, Edgar, Isa, Yolanda, Esti… y unos cuantos más.',next:'sg2'},
@@ -656,9 +661,9 @@ const S={
  ps2:{who:'nar',cast:1,t:'Bea se come un trozo. Luego otro. Luego rebaña el plato. Pichu, prudente, se limita a mirar el pastel con desconfianza.',next:'ps3'},
  ps3:{who:'nar',cast:1,psy:1,t:'Cinco minutos después, el pulpo empieza a cantar sevillanas. Las torres de la catedral se vuelven de gominola. Y en la mesa, tomando el té a las cinco y diez, aparece… Erin Norton.',next:'ps4'},
  ps4:{who:'erin',cast:1,psy:1,t:'Bea, querida. Soy tu personaje. Vengo desde la Victoria Regina con una queja formal: ¿por qué me haces tomar el té a las cinco y diez? Es humillante.',c:[
-   {t:'Pedirle perdón y prometerle una segunda parte',fx:{fama:4},go:'ps5a'},
-   {t:'Pedirle consejos de espía para vender más libros',go:'ps5b'},
-   {t:'Abrazar a Erin (que en realidad es Pichu)',fx:{pareja:8},go:'ps5c'}]},
+   {t:'Pedirle perdón y prometerle una segunda parte',set:'erinPerdon',fx:{fama:4},go:'ps5a'},
+   {t:'Pedirle consejos de espía para vender más libros',set:'erinEspia',go:'ps5b'},
+   {t:'Abrazar a Erin (que en realidad es Pichu)',set:'erinAbrazo',fx:{pareja:8},go:'ps5c'}]},
  ps5a:{who:'erin',cast:1,psy:1,t:'Acepto. Pero en la segunda parte quiero un caballo, un sombrero mejor y que los Coleman sean el doble de malvados.',next:'ps6'},
  ps5b:{who:'erin',cast:1,psy:1,t:'Lección uno de la Victoria Regina: infíltrate, sonríe y vende. Tira el dado, querida. A ver si tienes madera de espía.',dice:[[1,3,'ps5m'],[4,6,'ps5w']]},
  ps5m:{who:'nar',cast:1,psy:1,t:'Bea intenta infiltrarse en la cocina de la pulpería «como una espía». El cocinero la invita amablemente a salir. Dos veces.',fx:{fama:-2,pareja:2},next:'ps6'},
@@ -672,9 +677,15 @@ const S={
    {t:'Lectura sorpresa en el Obradoiro, bajo la lluvia',fx:{fama:12,ventas:700},go:'sg9a'},
    {t:'Un directo especial de LCC con todo el grupo',fx:{fama:8,ventas:1000},go:'sg9b'},
    {t:'Olvidarse de vender y celebrarlo con los amigos',fx:{pareja:12,ventas:200},go:'sg9c'}]},
- sg9a:{who:'nar',cast:1,t:'Bea lee bajo un paraguas que sujeta Pichu. Los peregrinos se paran. Un grupo de turistas japoneses compra veinte ejemplares sin entender una palabra.',next:'sg10'},
- sg9b:{who:'santi',cast:1,t:'¡Estamos en directo! Hoy, en La Canción Continúa, una invitada muy especial… y un Pichu que no para de pedir pulpo fuera de plano.',next:'sg10'},
- sg9c:{who:'nar',cast:1,t:'Pulpo, risas, anécdotas de la gira y un Pichu contando lo de Utrera por tercera vez. No se vende casi nada. Da exactamente igual.',next:'sg10'},
+ sg9a:{who:'nar',cast:1,t:'Bea lee bajo un paraguas que sujeta Pichu. Los peregrinos se paran. Un grupo de turistas japoneses compra veinte ejemplares sin entender una palabra.',next:'sr1'},
+ sg9b:{who:'santi',cast:1,t:'¡Estamos en directo! Hoy, en La Canción Continúa, una invitada muy especial… y un Pichu que no para de pedir pulpo fuera de plano.',next:'sr1'},
+ sg9c:{who:'nar',cast:1,t:'Pulpo, risas, anécdotas de la gira y un Pichu contando lo de Utrera por tercera vez. No se vende casi nada. Da exactamente igual.',next:'sr1'},
+ sr1:{who:'nar',cast:1,t:'Y entonces se abre la puerta de la pulpería. ¡Sorpresa! Isa y Yolanda han organizado un reencuentro con todos los que os han acompañado en la gira.',next:'sr2'},
+ sr2:{who:'giannina',cast:1,t:s=>s.flags.protesto?'¡Protesto! Nadie me avisó de que había pulpo. Bea, vengo a cobrar mi dedicatoria… y la minuta de Doña Rosario, que sigue llamándome.':'He venido desde Salou a cobrar mi dedicatoria. Y a por pulpo. Sobre todo a por pulpo. ¿Qué tal el culititito de la gira?',next:'sr3'},
+ sr3:{who:'lord',cast:1,t:s=>qScore(s)>=2?'Beatriz… estoy orgulloso de ti. No lo repetiré. Y he traído el lápiz rojo, por si acaso.':'He venido a comprobar si has quitado la coma de la página 34. …Y a darte un abrazo. Pero primero la coma.',talk:'bea',next:'sr4'},
+ sr4:{who:'meli',cast:1,t:'¡Hemos venido en autobús desde Dos Hermanas! Bea, guapa, te he traído un táper de croquetas. Y servilletas, que ya sabemos lo que pasa.',next:'sr5'},
+ sr5:{who:'juanp',cast:1,t:s=>s.flags.puesto?'Manolo os manda una caja de buñuelos y dice que ya ha vendido treinta libros más en el puesto. Yo voy por la página cuarenta. Muy bien escrito, ¿eh?':'Yo ya voy por la página cuarenta. Muy bien escrito, ¿eh? Se lo he recomendado a todo el bar.',fx:s=>s.flags.puesto?{ventas:150}:{},next:'sr6'},
+ sr6:{who:'nar',cast:1,cats:1,t:'Al hacer la foto de grupo, Meiga y Merlín aparecen de la nada y se colocan delante de todo el mundo. Por supuesto.',fx:{pareja:3},next:'sg10'},
  sg10:{who:'nar',cast:1,t:s=>s.boss<=0?'Llega un mensaje de Javi Marcos: «Enhorabuena. El libro es para mi madre». Todos sabéis que es para él.':'Llega un mensaje: Javi Marcos ha puesto una reseña de una estrella. Texto: «No lo he leído, pero me ha hecho daño». Media hora después la borra.',fx:s=>s.boss<=0?{fama:3}:{ventas:-250},next:'sg11'},
  sg11:{who:'nar',cast:1,t:'Y entonces llega el boca a boca: toda la fama ganada durante la gira se convierte en lectores nuevos. Es hora de ver cómo termina vuestra historia…',fx:s=>({ventas:Math.round(s.fama*95)}),next:'final'},
  final:{type:'final'},
@@ -783,7 +794,7 @@ const PORTUGAL=[[-8.87,41.87],[-8.2,42.1],[-7.9,41.87],[-7.2,41.95],[-6.6,41.95]
 const CITIES=[
   {k:'salou',name:'Salou',ll:[1.14,41.08],lab:[18,52],desc:'Playa, paseo marítimo en pleno diciembre y un olor a paella muy peligroso.',open:1},
   {k:'reus',name:'Reus',ll:[1.11,41.16],lab:[-110,-24],desc:'Vermut, modernismo y la librería Galatea de Lord Peñas, el padre de Bea. Jugáis en casa… pero el listón está altísimo.',open:1},
-  {k:'doshermanas',name:'Dos Hermanas',ll:[-5.92,37.28],lab:[-120,58],desc:'El pueblo de Pichu, en plena Feria: farolillos, casetas y el mejor puesto de buñuelos de Andalucía.',open:1},
+  {k:'doshermanas',name:'Dos Hermanas',ll:[-5.92,37.28],lab:[-120,58],desc:'El pueblo de Pichu, en plena Feria de Navidad: farolillos, casetas y el mejor puesto de buñuelos de Andalucía.',open:1},
   {k:'madrid',name:'Madrid',ll:[-3.7,40.42],lab:[-60,58],boss:1,open:1,desc:'Territorio de Javi Marcos, el gran enemigo de la gira. Dice medir 1,70; mide 1,50. Su arma: el chantaje emocional.'},
   {k:'santiago',name:'Santiago',ll:[-8.54,42.88],lab:[22,-20],desc:'El gran final: quedada con el grupo de siempre bajo la lluvia. Se desbloquea al completar las otras cuatro paradas.',fin:1}];
 function showMap(){setTheme('viaje');mode='map';screen('map');$('cast').classList.add('hide');sfx('whoosh');
@@ -813,10 +824,23 @@ const FINALES=[
  {id:'culto',t:'Libro de culto',x:'Pocas ventas, pero los que lo leen lo adoran. Aparecen clubes de lectura en Salou, en Reus y hasta en Utrera. Dentro de veinte años, alguien dirá: «yo lo leí antes de que fuera famoso».',ok:s=>s.fama>=55&&s.ventas<10000},
  {id:'enamorados',t:'Pobres pero enamorados',x:'No llegáis a best-seller y el presupuesto ha volado, pero volvéis de la gira de la mano, con mil anécdotas y una docena de buñuelos de regalo. Hay cosas que no salen en las listas de ventas.',ok:s=>s.pareja>=86&&s.ventas<10000},
  {id:'mordida',t:'La serpiente nos mordió',x:'La gira ha sido un desastre: pocas ventas, poca fama y bastantes discusiones en el coche. Javi Marcos lo celebra en redes. Pero Bea ya está escribiendo la segunda parte… y esta vez el GPS lo lleva ella.',ok:()=>true}];
+function epilogo(s){const L=[],q=qScore(s);
+  L.push(s.flags.giannina?'Giannina cobró su rescate en Salou en dedicatorias: ya lleva doce, una por cada amiga del despacho.':s.flags.protesto?'Doña Rosario contrató a Giannina como abogada. Para nada en concreto. «Por si acaso».':s.flags.spoiler?'Doña Rosario sigue contando el final del libro a todo Salou. Las ventas allí, curiosamente, no paran de subir.':'Montse, la librera de Salou, ha puesto vuestra foto con los jubilados en el escaparate.');
+  L.push(q>=3?'Lord Peñas mantiene el libro en el escaparate de Galatea, con foco. Cervantes sigue en el almacén.':q===2?'En Galatea, el libro sigue en la mesa de novedades. Lord Peñas lo cambia de sitio cada mañana para que se vea mejor, aunque lo niega.':'En Galatea, el libro sigue en la estantería del fondo. Pero cada día está un poquito más cerca del escaparate.');
+  L.push(s.flags.puesto?'Manolo vende «cucurucho y novela» todos los fines de semana. Ya lo llaman el buñuelo literario.':s.flags.regalo?'En Dos Hermanas todavía hablan de las tres docenas de buñuelos de la presentación.':'Juan y Meli recomiendan el libro en cada caseta, cada boda y cada cola del mercado.');
+  if(s.flags.utrera)L.push('Pichu aún no ha superado lo de Utrera. El GPS, tampoco.');
+  L.push(s.boss<=0?'Javi Marcos ha comprado tres ejemplares más. «Para mi madre», dice. Sigue diciendo que mide 1,70.':'Javi Marcos sigue diciendo que mide 1,70 y que el libro lo escribió otra persona. Nadie le cree ninguna de las dos cosas.');
+  L.push(s.flags.erinAbrazo?'Desde Santiago, Pichu se gira cada vez que alguien dice «Erin».':s.flags.erinPerdon?'Bea ya ha empezado la segunda parte. Erin Norton tiene caballo, sombrero nuevo y toma el té a las cinco en punto.':s.flags.erinEspia?'Bea aplica la técnica Victoria Regina en cada presentación. Nadie sabe cómo, pero funciona.':'Isa sigue sin revelar los ingredientes de su pastel.');
+  L.push(s.flags.sinCuaderno?'Meiga sigue sin devolver el cuaderno de Bea. Merlín sabe dónde está, pero no habla.':'Meiga y Merlín duermen cada noche encima de la caja de libros sobrantes. Es suya. No se discute.');
+  if(s.dinero<0)L.push(`Arrejuntaletras os ha pasado la cuenta: debéis ${dots(-s.dinero)} € de la gira. Isa dice que se paga en croquetas.`);
+  return L}
+function showEpilogo(){mode='end';screen('end');sfx('ok');
+  $('end').innerHTML=`<h2 class="deco" style="font-size:90px">Lo que pasó después</h2><ul style="font:700 33px/1.4 Nunito;max-width:1500px;margin:26px 0 30px;padding-left:40px">${epilogo(st).map(l=>`<li style="margin-bottom:10px">${l}</li>`).join('')}</ul><div style="font:italic 700 40px Nunito;color:var(--pink);margin-bottom:28px">¡Feliz Nochebuena, pinchosa!</div><div class="menu"><div class="opt btn" tabindex="0" data-k="again">Jugar otra vez</div><div class="opt btn" tabindex="0" data-k="title">Volver al título</div></div>`;
+  $('end').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{sfx('ok');if(b.dataset.k==='again'){st={...START,flags:{},visited:[]};shown={...START};chap=null;hudTick();go('i1')}else showTitle(null)});setSel(0,true)}
 function showFinal(){setTheme('final');mode='end';screen('end');$('cast').classList.add('hide');setBg('portada');sfx('fanfare');
   const f=FINALES.find(x=>x.ok(st));let got=[];try{got=JSON.parse(localStorage.getItem('giraFinales'))||[]}catch(e){}if(!testing){if(!got.includes(f.id))got.push(f.id);try{localStorage.setItem('giraFinales',JSON.stringify(got))}catch(e){}}
-  $('end').innerHTML=`<div style="font:800 34px Nunito;color:var(--coral)">Final ${FINALES.indexOf(f)+1} de 6</div><h2 class="deco" style="font-size:96px;text-align:center">${f.t}</h2><div class="lead">${f.x}</div><div class="ends">${FINALES.map(e=>`<div class="end" style="${e.id===f.id?'background:rgba(233,196,106,.25);border-style:solid':''}">${got.includes(e.id)?'<span style="font-size:38px">★</span>':LOCK}<span>${got.includes(e.id)?e.t:'Final por descubrir'}</span></div>`).join('')}</div><div style="font:italic 700 40px Nunito;color:var(--pink);margin-bottom:34px">¡Feliz Nochebuena, pinchosa!</div><div class="menu"><div class="opt btn" tabindex="0" data-k="again">Jugar otra vez</div><div class="opt btn" tabindex="0" data-k="title">Volver al título</div></div>`;
-  $('end').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{sfx('ok');if(b.dataset.k==='again'){st={...START,flags:{},visited:[]};shown={...START};chap=null;hudTick();go('i1')}else showTitle(null)});setSel(0,true)}
+  $('end').innerHTML=`<div style="font:800 34px Nunito;color:var(--coral)">Final ${FINALES.indexOf(f)+1} de 6</div><h2 class="deco" style="font-size:96px;text-align:center">${f.t}</h2><div class="lead">${f.x}</div><div class="ends">${FINALES.map(e=>`<div class="end" style="${e.id===f.id?'background:rgba(233,196,106,.25);border-style:solid':''}">${got.includes(e.id)?'<span style="font-size:38px">★</span>':LOCK}<span>${got.includes(e.id)?e.t:'Final por descubrir'}</span></div>`).join('')}</div><div class="menu"><div class="opt btn" tabindex="0">Lo que pasó después ▶</div></div>`;
+  $('end').querySelector('.opt').onclick=showEpilogo;setSel(0,true)}
 function showEnd(){mode='end';screen('end');$('cast').classList.add('hide');setBg('portada');
   $('end').innerHTML=`<h2 class="deco">Fin de la demo</h2><div class="lead">En la versión completa os esperan Dos Hermanas, el gran final en Santiago, imprevistos en la carretera… y seis finales distintos.</div><div class="ends">${ENDS.map(e=>`<div class="end">${LOCK}<span>${e}</span></div>`).join('')}</div><div class="menu"><div class="opt btn" tabindex="0" data-k="again">Jugar otra vez</div><div class="opt btn" tabindex="0" data-k="title">Volver al título</div></div>`;
   $('end').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{sfx('ok');if(b.dataset.k==='again'){st={...START,flags:{},visited:[]};shown={...START};chap=null;hudTick();go('map')}else showTitle(null)});setSel(0,true)}

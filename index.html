@@ -257,10 +257,10 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Nunit
 <div id="fps" class="hide">Modo prueba</div>
 <style>
 #mini{background:rgba(4,24,20,.6);justify-content:flex-start}
-#mhead{margin-top:40px;text-align:center}
+#mhead{margin-top:40px;text-align:center;position:relative;z-index:5;background:linear-gradient(#0a1a2e,rgba(10,26,46,.85) 70%,rgba(10,26,46,0));padding:0 0 30px;width:100%}
 #mhead h2{font-size:72px;color:var(--gold);margin:0}
 #mhead p{font:700 32px Nunito;margin:6px 0 0}
-#mscore{position:absolute;left:60px;top:50px;font:800 44px Nunito;background:var(--em2);border:4px solid var(--gold);border-radius:24px;padding:8px 30px}
+#mscore{position:absolute;z-index:5;left:60px;top:50px;font:800 44px Nunito;background:var(--em2);border:4px solid var(--gold);border-radius:24px;padding:8px 30px}
 #marena{position:absolute;inset:0;pointer-events:none}
 #marena .it{position:absolute;width:110px;height:110px;margin-left:-55px}
 #marena .it svg,#cone svg{width:100%;height:100%}
@@ -856,7 +856,7 @@ const ICONS={
  chancla:'<svg viewBox="0 0 100 100"><path d="M34 8Q58 4 64 30L70 80Q66 96 46 94Q28 92 28 72L26 30Q26 12 34 8Z" fill="#2f6dab" stroke="#1d4675" stroke-width="4"/><path d="M48 30L34 52M48 30L62 50" stroke="#f6d33c" stroke-width="7" stroke-linecap="round"/></svg>',
  libro:'<svg viewBox="0 0 100 100"><rect x="18" y="10" width="64" height="80" rx="6" fill="#0e4d3f" stroke="#e9c46a" stroke-width="4"/><path d="M38 72Q64 62 40 50Q22 40 48 28Q62 24 60 34" stroke="#e9c46a" stroke-width="6" fill="none" stroke-linecap="round"/></svg>',
  pulpo:'<svg viewBox="0 0 100 100"><g fill="#c0507a"><ellipse cx="50" cy="38" rx="28" ry="26"/>'+[18,32,46,60,74].map((x,i)=>`<path d="M${x} 56Q${x-8} 80 ${x+(i%2?8:-8)} 92" stroke="#c0507a" stroke-width="9" fill="none" stroke-linecap="round"/>`).join('')+'</g><circle cx="40" cy="36" r="5" fill="#fff"/><circle cx="60" cy="36" r="5" fill="#fff"/><circle cx="40" cy="37" r="2.5" fill="#222"/><circle cx="60" cy="37" r="2.5" fill="#222"/></svg>',
- cone:'<svg viewBox="0 0 120 130"><path d="M6 10L114 10L64 126L56 126Z" fill="#fdf6e3" stroke="#c8202a" stroke-width="5"/><path d="M20 30H100M30 54H90M40 78H80" stroke="#c8202a" stroke-width="5"/><text x="60" y="48" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="15" fill="#c8202a">MANOLO</text></svg>'};
+ cone:'<svg viewBox="0 0 140 170"><g fill="none" stroke="#d98a2e" stroke-width="13"><circle cx="44" cy="34" r="18"/><circle cx="94" cy="30" r="18"/><circle cx="70" cy="18" r="16"/></g><g fill="#fff8e6"><circle cx="38" cy="22" r="2.5"/><circle cx="100" cy="20" r="2.5"/><circle cx="72" cy="6" r="2.5"/></g><path d="M8 46Q70 30 132 46L76 166Q70 170 64 166Z" fill="#fdf6e3" stroke="#c8202a" stroke-width="5" stroke-linejoin="round"/><path d="M22 62Q70 50 118 62M34 88Q70 80 106 88M46 114Q70 108 94 114" stroke="#c8202a" stroke-width="4" fill="none"/><text x="70" y="80" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="15" fill="#c8202a">MANOLO</text></svg>'};
 let MG=null;
 function miniEnd(score,title,txt,fx,key){st.mini=score;if(key)st.flags[key]=score;mode='mini';$('mbig').textContent='';$('marena').innerHTML=`<div id="mres" style="pointer-events:auto"><h3>${title}</h3><p>${txt}</p><div class="opt btn" tabindex="0">Continuar ▶</div></div>`;sfx('fanfare');
   $('mres').querySelector('.opt').onclick=()=>{sfx('ok');MG=null;applyFx(fx);setTimeout(()=>go(node.next),500)};setSel(0,true)}

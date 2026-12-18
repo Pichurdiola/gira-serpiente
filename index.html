@@ -284,6 +284,18 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Nunit
 #pausa .note{font:700 28px Nunito;opacity:.75;margin-top:30px}
 </style>
 <div id="pausa" class="screen hide"><h2 class="deco">Pausa</h2><div class="menu" id="pmen"></div><div class="note">La partida queda guardada aunque vuelvas al título.</div></div>
+<style>
+#tuto{background:radial-gradient(circle at 50% 30%,#14614f,#04201a)}
+#tuto h2{font-size:92px;color:var(--gold);margin:0 0 6px}
+#tuto .sub{font:700 italic 36px Nunito;color:var(--pink);margin-bottom:34px}
+#tuto .cols{display:grid;grid-template-columns:repeat(2,720px);gap:22px 40px;margin-bottom:34px}
+#tuto .it{display:flex;gap:22px;align-items:center;background:rgba(253,246,227,.07);border:3px solid rgba(233,196,106,.5);border-radius:24px;padding:18px 26px;font:700 31px/1.35 Nunito}
+#tuto .it svg{width:64px;height:64px;flex:none;color:var(--gold)}
+#tuto .it b{color:var(--gold)}
+#tuto .keys{font:700 31px/1.5 Nunito;text-align:center;margin-bottom:34px}
+#tuto kbd{font:800 28px Nunito;background:var(--paper);color:var(--ink);border-radius:12px;padding:2px 16px;margin:0 4px}
+</style>
+<div id="tuto" class="screen hide"></div>
 <div id="mus" class="hide">♪ Música: sí</div>
 <div id="start"><p>Pulsa OK en el mando para empezar</p><small>(o haz clic en la pantalla)</small></div>
 
@@ -538,7 +550,7 @@ const S={
  sa8d:{who:'nar',cast:1,t:'Queda muy elegante. Pero sin libros en la mano, la mitad del público se olvidará de comprarlo nada más salir por la puerta.',next:'sa9'},
  sa9:{bg:'libreria',cast:1,who:'librera',t:'¡Bienvenidos! Tenemos el aforo completo: doce personas. Bueno, tres son jubilados que han entrado por la calefacción, pero cuentan.',next:'sat1'},
  sat1:{who:'nar',cast:1,cats:1,t:'De repente, un estruendo: Meiga y Merlín se han escapado de la maleta, se han colado en la librería y van directos a la torre de libros del escaparate.',dice:[[1,2,'sat2'],[3,4,'sat3'],[5,6,'sat4']]},
- sat2:{who:'nar',cast:1,cats:1,t:'¡Desastre! La torre se derrumba, dos ejemplares acaban debajo de una estantería y Montse os mira muy seria.',fx:{fama:-4,ventas:-60,dinero:-20},next:'sa9g'},
+ sat2:{set:'trastada',who:'nar',cast:1,cats:1,t:'¡Desastre! La torre se derrumba, dos ejemplares acaban debajo de una estantería y Montse os mira muy seria.',fx:{fama:-4,ventas:-60,dinero:-20},next:'sa9g'},
  sat3:{who:'nar',cast:1,cats:1,t:'Merlín tira media torre y Meiga se tumba encima del resto. Recogéis como podéis. Llegáis a la presentación con pelos de gato hasta en las cejas.',fx:{fama:-2},next:'sa9g'},
  sat4:{who:'nar',cast:1,cats:1,t:'Los gatos se sientan, muy formales, en la primera fila. El público cree que son parte del espectáculo. Doña Rosario les hace una foto.',fx:{fama:4},next:'sa9g'},
  sa9g:{who:'giannina',cast:1,t:s=>s.flags.giannina?'Yo me pongo aquí delante, como en la función de Navidad del cole. Y si alguien hace una pregunta capciosa, protesto.':'¡Bea! ¡Sorpresa! ¿Pensabas que tu mejor amiga se iba a perder esto? Primera fila, como en la función de Navidad del cole.',next:'sa10'},
@@ -594,7 +606,7 @@ const S={
  q2s:{who:'lord',cast:1,t:'Correcto. Al menos os habéis leído el libro que vendéis.',fx:{fama:2},next:'ret1'},
  q2n:{who:'lord',cast:1,t:'¡Los Coleman! ¿Ni los villanos de vuestro propio libro? Me falta el aire.',fx:{fama:-3,pareja:-2},next:'ret1'},
  ret1:{who:'nar',cast:1,cats:1,t:'Justo antes de la última pregunta, Merlín salta al mostrador y se tumba encima de la hoja de respuestas de Lord Peñas. Meiga empieza a afilarse las uñas en una primera edición.',dice:[[1,3,'ret2'],[4,6,'ret3']]},
- ret2:{who:'lord',cast:1,cats:1,t:'¡¿Gatos en Galatea?! ¡Encima de mi primera edición! Os resto un acierto por daños morales.',fx:{fama:-3},set:'restaQ',next:'q3'},
+ ret2:{set:'trastada',who:'lord',cast:1,cats:1,t:'¡¿Gatos en Galatea?! ¡Encima de mi primera edición! Os resto un acierto por daños morales.',fx:{fama:-3},set:'restaQ',next:'q3'},
  ret3:{who:'lord',cast:1,cats:1,t:'(Acariciando a Merlín sin darse cuenta) Hum. Un tuxedo. Tiene porte de lector. Que no vuelva a pasar. Siguiente pregunta.',fx:{pareja:2},next:'q3'},
  q3:{who:'lord',cast:1,t:'Última. Me he enterado de una cosa… ¿Pero os habéis atrevido en la editorial a publicar a Lorca? ¿A LORCA? Pues demostrad que estáis a la altura: ¿cuál de estas obras es suya?',c:[
    {t:'«Romancero gitano»',inc:'q',go:'q3s'},{t:'«Campos de Castilla»',go:'q3n'},{t:'«Marinero en tierra»',go:'q3n'}]},
@@ -610,7 +622,7 @@ const S={
  md3:{who:'nar',cast:1,boss:1,t:'Se abre la puerta. Entra un hombre con americana gris, barba recortada, sonrisa de anuncio y unas alzas que crujen a cada paso.',next:'md4'},
  md4:{who:'javi',cast:1,boss:1,t:'Bea. Pichu. Qué sorpresa… que os hayan dejado presentar aquí. Mido 1,70, por cierto. Por si alguien preguntaba.',next:'md5'},
  mdt1:{who:'nar',cast:1,cats:1,t:'Mientras os preparáis, Meiga sale de la maleta con aire culpable. Bea busca su cuaderno de notas, el de los tachones… y no lo encuentra.',dice:[[1,3,'mdt2'],[4,6,'mdt3']]},
- mdt2:{who:'bea',cast:1,cats:1,t:'¡Meiga ha escondido mi cuaderno! Lo necesitaba para el duelo. Tendremos que apañarnos sin él.',set:'sinCuaderno',next:'md3'},
+ mdt2:{set:'trastada',who:'bea',cast:1,cats:1,t:'¡Meiga ha escondido mi cuaderno! Lo necesitaba para el duelo. Tendremos que apañarnos sin él.',set:'sinCuaderno',next:'md3'},
  mdt3:{who:'pichu',cast:1,cats:1,t:'¡Aquí está! Meiga lo había escondido debajo del forro de la maleta. Un poco mordisqueado, pero se lee.',next:'md3'},
  md5:{who:'nar',cast:1,boss:1,duel:1,t:'¡Empieza el duelo! Cada buena respuesta hunde la credibilidad de Javi Marcos. Si llega a cero antes del final, la presentación es vuestra.',onEnter:s=>{s.boss=100},next:'d1'},
  d1:{who:'javi',cast:1,boss:1,duel:1,t:'(Con la voz quebrada) Bea… estoy pasando una etapa durísima. Mercurio está retrógrado, se me ha roto la funda del móvil y encima tú triunfas. ¿No ves el daño que me haces?',c:[
@@ -665,7 +677,7 @@ const S={
  dhp1:{who:'meli',cast:1,t:'¡Hijo! ¿Has comido? Bea, guapa, siéntate, que os he guardado sitio y un plato de jamón. Y una servilleta, que ya me han contado lo de las manchas.',next:'dhp2'},
  dhp2:{who:'juanp',cast:1,t:'Yo ya me he leído el libro. Bueno, la contraportada. Pero muy bien escrita, ¿eh? Se lo he recomendado a toda la caseta.',fx:{ventas:120},next:'dht1'},
  dht1:{who:'nar',cast:1,cats:1,t:'¡Alerta felina! Meiga y Merlín se han escapado del coche y se han colado en la caseta. Meiga mira fijamente el jamón. Merlín mira fijamente la pancarta.',dice:[[1,2,'dht2'],[3,4,'dht3'],[5,6,'dht4']]},
- dht2:{who:'nar',cast:1,cats:1,t:'Merlín se cuelga de la pancarta y la arranca entera. Meiga se lleva media loncha de jamón. El escenario de mesas plegables tiembla peligrosamente.',fx:{fama:-5,pareja:-2},next:'dh8b'},
+ dht2:{set:'trastada',who:'nar',cast:1,cats:1,t:'Merlín se cuelga de la pancarta y la arranca entera. Meiga se lleva media loncha de jamón. El escenario de mesas plegables tiembla peligrosamente.',fx:{fama:-5,pareja:-2},next:'dh8b'},
  dht3:{who:'meli',cast:1,cats:1,t:'¡Fuera de ahí, bichos! …Bueno, venga, un poquito de jamón. Pero solo un poquito, que esto es para la presentación.',fx:{dinero:-8},next:'dh8b'},
  dht4:{who:'nar',cast:1,cats:1,t:'Los gatos posan con los padres de Pichu bajo la pancarta. Alguien hace una foto y en una hora está en todos los grupos de WhatsApp del pueblo.',fx:{fama:5},next:'dh8b'},
  dh8b:{who:'nar',cast:1,t:'Suena una sevillana. Toda la caseta mira a Bea. Es el momento.',c:[
@@ -794,26 +806,28 @@ const S={
 for(const id in S)if(/^(q\d[sn]?|re8)$/.test(id))S[id].music=S[id].music||'examen';
 /* ---------- MOTOR ---------- */
 let busy=false,mode='boot',sel=0,typing=false,finish=null,lock=0,node=null;
-const LAYERS={pausa:'pausa',mini:'mres',pmenu:'pmenu',carta:'carta',title:'title',map:'map',dialog:'choices',card:'card',summary:'sum',end:'end'};
+const LAYERS={tuto:'tuto',pausa:'pausa',mini:'mres',pmenu:'pmenu',carta:'carta',title:'title',map:'map',dialog:'choices',card:'card',summary:'sum',end:'end'};
 function opts(){const l=$(LAYERS[mode]);return l?[...l.querySelectorAll('.opt')]:[]}
 function setSel(i,silent){const o=opts();if(!o.length)return;sel=(i+o.length)%o.length;o.forEach((e,j)=>e.classList.toggle('sel',j===sel));try{o[sel].focus({preventScroll:true})}catch(e){}if(mode==='map')mapPanel(o[sel].dataset.city);if(!silent)sfx('move')}
-function screen(name){$('mini').classList.toggle('hide',name!=='mini');$('pmenu').classList.toggle('hide',name!=='pmenu');$('ajuste').classList.toggle('hide',name!=='ajuste');$('test').classList.toggle('hide',name!=='test');if(name!=='dlg'){stage.classList.remove('psy');window._psy=false}$('carta').classList.toggle('hide',name!=='carta');if(name!=='dlg'){$('bossbar').classList.add('hide')}['title','map','card','sum','end'].forEach(s=>$(s).classList.toggle('hide',s!==name));$('dlg').classList.toggle('hide',name!=='dlg');$('hud').classList.toggle('hide',name==='title');$('mus').classList.remove('hide')}
+function screen(name){$('tuto').classList.toggle('hide',name!=='tuto');$('mini').classList.toggle('hide',name!=='mini');$('pmenu').classList.toggle('hide',name!=='pmenu');$('ajuste').classList.toggle('hide',name!=='ajuste');$('test').classList.toggle('hide',name!=='test');if(name!=='dlg'){stage.classList.remove('psy');window._psy=false}$('carta').classList.toggle('hide',name!=='carta');if(name!=='dlg'){$('bossbar').classList.add('hide')}['title','map','card','sum','end'].forEach(s=>$(s).classList.toggle('hide',s!==name));$('dlg').classList.toggle('hide',name!=='dlg');$('hud').classList.toggle('hide',name==='title');$('mus').classList.remove('hide')}
 function save(){if(testing)return;const d={st,cur,chap};try{localStorage.setItem('giraSerpiente',JSON.stringify(d))}catch(e){}}
 const resolve=x=>typeof x==='function'?x(st):x;
-function go(id){if(!S[id])return;busy=false;node=S[id];cur=id;save();if(node.bg)setBg(node.bg);if(node.onEnter)node.onEnter(st);
+function go(id){if(!S[id])return;busy=false;node=S[id];cur=id;save();if(node.bg)setBg(node.bg);if(node.onEnter)node.onEnter(st);if(node.set)st.flags[node.set]=1;
   if(node.type==='map')return showMap();if(node.type==='card')return showCard(node);if(node.type==='summary')return showSummary(node);if(node.type==='end')return showEnd();if(node.type==='final')return showFinal();if(node.type==='mini')return startMini(node);showLine(node)}
-function showLine(n){mode='dialog';screen('dlg');$('cast').classList.toggle('hide',!n.cast);
+let lastLine=null,curLine=null,peek=false;
+function showLine(n){peek=false;if(curLine)lastLine=curLine;curLine={who:n.who,t:null};mode='dialog';screen('dlg');$('cast').classList.toggle('hide',!n.cast);
   const who=n.who,box=$('box');box.classList.toggle('nar',who==='nar');
   ['bea','pichu'].forEach(k=>$('a-'+k).classList.toggle('talk',who===k||n.talk===k));
   setTheme(n.music||(n.psy?'psico':(n.duel||n.boss)?'duelo':n.cats?'gatos':({feria:'feria',santiago:'celta'})[curBg]||'viaje'));stage.classList.toggle('psy',!!n.psy);stage.classList.toggle('bossing',!!n.boss);window._psy=!!n.psy;$('javi').classList.toggle('hide',!n.boss);$('gatos').classList.toggle('hide',!n.cats);$('bossbar').classList.toggle('hide',!n.duel);if(n.duel)$('bossfill').style.width=(st.boss??100)+'%';
   if(who!=='nar'){const P=PEOPLE[who];$('who').textContent=P.name;$('ava').innerHTML=P.cat?`<div style="transform:scale(.95) translateY(18px)">${cats()}</div>`:P.d?person(P.d):`<svg viewBox="0 0 200 200" style="transform:none"><rect width="200" height="200" fill="${P.col}"/><text x="100" y="134" text-anchor="middle" font-family="Limelight,Georgia" font-size="104" fill="#fdf6e3">${P.ini}</text></svg>`}
-  $('choices').innerHTML='';$('more').classList.add('hide');$('dice').classList.add('hide');diceReady=false;
+  $('choices').innerHTML='';$('more').classList.add('hide');$('more').textContent='OK ▶';$('box').style.borderColor='';$('dice').classList.add('hide');diceReady=false;
   if(n.fx)setTimeout(()=>applyFx(n.fx),300);
-  clearTimeout(window._tm);const text=resolve(n.t),el=$('txt');let i=0;typing=true;
-  const done=()=>{typing=false;finish=null;if(n.c){const ord=n.c.map((c,j)=>j).sort(()=>Math.random()-.5);const cost=c=>c.fx&&typeof c.fx==='object'&&c.fx.dinero<0?-c.fx.dinero:0;let poor=ord.filter(j=>cost(n.c[j])>st.dinero);if(poor.length===ord.length)poor=poor.filter(j=>cost(n.c[j])>Math.min(...ord.map(i=>cost(n.c[i]))));const tl=n.turn;$('choices').innerHTML=(tl?`<div class="turno${/Bea/.test(tl)?' b':''}">${tl}</div>`:'')+ord.map(j=>poor.includes(j)?`<div class="ch off">${n.c[j].t}<small>No os llega el presupuesto</small></div>`:`<div class="opt ch" tabindex="0" data-i="${j}">${n.c[j].t}</div>`).join('');setSel(0,true)}else if(n.dice)showDice();else $('more').classList.remove('hide')};
+  clearTimeout(window._tm);const text=resolve(n.t),el=$('txt');curLine.t=text;let i=0;typing=true;
+  const done=()=>{typing=false;finish=null;lock=Date.now()+550;if(n.c){const ord=n.c.map((c,j)=>j).sort(()=>Math.random()-.5);const cost=c=>c.fx&&typeof c.fx==='object'&&c.fx.dinero<0?-c.fx.dinero:0;let poor=ord.filter(j=>cost(n.c[j])>st.dinero);if(poor.length===ord.length)poor=poor.filter(j=>cost(n.c[j])>Math.min(...ord.map(i=>cost(n.c[i]))));const tl=n.turn;$('choices').innerHTML=(tl?`<div class="turno${/Bea/.test(tl)?' b':''}">${tl}</div>`:'')+ord.map(j=>poor.includes(j)?`<div class="ch off">${n.c[j].t}<small>No os llega el presupuesto</small></div>`:`<div class="opt ch" tabindex="0" data-i="${j}">${n.c[j].t}</div>`).join('');setSel(0,true)}else if(n.dice)showDice();else $('more').classList.remove('hide')};
   const tick=()=>{i++;el.textContent=text.slice(0,i);if(i%3===0)sfx('type');if(i>=text.length)return done();const p=text[i-1];window._tm=setTimeout(tick,'.?!…'.includes(p)?170:p===','?90:24)};
   finish=()=>{clearTimeout(window._tm);el.textContent=text;done()};tick();
 }
+function togglePeek(){if(typing||!lastLine||!curLine||$('choices').querySelector('.opt'))return;peek=!peek;const L=peek?lastLine:curLine,box=$('box'),P=PEOPLE[L.who];box.classList.toggle('nar',L.who==='nar');if(L.who!=='nar'){$('who').textContent=P.name;$('ava').innerHTML=P.cat?`<div style="transform:scale(.95) translateY(18px)">${cats()}</div>`:P.d?person(P.d):''}$('txt').textContent=L.t;$('more').textContent=peek?'⬇ volver':'OK ▶';$('box').style.borderColor=peek?'#f7c6b8':'';sfx('move')}
 function choose(j){busy=true;const c=node.c[j];if(!node.turn)st.turnN=(st.turnN||0)+1;sfx('ok');$('choices').innerHTML='';if(c.set)st.flags[c.set]=1;if(c.inc)st.flags[c.inc]=(st.flags[c.inc]||0)+1;applyFx(c.fx);setTimeout(()=>go(resolve(c.go)),c.fx?900:250)}
 function advance(){sfx('ok');go(resolve(node.next))}
 
@@ -841,7 +855,7 @@ const ICONS={
  pulpo:'<svg viewBox="0 0 100 100"><g fill="#c0507a"><ellipse cx="50" cy="38" rx="28" ry="26"/>'+[18,32,46,60,74].map((x,i)=>`<path d="M${x} 56Q${x-8} 80 ${x+(i%2?8:-8)} 92" stroke="#c0507a" stroke-width="9" fill="none" stroke-linecap="round"/>`).join('')+'</g><circle cx="40" cy="36" r="5" fill="#fff"/><circle cx="60" cy="36" r="5" fill="#fff"/><circle cx="40" cy="37" r="2.5" fill="#222"/><circle cx="60" cy="37" r="2.5" fill="#222"/></svg>',
  cone:'<svg viewBox="0 0 120 130"><path d="M6 10L114 10L64 126L56 126Z" fill="#fdf6e3" stroke="#c8202a" stroke-width="5"/><path d="M20 30H100M30 54H90M40 78H80" stroke="#c8202a" stroke-width="5"/><text x="60" y="48" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="15" fill="#c8202a">MANOLO</text></svg>'};
 let MG=null;
-function miniEnd(score,title,txt,fx){st.mini=score;mode='mini';$('mbig').textContent='';$('marena').innerHTML=`<div id="mres" style="pointer-events:auto"><h3>${title}</h3><p>${txt}</p><div class="opt btn" tabindex="0">Continuar ▶</div></div>`;sfx('fanfare');
+function miniEnd(score,title,txt,fx,key){st.mini=score;if(key)st.flags[key]=score;mode='mini';$('mbig').textContent='';$('marena').innerHTML=`<div id="mres" style="pointer-events:auto"><h3>${title}</h3><p>${txt}</p><div class="opt btn" tabindex="0">Continuar ▶</div></div>`;sfx('fanfare');
   $('mres').querySelector('.opt').onclick=()=>{sfx('ok');MG=null;applyFx(fx);setTimeout(()=>go(node.next),500)};setSel(0,true)}
 function startMini(n){MG=null;mode='minigame';screen('mini');$('cast').classList.add('hide');$('hud').classList.add('hide');$('marena').innerHTML='';$('mscore').textContent='';$('mbig').textContent='';
   if(n.game==='catch')catchGame();else memoryGame()}
@@ -857,7 +871,7 @@ function catchGame(){setTheme('feria');$('mhead').innerHTML='<h2 class="deco">¡
       if(!it.done&&it.y>820&&it.y<960&&Math.abs(it.x-x)<115){it.done=1;it.el.remove();if(it.type==='chancla'){score=Math.max(0,score-3);sfx('down')}else{score+=it.type==='choco'?2:1;sfx('move')}}
       if(it.y>1100&&!it.done){it.done=1;it.el.remove()}}
     items=items.filter(i=>!i.done);draw();
-    if(t>=DUR){run=false;items.forEach(i=>i.el.remove());const fx={ventas:score*14,fama:Math.min(8,Math.floor(score/4)),pareja:score>=20?4:0};return miniEnd(score,`${score} buñuelos`,score>=25?'¡Manolo está emocionado!':score>=14?'¡Buen trabajo en el puesto!':'Los gatos se encargan de los que han caído al suelo.',fx)}
+    if(t>=DUR){run=false;items.forEach(i=>i.el.remove());const fx={ventas:score*14,fama:Math.min(8,Math.floor(score/4)),pareja:score>=20?4:0};return miniEnd(score,`${score} buñuelos`,score>=25?'¡Manolo está emocionado!':score>=14?'¡Buen trabajo en el puesto!':'Los gatos se encargan de los que han caído al suelo.',fx,'catchScore')}
     requestAnimationFrame(loop)}}
 function memoryGame(){setTheme('examen');$('mhead').innerHTML='<h2 class="deco">Memoria de la Victoria Regina</h2><p>Flechas para moverte · OK para dar la vuelta a una carta · encuentra las 6 parejas</p>';
   const FACES={erin:()=>person(PEOPLE.erin.d),javi:()=>person(PEOPLE.javi.d),gatos:()=>cats(),bunuelo:()=>ICONS.bunuelo,pulpo:()=>ICONS.pulpo,libro:()=>ICONS.libro};
@@ -866,7 +880,7 @@ function memoryGame(){setTheme('examen');$('mhead').innerHTML='<h2 class="deco">
   const cards=[...document.querySelectorAll('.card2')];const paint=()=>{cards.forEach((c,i)=>c.classList.toggle('cur',i===cur));$('mscore').textContent=`Intentos: ${tries}`};paint();
   MG={key(k,c){if(k==='ArrowLeft')cur=(cur+11)%12;else if(k==='ArrowRight')cur=(cur+1)%12;else if(k==='ArrowUp')cur=(cur+8)%12;else if(k==='ArrowDown')cur=(cur+4)%12;
     else if((k==='Enter'||k===' '||c===23||c===66)&&!lock){const cd=cards[cur];if(cd.classList.contains('up'))return;cd.classList.add('up');sfx('move');open.push(cur);
-      if(open.length===2){tries++;const[a,b]=open;open=[];if(deck[a]===deck[b]){cards[a].classList.add('ok');cards[b].classList.add('ok');found++;sfx('up');if(found===6){paint();setTimeout(()=>{const fx=tries<=9?{fama:8,ventas:400,pareja:3}:tries<=13?{fama:5,ventas:250}:{fama:2,ventas:100};miniEnd(tries,`${tries} intentos`,tries<=9?'¡Memoria de espía de primera!':tries<=13?'¡Bien jugado!':'Lo importante es participar… y el pulpo.',fx)},900)}}
+      if(open.length===2){tries++;const[a,b]=open;open=[];if(deck[a]===deck[b]){cards[a].classList.add('ok');cards[b].classList.add('ok');found++;sfx('up');if(found===6){paint();setTimeout(()=>{const fx=tries<=9?{fama:8,ventas:400,pareja:3}:tries<=13?{fama:5,ventas:250}:{fama:2,ventas:100};miniEnd(tries,`${tries} intentos`,tries<=9?'¡Memoria de espía de primera!':tries<=13?'¡Bien jugado!':'Lo importante es participar… y el pulpo.',fx,'memTries')},900)}}
         else{lock=true;sfx('no');setTimeout(()=>{cards[a].classList.remove('up');cards[b].classList.remove('up');lock=false},950)}}}
     else return;if(MG)paint()}};
   cards.forEach((cd,i)=>cd.onclick=()=>{cur=i;MG.key('Enter',13)})}
@@ -878,6 +892,15 @@ function openPause(){if(['boot','carta','title','pausa','minigame','test','ajust
     $('pausa').classList.add('hide');if(k==='seguir'){mode=prevMode;if(mode==='dialog'&&$('choices').querySelector('.opt'))setSel(0,true)}else{busy=false;window._sub=false;testing=false;fpsOn=false;$('fps').classList.add('hide');showTitle(saved())}});setSel(0,true)}
 function armBack(){try{history.pushState({g:1},'')}catch(e){}}
 addEventListener('popstate',()=>{armBack();if(mode==='pausa'){$('pmen').querySelector('.opt').click()}else openPause()});
+function showTuto(){mode='tuto';screen('tuto');$('hud').classList.add('hide');$('cast').classList.add('hide');
+  $('tuto').innerHTML=`<h2 class="deco">Cómo se juega</h2><div class="sub">Misión: que «Canciones para una Serpiente» sea un best-seller</div><div class="cols">
+  <div class="it">${ICON.ventas}<span><b>Libros vendidos.</b> Hay que llegar a 10.000. ¡Ese es el objetivo!</span></div>
+  <div class="it">${ICON.fama}<span><b>Fama.</b> Al final de la gira, la fama se convierte en ventas por el boca a boca.</span></div>
+  <div class="it">${ICON.dinero}<span><b>Presupuesto.</b> 200 € para toda la gira. Si se acaba, hay opciones que no podréis pagar.</span></div>
+  <div class="it">${ICON.pareja}<span><b>Pareja.</b> Cómo de bien llegáis juntos al final. Ojo: también cuenta.</span></div></div>
+  <div class="keys">Elegid con las flechas <kbd>⬆</kbd><kbd>⬇</kbd> y confirmad con <kbd>OK</kbd> · <kbd>⬆</kbd> relee la frase anterior · <kbd>Atrás</kbd> pausa<br>Todas las decisiones las tomáis juntos. Habrá dados, minijuegos, gatos traviesos… y seis finales.</div>
+  <div class="opt btn" tabindex="0">¡Empezar la gira! ▶</div>`;
+  $('tuto').querySelector('.opt').onclick=()=>{sfx('fanfare');go('i1')};setSel(0,true)}
 /* --- pantalla de título --- */
 function showTitle(resume){if(resume===null)window._sub=false;setTheme('viaje');mode='title';setBg('portada');screen('title');$('cast').classList.add('hide');
   const items=[];if(window._sub){items.push(['mus',musicOn?'Música: sí':'Música: no'],['prueba','Modo prueba'],['ajuste','Ajustar pantalla'],['test','Prueba del mando'],['volver','◀ Volver'])}else{if(resume)items.push(['cont','Continuar partida']);items.push(['new','Empezar partida nueva'],['opc','Opciones'])}
@@ -888,7 +911,7 @@ function showTitle(resume){if(resume===null)window._sub=false;setTheme('viaje');
     if(k==='prueba'){sfx('ok');showPrueba();return}
     if(k==='ajuste'){sfx('ok');mode='ajuste';screen('ajuste');$('hud').classList.add('hide');showEsc();return}
     if(k==='test'){sfx('ok');mode='test';screen('test');$('hud').classList.add('hide');$('tkey').textContent='Esperando…';$('tlog').innerHTML='';window._okc=0;return}
-    sfx('fanfare');if(k==='new'){st={...START,flags:{},visited:[]};shown={...START};chap=null;hudTick();go('i1')}
+    sfx('fanfare');if(k==='new'){st={...START,flags:{},visited:[]};shown={...START};chap=null;hudTick();showTuto()}
     else{st=resume.st;shown={...st};chap=resume.chap;hudTick();go(resume.cur)}})}
 
 /* --- mapa --- */
@@ -940,8 +963,31 @@ function epilogo(s){const L=[],q=qScore(s);
   if(s.dinero<0)L.push(`Arrejuntaletras os ha pasado la cuenta: debéis ${dots(-s.dinero)} € de la gira. Isa dice que se paga en croquetas.`);
   return L}
 function showEpilogo(){mode='end';screen('end');sfx('ok');
-  $('end').innerHTML=`<h2 class="deco" style="font-size:90px">Lo que pasó después</h2><ul style="font:700 33px/1.4 Nunito;max-width:1500px;margin:26px 0 30px;padding-left:40px">${epilogo(st).map(l=>`<li style="margin-bottom:10px">${l}</li>`).join('')}</ul><div style="font:italic 700 40px Nunito;color:var(--pink);margin-bottom:28px">¡Feliz Nochebuena, pinchosa!</div><div class="menu"><div class="opt btn" tabindex="0" data-k="again">Jugar otra vez</div><div class="opt btn" tabindex="0" data-k="title">Volver al título</div></div>`;
-  $('end').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{sfx('ok');if(b.dataset.k==='again'){st={...START,flags:{},visited:[]};shown={...START};chap=null;hudTick();go('i1')}else showTitle(null)});setSel(0,true)}
+  $('end').innerHTML=`<h2 class="deco" style="font-size:90px">Lo que pasó después</h2><ul style="font:700 33px/1.4 Nunito;max-width:1500px;margin:26px 0 30px;padding-left:40px">${epilogo(st).map(l=>`<li style="margin-bottom:10px">${l}</li>`).join('')}</ul><div style="font:italic 700 40px Nunito;color:var(--pink);margin-bottom:28px">¡Feliz Nochebuena, pinchosa!</div><div class="menu"><div class="opt btn" tabindex="0">Pasaporte de la gira ▶</div></div>`;
+  $('end').querySelector('.opt').onclick=showSellos;setSel(0,true)}
+const SELLOS=[
+ ['paella','Paella antes que nada',s=>s.flags.paella],['giannina','Rescate de Giannina',s=>s.flags.giannina],['vermut','Vermut en Galatea',s=>s.flags.vermut],
+ ['pleno','Pleno de Lord Peñas',s=>qScore(s)>=3],['bunuelero','Buñuelero de honor',s=>(s.flags.catchScore||0)>=20],['utrera','Bienvenidos a Utrera',s=>s.flags.utrera],
+ ['pareja','Pareja de espías',s=>(s.flags.cq||0)>=5],['javi','Javi Marcos derrotado',s=>s.boss<=0],['memoria','Memoria de espía',s=>s.flags.memTries&&s.flags.memTries<=9],
+ ['erin','Abrazo a Erin Norton',s=>s.flags.erinAbrazo],['gatos','Gatos bajo control',s=>!s.flags.trastada],['best','Best-seller',s=>s.ventas>=10000]];
+function showSellos(){mode='end';screen('end');sfx('ok');let got=[];try{got=JSON.parse(localStorage.getItem('giraSellos'))||[]}catch(e){}
+  const now=SELLOS.filter(x=>x[2](st)).map(x=>x[0]);if(!testing){now.forEach(k=>{if(!got.includes(k))got.push(k)});try{localStorage.setItem('giraSellos',JSON.stringify(got))}catch(e){}}
+  $('end').innerHTML=`<h2 class="deco" style="font-size:88px">Pasaporte de la gira</h2><div class="lead" style="margin:6px 0 26px">Sellos conseguidos en esta partida: <b style="color:var(--gold)">${now.length} de ${SELLOS.length}</b>${got.length>now.length?` · en total: ${got.length}`:''}</div>
+  <div style="display:grid;grid-template-columns:repeat(4,350px);gap:20px;margin-bottom:34px">${SELLOS.map(([k,t])=>{const on=now.includes(k),old=!on&&got.includes(k);return `<div style="height:150px;border-radius:50% / 40%;border:6px ${on?'solid':'dashed'} ${on?'#e9c46a':'rgba(233,196,106,.35)'};display:flex;align-items:center;justify-content:center;text-align:center;padding:0 26px;font:800 30px/1.2 Nunito;color:${on?'#e9c46a':old?'rgba(253,246,227,.55)':'rgba(253,246,227,.3)'};background:${on?'rgba(233,196,106,.14)':'transparent'};transform:rotate(${on?(k.length%5-2)*2:0}deg)">${on||old?t:'¿?'}</div>`}).join('')}</div>
+  <div class="menu"><div class="opt btn" tabindex="0">Foto de grupo ▶</div></div>`;
+  $('end').querySelector('.opt').onclick=showFoto;setSel(0,true)}
+function showFoto(){mode='end';screen('end');setBg('portada');
+  const fl=document.createElement('div');fl.style.cssText='position:absolute;inset:0;background:#fff;z-index:40;transition:opacity 1.2s';stage.appendChild(fl);requestAnimationFrame(()=>requestAnimationFrame(()=>fl.style.opacity=0));setTimeout(()=>fl.remove(),1400);
+  if(ac){nz(ac.currentTime,.08,3000,'bandpass',.5);nz(ac.currentTime+.09,.12,1500,'bandpass',.4)}
+  const back=['giannina','lord','meli','juanp','isa','yolanda','santi','berta','edgar','esti','manolo'];const f=FINALES.find(x=>x.ok(st));
+  $('end').innerHTML=`<div style="position:absolute;top:40px;left:0;right:0;text-align:center"><div class="deco" style="font-size:84px;color:var(--gold);line-height:1">La gira de la Serpiente</div><div style="font:700 italic 36px Nunito;color:var(--pink)">Nochebuena 2026 · ${f.t}</div></div>
+  <div style="position:absolute;left:0;right:0;top:250px;display:flex;justify-content:center">${back.map((k,i)=>`<div style="width:165px;height:200px;margin:${i%2?'30px':'0'} -4px 0">${person(PEOPLE[k].d)}</div>`).join('')}</div>
+  <div style="position:absolute;left:50%;top:420px;transform:translateX(-50%);display:flex;gap:10px"><div style="width:330px;height:400px">${person(PEOPLE.bea.d)}</div><div style="width:330px;height:400px">${person(PEOPLE.pichu.d)}</div></div>
+  <div style="position:absolute;left:50%;bottom:40px;transform:translateX(-50%);width:380px;height:230px">${cats()}</div>
+  ${st.boss<=0?`<div style="position:absolute;right:40px;bottom:60px;width:170px;text-align:center"><div style="height:190px">${person(PEOPLE.javi.d)}</div><div style="background:#7a5230;color:#fdf6e3;font:800 20px Nunito;padding:6px;border-radius:8px">ALZAS · 1,70</div></div>`:''}
+  <div class="menu" style="position:absolute;left:40px;bottom:40px;flex-direction:column;gap:14px"><div class="opt btn" tabindex="0" data-k="again" style="min-width:330px;font-size:30px;padding:12px 26px">Jugar otra vez</div><div class="opt btn" tabindex="0" data-k="title" style="min-width:330px;font-size:30px;padding:12px 26px">Volver al título</div></div>`;
+  $('end').querySelectorAll('svg').forEach(s=>{s.style.width='100%';s.style.height='100%'});
+  $('end').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{sfx('ok');if(b.dataset.k==='again'){st={...START,flags:{},visited:[]};shown={...START};chap=null;hudTick();showTuto()}else showTitle(null)});setSel(0,true)}
 function showFinal(){setTheme('final');mode='end';screen('end');$('cast').classList.add('hide');setBg('portada');sfx('fanfare');
   const f=FINALES.find(x=>x.ok(st));let got=[];try{got=JSON.parse(localStorage.getItem('giraFinales'))||[]}catch(e){}if(!testing){if(!got.includes(f.id))got.push(f.id);try{localStorage.setItem('giraFinales',JSON.stringify(got))}catch(e){}}
   $('end').innerHTML=`<div style="font:800 34px Nunito;color:var(--coral)">Final ${FINALES.indexOf(f)+1} de 6</div><h2 class="deco" style="font-size:96px;text-align:center">${f.t}</h2><div class="lead">${f.x}</div><div class="ends">${FINALES.map(e=>`<div class="end" style="${e.id===f.id?'background:rgba(233,196,106,.25);border-style:solid':''}">${got.includes(e.id)?'<span style="font-size:38px">★</span>':LOCK}<span>${got.includes(e.id)?e.t:'Final por descubrir'}</span></div>`).join('')}</div><div class="menu"><div class="opt btn" tabindex="0">Lo que pasó después ▶</div></div>`;
@@ -953,7 +999,7 @@ function showEnd(){mode='end';screen('end');$('cast').classList.add('hide');setB
 /* ---------- MANDO / TECLADO / RATÓN ---------- */
 function activate(){
   if(Date.now()<lock||busy)return;lock=Date.now()+220;
-  if(mode==='dialog'){if(typing&&finish)return finish();if(diceReady)return rollDice();const o=opts();if(o.length)return choose(+o[sel].dataset.i);return advance()}
+  if(mode==='dialog'){if(typing&&finish)return finish();if(peek)return togglePeek();if(diceReady)return rollDice();const o=opts();if(o.length)return choose(+o[sel].dataset.i);return advance()}
   const o=opts();if(o[sel])o[sel].dispatchEvent(new MouseEvent('click',{bubbles:true}))}
 function begin(){if(mode!=='boot')return;armBack();initAudio();try{const d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen||(()=>{})).call(d)?.catch?.(()=>{})}catch(e){}setTimeout(()=>{lastFit='';fit()},600);$('start').remove();mode='carta';setBg('portada');screen('carta');$('mus').classList.remove('hide');$('hud').classList.add('hide');sfx('whoosh');$('okcarta').onclick=()=>{sfx('fanfare');showTitle(saved())};setSel(0,true)}
 function saved(){try{const d=JSON.parse(localStorage.getItem('giraSerpiente'));if(d&&d.cur&&d.cur!=='end'&&d.cur!=='final'&&S[d.cur])return d}catch(e){}return null}
@@ -969,6 +1015,7 @@ addEventListener('keydown',e=>{
   if(mode==='minigame'){if(MG)MG.key(k,c);return}
   initAudio();
   if(k==='Enter'||k===' '||c===23||c===66){if(testing&&mode!=='pmenu'){const t=Date.now();okTimes=okTimes.filter(x=>t-x<1300);okTimes.push(t);if(okTimes.length>=3){okTimes=[];busy=false;diceReady=false;$('dice').classList.add('hide');return showPrueba()}}return activate()}
+  if(mode==='dialog'&&!$('choices').querySelector('.opt')&&!diceReady&&(k==='ArrowUp'||(k==='ArrowDown'&&peek)))return togglePeek();
   if(k==='ArrowUp'||k==='ArrowLeft')return setSel(sel-1);
   if(k==='ArrowDown'||k==='ArrowRight')return setSel(sel+1);
   if(k==='m'||k==='M')setMusic(!musicOn);

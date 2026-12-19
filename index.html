@@ -351,6 +351,12 @@ function pl(t,m,dur,type,g,o={}){const f=mf(m),os=ac.createOscillator(),v=ac.cre
   os.connect(lp);lp.connect(v);v.connect(musicGain);if(o.dl)v.connect(window._dl);os.start(t);os.stop(t+dur+.1)}
 function kick(t,g=.35){const o=ac.createOscillator(),v=ac.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.14);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(v);v.connect(musicGain);o.start(t);o.stop(t+.25)}
 const pick=(a,i)=>a[i%a.length];
+function chirp(t,f0,f1,dur,g,pan){const o=ac.createOscillator(),v=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+dur*.2);v.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(v);let out=v;if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan;v.connect(p);out=p}out.connect(musicGain);o.start(t);o.stop(t+dur+.02)}
+function bird(t){const pan=Math.random()*1.6-.8,r=Math.random(),g=.03+Math.random()*.03;
+  if(r<.45){const n=2+Math.floor(Math.random()*3),b=2600+Math.random()*900;for(let i=0;i<n;i++)chirp(t+i*.1,b,b+900+Math.random()*700,.07,g,pan)}
+  else if(r<.7){const b=3800+Math.random()*900;for(let i=0;i<9;i++)chirp(t+i*.035,b,b-500,.03,g*.8,pan)}
+  else if(r<.9){chirp(t,1900,2300,.22,g,pan);chirp(t+.26,2300,1500,.3,g,pan)}
+  else{chirp(t,700,690,.25,g*.9,pan);chirp(t+.32,560,555,.35,g*.9,pan)}}
 const THEMES={
  viaje:{n:8,beat:60/74/2,play(t,s,b){const ch=pick(CH,b);
    if(s===0){ch.forEach(n=>pl(t,n,BEAT*8.5,'triangle',.05,{att:.9,lp:1800}));pl(t,pick(BASS,b),BEAT*3.5,'sine',.22,{att:.03,lp:800})}
@@ -380,6 +386,9 @@ const THEMES={
    if(s===0||s===3){const o=ac.createOscillator(),v=ac.createGain();o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(48,t+.18);v.gain.setValueAtTime(s?.18:.3,t);v.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(v);v.connect(musicGain);o.start(t);o.stop(t+.35)}
    if(s===5)nz(t,.05,700,'bandpass',.08,2);
    const mm=pick(M,b)[s];if(mm&&b>=2)pl(t,mm,be*.95,'square',.04,{lp:1900,vib:5.5})}},
+ campo:{n:8,beat:60/90/2,play(t,s,b){
+   if(s===0){const x=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),dur=this.beat*8.4;x.buffer=noiseBuf;x.loop=true;f.type='bandpass';f.frequency.value=380+Math.random()*260;f.Q.value=.6;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05+Math.random()*.04,t+dur*.5);g.gain.linearRampToValueAtTime(0,t+dur);x.connect(f);f.connect(g);g.connect(musicGain);x.start(t);x.stop(t+dur+.05)}
+   if(Math.random()<.2)bird(t)}},
  misterio:{n:8,beat:60/60/2,play(t,s,b){const be=this.beat,C=[[45,48,52],[44,48,51],[43,46,50],[44,47,52]];const ch=pick(C,b);
    if(s===0){pl(t,ch[0]-12,be*8.5,'sine',.22,{att:.6,lp:400});ch.forEach(n=>pl(t,n,be*8.5,'triangle',.03,{att:1.2,lp:900,vib:4}))}
    if(s===2||s===5||(s===7&&b%2))pl(t,ch[(s+b)%3]+24,be*3,'sine',.05,{dl:1});
@@ -411,6 +420,8 @@ function sfx(k){
   else if(k==='no'){tone(t,220,.12,'square',.05,sfxGain);tone(t+.12,180,.18,'square',.05,sfxGain)}
   else if(k==='type')tone(t,1700+Math.random()*300,.025,'square',.012,sfxGain,.002);
   else if(k==='whoosh'){const n=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noiseBuf;bp.type='bandpass';bp.Q.value=1.2;bp.frequency.setValueAtTime(300,t);bp.frequency.exponentialRampToValueAtTime(2600,t+.6);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25,t+.25);g.gain.exponentialRampToValueAtTime(.0001,t+.8);n.connect(bp);bp.connect(g);g.connect(sfxGain);n.start(t);n.stop(t+.9)}
+  else if(k==='golpe'){tone(t,820,.07,'triangle',.25,sfxGain,.002);const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noiseBuf;f.type='bandpass';f.frequency.value=2200;g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05);n.connect(f);f.connect(g);g.connect(sfxGain);n.start(t,0,.06)}
+  else if(k==='hoyo'){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(180,t+.25);g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g);g.connect(sfxGain);o.start(t);o.stop(t+.4);tone(t+.12,1200,.15,'triangle',.08,sfxGain)}
   else if(k==='fanfare')[[523,0],[659,.12],[784,.24],[1047,.4]].forEach(([f,d])=>{tone(t+d,f,.6,'triangle',.15,sfxGain);tone(t+d,f/2,.6,'sine',.1,sfxGain)});
 }
 
@@ -767,7 +778,7 @@ const S={
  ak1:{bg:'niebla',music:'misterio',cast:1,who:'nar',t:'Al salir de la pulpería, las farolas de la plaza parpadean y se apagan. Sube una niebla espesa. Entre la bruma se distingue una silueta con gabardina, sombrero… y gafas.',next:'ak2'},
  ak2:{music:'misterio',cast:1,who:'lord',t:'Beatriz. Pichu. Las cifras han hablado: diez mil ejemplares. Hay algo que llevo mucho tiempo guardando para este momento.',next:'ak3'},
  ak3:{music:'misterio',cast:1,who:'lord',t:'Pero un Peñas no entrega nada sin una prueba. Lo que os pertenece os espera mañana… en el último hoyo del campo de golf de Aigüesverds.',next:'ak4'},
- ak4:{bg:'golfcampo',music:'viaje',cast:1,who:'nar',t:'A la mañana siguiente, en el tee del hoyo 16 de Aigüesverds, Lord Peñas os entrega un palo de golf y una bola. «Tres hoyos. Lo vuestro está en el último. Sin trampas». Y se sube a un carrito de golf con una sonrisa sospechosa.',next:'ak5'},
+ ak4:{bg:'golfcampo',music:'campo',cast:1,who:'nar',t:'A la mañana siguiente, en el tee del hoyo 16 de Aigüesverds, Lord Peñas os entrega un palo de golf y una bola. «Tres hoyos. Lo vuestro está en el último. Sin trampas». Y se sube a un carrito de golf con una sonrisa sospechosa.',next:'ak5'},
  ak5:{type:'mini',game:'golf',next:'ak6'},
  ak6:{music:'final',cast:1,keys:1,who:'nar',t:'La bola cae en el hoyo con un «clonc» metálico. Pichu mete la mano para sacarla… y junto a la bola hay algo más: unas llaves con una etiqueta que dice «Aigüesverds».',next:'ak6b'},
  ak6b:{music:'final',cast:1,keys:1,who:'lord',t:'No hagáis preguntas. Mirad al final de la calle. Y espero que hayáis traído bañador.',next:'ak7'},
@@ -929,7 +940,7 @@ const HOLES=[
  {n:16,par:2,tee:{x:320,y:640},hole:{x:1570,y:640},trees:[{x:820,y:360,r:55},{x:1240,y:930,r:50},{x:560,y:930,r:45}],bunk:{x:1180,y:520,rx:130,ry:70},pond:null,cats:null,cart:null,fair:'M260 640L1600 640',msg:'Hoyo de calentamiento. Recto y sin sorpresas… casi.'},
  {n:17,par:3,tee:{x:330,y:360},hole:{x:1580,y:860},trees:[{x:1640,y:380,r:55},{x:560,y:560,r:45},{x:1300,y:1000,r:40}],bunk:{x:1380,y:560,rx:120,ry:70},pond:{x:760,y:820,rx:200,ry:110},cats:null,cart:{x:1050,y0:300,y1:960,v:250},fair:'M300 360Q900 380 1150 600T1600 870',msg:'¡Cuidado! Lord Peñas patrulla el hoyo 17 en su carrito de golf.'},
  {n:18,par:3,tee:{x:320,y:830},hole:{x:1560,y:430},trees:[{x:700,y:330,r:55},{x:1180,y:980,r:50},{x:1660,y:930,r:55},{x:1320,y:300,r:45}],bunk:{x:1180,y:560,rx:150,ry:85},pond:{x:1020,y:860,rx:170,ry:95},cats:{x:860,y:610,r:70},cart:null,fair:'M260 900Q600 560 1000 520T1600 420',msg:'El último. Dicen que en este hoyo hay algo más que una bola.'}];
-function golfGame(){setTheme('viaje');let hi=0,total=0,ace=false;const W={x0:150,y0:230,x1:1770,y1:1040};let me=null;
+function golfGame(){setTheme('campo');let hi=0,total=0,ace=false;const W={x0:150,y0:230,x1:1770,y1:1040};let me=null;
   const inE=(p,e)=>e&&((p.x-e.x)/e.rx)**2+((p.y-e.y)/e.ry)**2<1;
   const CART_W=230,CART_H=150;
   const cartSvg=()=>`<g id="gcart"><rect x="-115" y="-50" width="230" height="95" rx="18" fill="#f4f1ea" stroke="#9a9a9a" stroke-width="4"/><rect x="-115" y="10" width="230" height="14" fill="#2f7d6a"/><rect x="-100" y="-75" width="200" height="16" rx="8" fill="#2f7d6a"/><rect x="-92" y="-62" width="8" height="20" fill="#888"/><rect x="84" y="-62" width="8" height="20" fill="#888"/><circle cx="-70" cy="48" r="24" fill="#222"/><circle cx="70" cy="48" r="24" fill="#222"/><circle cx="-70" cy="48" r="9" fill="#aaa"/><circle cx="70" cy="48" r="9" fill="#aaa"/><svg x="-62" y="-118" width="124" height="148" viewBox="0 0 200 240">${person(PEOPLE.lord.d).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</svg><text y="22" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="15" fill="#fff">LORD PEÑAS</text></g>`;
@@ -957,7 +968,7 @@ function golfGame(){setTheme('viaje');let hi=0,total=0,ace=false;const W={x0:150
    setTimeout(()=>{if(MG!==me)return;$('mbig').textContent='';$('mbig').style.fontSize='';phase='aim'},1700);
    me=MG={key(k,c){if(done)return;const ok=k==='Enter'||k===' '||c===23||c===66;
      if(phase==='aim'){if(k==='ArrowLeft'||k==='ArrowUp'){ang-=.06;sfx('move')}else if(k==='ArrowRight'||k==='ArrowDown'){ang+=.06;sfx('move')}else if(ok){phase='power';pw=0;pdir=1;say('¡OK para golpear!');sfx('ok')}}
-     else if(phase==='power'&&ok){const sp=200+pw*16;v={x:Math.cos(ang)*sp,y:Math.sin(ang)*sp};last={...b};strokes++;phase='roll';say('');sfx('up')}
+     else if(phase==='power'&&ok){const sp=200+pw*16;v={x:Math.cos(ang)*sp,y:Math.sin(ang)*sp};last={...b};strokes++;phase='roll';say('');sfx('golpe')}
      draw()}};
    const myMG=me;
    requestAnimationFrame(function loop(t){if(MG!==myMG)return;const dt=Math.min(.033,(t-lt)/1000);lt=t;
@@ -975,7 +986,7 @@ function golfGame(){setTheme('viaje');let hi=0,total=0,ace=false;const W={x0:150
        if(sp<14){v={x:0,y:0};phase='aim';ang=Math.atan2(HOLE.y-b.y,HOLE.x-b.x)+(Math.random()-.5)*.6;if(!msg.textContent||/OK|Apuntad|calentamiento|último|patrulla/.test(msg.textContent))say(inE(b,H.bunk)?'En el búnker… apuntad y OK':'Apuntad y pulsad OK');
          if(strokes>=8){b={x:HOLE.x-90,y:HOLE.y+20};ang=Math.atan2(HOLE.y-b.y,HOLE.x-b.x);say('Lord Peñas acerca la bola al hoyo, con mucha dignidad.')}break}}}
     if(phase==='in'&&!done){done=true;draw();if(strokes===1)ace=true;total+=strokes;const s=strokes,dif=s-H.par;
-      say(s===1?'¡¡HOYO EN UNO!!':dif<0?`¡Birdie! ${s} golpes`:dif===0?`Par. ${s} golpes`:`${s} golpes (+${dif})`);sfx(s<=H.par?'fanfare':'ok');
+      sfx('hoyo');say(s===1?'¡¡HOYO EN UNO!!':dif<0?`¡Birdie! ${s} golpes`:dif===0?`Par. ${s} golpes`:`${s} golpes (+${dif})`);sfx(s<=H.par?'fanfare':'ok');
       setTimeout(()=>{if(MG!==myMG)return;hi++;if(hi<HOLES.length){load();return}
         const par=HOLES.reduce((a,x)=>a+x.par,0),d2=total-par;st.flags.golfAce=ace?1:st.flags.golfAce;
         miniEnd(total,`${total} golpes (par ${par})`,ace?'¡Con hoyo en uno incluido! Lord Peñas se quita el sombrero. Literalmente.':d2<=0?'Par o mejor. Lord Peñas asiente con aprobación.':d2<=3?'Un poco por encima del par. «Para ser escritores, aceptable».':'«Lo importante es que la bola ha entrado», dice Lord Peñas, mirando al cielo.',{pareja:5,fama:d2<=0?6:2},'golfStrokes')},1800);return}

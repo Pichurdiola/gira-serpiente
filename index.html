@@ -494,6 +494,7 @@ aiguesverds:()=>{seed=8;let tiles='';for(let x=0;x<1920;x+=60)tiles+=`<rect x="$
   <rect y="580" width="1920" height="500" fill="#7cbf55"/>${[[120,600],[480,610],[1440,605],[1780,600]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="110" ry="40" fill="#4f8f36"/><circle cx="${x-40}" cy="${y-20}" r="8" fill="#f28c6f"/><circle cx="${x+30}" cy="${y-28}" r="7" fill="#fff3c4"/>`).join('')}
   <rect x="560" y="618" width="800" height="140" rx="14" fill="#e8dcc4"/><rect x="590" y="630" width="740" height="114" rx="10" fill="#3fc1d9"/><rect x="590" y="630" width="740" height="18" fill="#7fd9ea"/>${sh}
   ${[1400,1500].map(x=>`<g transform="translate(${x} 680)"><path d="M0 40L80 40L110 10" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/><rect x="0" y="40" width="80" height="8" fill="#c8463a"/></g>`).join('')}<g transform="translate(1460 560)"><rect x="-3" y="0" width="6" height="150" fill="#ccc"/><path d="M-80 10Q0 -50 80 10Z" fill="#f28c6f"/></g></svg>`},
+golfcampo:()=>`<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb3e0"/><stop offset="1" stop-color="#d6eef7"/></linearGradient></defs><rect width="1920" height="620" fill="url(#gc)"/><circle cx="300" cy="140" r="70" fill="#fff3c4"/><path d="M0 500Q400 420 800 480T1920 450V700H0Z" fill="#8fb86a"/><path d="M0 560Q600 500 1200 540T1920 520V1080H0Z" fill="#79b552"/><path d="M200 1080Q700 640 1300 600Q1700 590 1920 640V1080Z" fill="#93cd66"/><ellipse cx="1350" cy="640" rx="260" ry="60" fill="#a8dc7a"/><ellipse cx="1350" cy="645" rx="14" ry="5" fill="#1d3a1d"/><rect x="1348" y="470" width="5" height="175" fill="#eee"/><path d="M1353 470L1430 490L1353 510Z" fill="#c8463a"/><text x="1392" y="497" font-family="Nunito" font-weight="800" font-size="18" fill="#fff" text-anchor="middle">18</text><ellipse cx="980" cy="760" rx="180" ry="40" fill="#e9d7a4"/>${palm(120,640,1.1)}${palm(1800,620,1.2)}${palm(1600,560,.7)}<path d="M500 830h60l-30 20z" fill="#fff"/></svg>`,
 carretera:()=>{let dash='';for(let i=0;i<9;i++){const t=i/9,y=560+t*t*520,w=6+t*30,hh=10+t*70;dash+=`<rect x="${960-w/2}" y="${y}" width="${w}" height="${hh}" fill="#fdf6e3"/>`}
   return `<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa6c8"/><stop offset="1" stop-color="#f6c98e"/></linearGradient></defs><rect width="1920" height="600" fill="url(#cs)"/><circle cx="1500" cy="300" r="80" fill="#fff3c4"/><path d="M0 560Q300 420 640 520T1300 500T1920 540V620H0Z" fill="#7a9a5a"/><path d="M0 600Q480 520 960 560T1920 580V1080H0Z" fill="#a7b86a"/><path d="M900 560L1020 560L1500 1080L420 1080Z" fill="#4a4a52"/>${dash}<g transform="translate(1380 380)"><rect x="-6" y="0" width="12" height="200" fill="#666"/><rect x="-150" y="-110" width="300" height="120" rx="10" fill="#2f6dab" stroke="#fff" stroke-width="5"/><text y="-60" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="30" fill="#fff">ÁREA DE SERVICIO</text><text y="-20" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="26" fill="#fff">☕  ⛽  🍴  2 km</text></g><g transform="translate(860 840)"><rect x="0" y="40" width="200" height="70" rx="20" fill="#c8463a"/><path d="M30 40Q50 0 100 0Q150 0 170 40Z" fill="#c8463a"/><path d="M52 38Q66 12 100 12Q134 12 148 38Z" fill="#bfe3e6"/><circle cx="45" cy="112" r="24" fill="#222"/><circle cx="155" cy="112" r="24" fill="#222"/></g></svg>`},
 santiago:()=>{seed=4;let rain='';for(let i=0;i<120;i++){const x=rnd()*1920,y=rnd()*1080;rain+=`<path class="rain" style="animation-delay:${(-rnd()).toFixed(2)}s" d="M${x.toFixed(0)} ${y.toFixed(0)}l-10 36" stroke="#bfe3e6" stroke-width="2.5" opacity=".45"/>`}
@@ -760,11 +761,12 @@ const S={
  final:{type:'final'},
  ak1:{bg:'niebla',music:'misterio',cast:1,who:'nar',t:'Al salir de la pulpería, las farolas de la plaza parpadean y se apagan. Sube una niebla espesa. Entre la bruma se distingue una silueta con gabardina, sombrero… y gafas.',next:'ak2'},
  ak2:{music:'misterio',cast:1,who:'lord',t:'Beatriz. Pichu. Las cifras han hablado: diez mil ejemplares. Hay algo que llevo mucho tiempo guardando para este momento.',next:'ak3'},
- ak3:{music:'misterio',cast:1,who:'lord',t:'Pero un Peñas no entrega nada sin una prueba. Dentro de esta caja fuerte hay algo que os pertenece. La combinación… la habéis vivido durante toda la gira.',next:'ak4'},
- ak4:{music:'misterio',cast:1,who:'nar',t:'Lord Peñas deja en el suelo una caja fuerte antigua, con cuatro ruedas numeradas. Al moverla, dentro tintinea algo metálico.',next:'ak5'},
- ak5:{type:'mini',game:'lock',next:'ak6'},
- ak6:{music:'misterio',cast:1,keys:1,who:'lord',t:'Clic. Unas llaves. Las llaves de una casa en Aigüesverds. No hagáis preguntas. Mañana a primera hora, id. Y llevad bañador.',next:'ak7'},
- ak7:{bg:'aiguesverds',music:'final',cast:1,who:'nar',t:'A la mañana siguiente: Aigüesverds. Una urbanización entre campos de golf y, al final de la calle, una casa de dos plantas con jardín, palmeras y una piscina que brilla al sol.',set:'llaves',next:'ak8'},
+ ak3:{music:'misterio',cast:1,who:'lord',t:'Pero un Peñas no entrega nada sin una prueba. Lo que os pertenece os espera mañana… en el hoyo 18 del campo de golf de Aigüesverds.',next:'ak4'},
+ ak4:{bg:'golfcampo',music:'viaje',cast:1,who:'nar',t:'A la mañana siguiente, en el tee del hoyo 18 de Aigüesverds, Lord Peñas os entrega un palo de golf y una bola. «Par 3. Sin trampas. Y cuidado con los gatos».',next:'ak5'},
+ ak5:{type:'mini',game:'golf',next:'ak6'},
+ ak6:{music:'final',cast:1,keys:1,who:'nar',t:'La bola cae en el hoyo con un «clonc» metálico. Pichu mete la mano para sacarla… y junto a la bola hay algo más: unas llaves con una etiqueta que dice «Aigüesverds».',next:'ak6b'},
+ ak6b:{music:'final',cast:1,keys:1,who:'lord',t:'No hagáis preguntas. Mirad al final de la calle. Y espero que hayáis traído bañador.',next:'ak7'},
+ ak7:{bg:'aiguesverds',music:'final',cast:1,who:'nar',t:'Al final de la calle, entre el campo de golf y las palmeras, hay una casa de dos plantas con jardín y una piscina que brilla al sol. La llave encaja a la primera.',set:'llaves',next:'ak8'},
  ak8:{music:'final',cast:1,who:'bea',t:'¿Esto es… para nosotros? Pichu, tiene jardín. Tiene PISCINA. Y en el piso de arriba hay sitio para una biblioteca entera.',next:'ak9'},
  ak9:{music:'final',cast:1,who:'pichu',t:'Bea, pinchosa… creo que he visto una barbacoa. Y un campo de golf. No sé jugar al golf, pero ya me compraré la gorra.',next:'ak10'},
  ak10:{music:'final',cast:1,cats:1,who:'nar',t:'Meiga y Merlín no esperan a nadie: en treinta segundos ya han reclamado la mejor tumbona del jardín.',next:'ak11'},
@@ -874,7 +876,7 @@ function rollDice(){diceReady=false;busy=true;const n=node;let k=0;$('die').clas
     const out=n.dice.find(([a,b])=>r>=a&&r<=b);setTimeout(()=>{$('dice').classList.add('hide');go(out[2])},1300)}},90)}
 function showEsc(){$('escala').textContent=Math.round(uScale*100)+' %';const d=dims();$('adiag').textContent=`Pantalla detectada: ${Math.round(d.W)} × ${Math.round(d.H)} · ventana ${innerWidth} × ${innerHeight} · píxeles ${devicePixelRatio}`}
 let testing=false,fpsOn=false;
-const PRUEBAS=[['Lluvia de Santiago','santiago','sg1'],['Viaje del pastel de Isa','santiago','ps3'],['Feria de Dos Hermanas','feria','dh1'],['Duelo contra Javi Marcos','madrid','d1'],['Gatos y tirada de dado','libreria','sat1'],['Examen de Lord Peñas','galatea','q1'],['Imprevisto en la carretera','carretera','r3'],['Minijuego: buñuelos','feria','dhm0'],['Minijuego: memoria','santiago','sgm0'],['Final: llaves de Aigüesverds','niebla','ak1'],['Juego del coche','carretera','cq0'],['Mapa de España',null,'map'],['Pantalla final',null,'final']];
+const PRUEBAS=[['Lluvia de Santiago','santiago','sg1'],['Viaje del pastel de Isa','santiago','ps3'],['Feria de Dos Hermanas','feria','dh1'],['Duelo contra Javi Marcos','madrid','d1'],['Gatos y tirada de dado','libreria','sat1'],['Examen de Lord Peñas','galatea','q1'],['Imprevisto en la carretera','carretera','r3'],['Minijuego: buñuelos','feria','dhm0'],['Minijuego: memoria','santiago','sgm0'],['Final: llaves de Aigüesverds','niebla','ak1'],['Minigolf (hoyo 18)','golfcampo','ak5'],['Juego del coche','carretera','cq0'],['Mapa de España',null,'map'],['Pantalla final',null,'final']];
 function fpsLoop(){let n=0,t0=performance.now();const f=t=>{if(!fpsOn)return;n++;if(t-t0>=1000){const v=Math.round(n*1000/(t-t0));$('fps').textContent=`Modo prueba · ${v} imágenes/s ${v>=40?'✔':v>=25?'(aceptable)':'(va a tirones)'}`;n=0;t0=t}requestAnimationFrame(f)};requestAnimationFrame(f)}
 function showPrueba(){setTheme('viaje');testing=true;mode='pmenu';screen('pmenu');$('hud').classList.add('hide');$('cast').classList.add('hide');setBg('portada');$('fps').classList.remove('hide');if(!fpsOn){fpsOn=true;fpsLoop()}
   $('pgrid').innerHTML=PRUEBAS.map((p,i)=>`<div class="opt btn" tabindex="0" data-i="${i}">${p[0]}</div>`).join('')+'<div class="opt btn" tabindex="0" data-i="x">Salir del modo prueba</div>';
@@ -892,7 +894,7 @@ let MG=null;
 function miniEnd(score,title,txt,fx,key){st.mini=score;if(key)st.flags[key]=score;mode='mini';$('mbig').textContent='';$('marena').innerHTML=`<div id="mres" style="pointer-events:auto"><h3>${title}</h3><p>${txt}</p><div class="opt btn" tabindex="0">Continuar ▶</div></div>`;sfx('fanfare');
   $('mres').querySelector('.opt').onclick=()=>{if(busy)return;busy=true;sfx('ok');MG=null;applyFx(fx);setTimeout(()=>go(node.next),500)};setSel(0,true)}
 function startMini(n){MG=null;mode='minigame';screen('mini');$('cast').classList.add('hide');$('hud').classList.add('hide');$('marena').innerHTML='';$('mscore').textContent='';$('mbig').textContent='';
-  if(n.game==='catch')catchGame();else if(n.game==='lock')lockGame();else memoryGame()}
+  if(n.game==='catch')catchGame();else if(n.game==='lock')lockGame();else if(n.game==='golf')golfGame();else memoryGame()}
 function catchGame(){setTheme('feria');$('mhead').innerHTML='<h2 class="deco">¡Atrapa los buñuelos!</h2><p>⬅ ➡ para mover la caja · los de chocolate valen doble · ¡ojo con las chanclas!</p>';
   const A=$('marena');A.innerHTML=`<div id="cone">${ICONS.cone}</div>`;const cone=$('cone');let x=960,items=[],score=0,t=0,spawn=0,hold=0,dir=0,run=false,last=0;const DUR=30;
   const draw=()=>{cone.style.left=x+'px';$('mscore').textContent=`🍩 ${score} · ${Math.max(0,Math.ceil(DUR-t))} s`.replace('🍩','Buñuelos:')};draw();
@@ -918,6 +920,44 @@ function lockGame(){setTheme('examen');$('mhead').innerHTML='<h2 class="deco">La
       sfx('no');$('safe').animate([{transform:'translateX(-14px)'},{transform:'translateX(14px)'},{transform:'none'}],{duration:300});
       if(tries>=3){const i=v.findIndex((x,j)=>x!==SOL[j]);v[i]=SOL[i];$('lmsg').textContent=`Lord Peñas suspira y gira la rueda ${i+1} por vosotros…`}else $('lmsg').textContent=tries===1?'Nada. «Pensad en lo que habéis vivido», dice Lord Peñas.':'Tampoco. «Paciencia, Beatriz. Como con las comas».'}
     else return;sfx('move');paint()}};}
+function golfGame(){setTheme('viaje');$('mhead').innerHTML='<h2 class="deco">Hoyo 18 · Aigüesverds</h2><p>⬅ ➡ apuntar · OK para la potencia · OK otra vez para golpear · Par 3</p>';
+  const W={x0:150,y0:230,x1:1770,y1:1040};const HOLE={x:1560,y:430};const TEE={x:320,y:830};
+  const TREES=[{x:700,y:330,r:55},{x:1180,y:980,r:50},{x:1660,y:930,r:55},{x:1320,y:300,r:45}],CATS={x:860,y:610,r:70};
+  const BUNK={x:1180,y:560,rx:150,ry:85},POND={x:1020,y:860,rx:170,ry:95};
+  const inE=(p,e)=>((p.x-e.x)/e.rx)**2+((p.y-e.y)/e.ry)**2<1;
+  $('marena').innerHTML=`<svg id="gsvg" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:100%;height:100%"><rect width="1920" height="1080" fill="#3f7d34"/><rect x="${W.x0}" y="${W.y0}" width="${W.x1-W.x0}" height="${W.y1-W.y0}" rx="90" fill="#6fb34c" stroke="#8a6a3c" stroke-width="16"/>
+   <path d="M260 900Q600 560 1000 520T1600 420" stroke="#82c45c" stroke-width="210" fill="none" stroke-linecap="round"/>
+   <circle cx="${HOLE.x}" cy="${HOLE.y}" r="150" fill="#9ad874"/><ellipse cx="${BUNK.x}" cy="${BUNK.y}" rx="${BUNK.rx}" ry="${BUNK.ry}" fill="#ecd9a2"/><ellipse cx="${POND.x}" cy="${POND.y}" rx="${POND.rx}" ry="${POND.ry}" fill="#3aa5c9"/><ellipse cx="${POND.x-40}" cy="${POND.y-20}" rx="60" ry="14" fill="#7fd0e6" opacity=".6"/>
+   ${TREES.map(t=>`<circle cx="${t.x}" cy="${t.y}" r="${t.r}" fill="#2f6b2a"/><circle cx="${t.x-t.r*.3}" cy="${t.y-t.r*.3}" r="${t.r*.5}" fill="#3f8a36"/>`).join('')}
+   <g transform="translate(${CATS.x-100} ${CATS.y-80}) scale(.5)">${cats().replace('<svg viewBox="-200 0 400 240">','<svg x="0" y="0" width="400" height="240" viewBox="-200 0 400 240">')}</g>
+   <circle cx="${TEE.x}" cy="${TEE.y}" r="26" fill="#5aa040" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/>
+   <circle cx="${HOLE.x}" cy="${HOLE.y}" r="22" fill="#14240f"/><rect x="${HOLE.x-3}" y="${HOLE.y-150}" width="6" height="150" fill="#eee"/><path d="M${HOLE.x+3} ${HOLE.y-150}L${HOLE.x+90} ${HOLE.y-126}L${HOLE.x+3} ${HOLE.y-102}Z" fill="#c8463a"/><text x="${HOLE.x+40}" y="${HOLE.y-118}" font-family="Nunito" font-weight="800" font-size="24" fill="#fff" text-anchor="middle">18</text>
+   <line id="gaim" x1="0" y1="0" x2="0" y2="0" stroke="#fff" stroke-width="8" stroke-dasharray="4 16" stroke-linecap="round"/><circle id="gball" r="14" fill="#fff" stroke="#999" stroke-width="2"/></svg>
+   <div id="gpow" style="position:absolute;right:70px;top:300px;width:60px;height:520px;background:rgba(0,0,0,.45);border:5px solid #fdf6e3;border-radius:30px;overflow:hidden"><div id="gpf" style="position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#c8463a,#e9c46a,#2f9e6a)"></div></div>
+   <div id="gmsg" style="position:absolute;left:0;right:0;bottom:30px;text-align:center;font:800 40px Nunito;color:#fdf6e3;text-shadow:0 3px 8px rgba(0,0,0,.6)"></div>`;
+  let b={x:TEE.x,y:TEE.y},v={x:0,y:0},last={...b},ang=-0.42,phase='aim',pw=0,pdir=1,strokes=0,done=false,lt=performance.now();
+  const ball=$('gball'),aim=$('gaim'),pf=$('gpf'),msg=$('gmsg');
+  const draw=()=>{ball.setAttribute('cx',b.x);ball.setAttribute('cy',b.y);if(phase!=='roll'){aim.setAttribute('x1',b.x);aim.setAttribute('y1',b.y);aim.setAttribute('x2',b.x+Math.cos(ang)*230);aim.setAttribute('y2',b.y+Math.sin(ang)*230);aim.style.opacity=1}else aim.style.opacity=0;pf.style.height=pw+'%';$('mscore').textContent=`Golpes: ${strokes} · Par 3`};
+  const say=t=>{msg.textContent=t};say('Apuntad con ⬅ ➡ y pulsad OK');draw();
+  const me=MG={key(k,c){if(done)return;const ok=k==='Enter'||k===' '||c===23||c===66;
+    if(phase==='aim'){if(k==='ArrowLeft'||k==='ArrowUp'){ang-=.06;sfx('move')}else if(k==='ArrowRight'||k==='ArrowDown'){ang+=.06;sfx('move')}else if(ok){phase='power';pw=0;pdir=1;say('¡OK para golpear!');sfx('ok')}}
+    else if(phase==='power'&&ok){const sp=200+pw*16;v={x:Math.cos(ang)*sp,y:Math.sin(ang)*sp};last={...b};strokes++;phase='roll';say('');sfx('up')}
+    draw()}};
+  requestAnimationFrame(function loop(t){if(MG!==me)return;const dt=Math.min(.033,(t-lt)/1000);lt=t;
+    if(phase==='power'){pw+=pdir*dt*110;if(pw>=100){pw=100;pdir=-1}if(pw<=0){pw=0;pdir=1}}
+    if(phase==='roll'){const steps=3;for(let i=0;i<steps;i++){const d=dt/steps;b.x+=v.x*d;b.y+=v.y*d;
+        if(b.x<W.x0+30){b.x=W.x0+30;v.x=-v.x*.7}if(b.x>W.x1-30){b.x=W.x1-30;v.x=-v.x*.7}if(b.y<W.y0+30){b.y=W.y0+30;v.y=-v.y*.7}if(b.y>W.y1-30){b.y=W.y1-30;v.y=-v.y*.7}
+        for(const o of [...TREES,CATS]){const dx=b.x-o.x,dy=b.y-o.y,dd=Math.hypot(dx,dy);if(dd<o.r+14){const nx=dx/dd,ny=dy/dd,dot=v.x*nx+v.y*ny;if(dot<0){v.x-=2*dot*nx;v.y-=2*dot*ny;v.x*=.75;v.y*=.75;if(o===CATS){say('¡Miau! Meiga y Merlín devuelven la bola de un zarpazo');sfx('no')}}b.x=o.x+nx*(o.r+15);b.y=o.y+ny*(o.r+15)}}
+        const fr=inE(b,BUNK)?3.2:.95;v.x*=Math.exp(-fr*d);v.y*=Math.exp(-fr*d);
+        const sp=Math.hypot(v.x,v.y),hd=Math.hypot(b.x-HOLE.x,b.y-HOLE.y);
+        if(hd<24){if(sp<560){b={...HOLE};v={x:0,y:0};phase='in';break}else{v.x+=(Math.random()-.5)*80;v.y+=(Math.random()-.5)*80}}
+        else if(hd<70&&sp<220){v.x+=(HOLE.x-b.x)*d*2.2;v.y+=(HOLE.y-b.y)*d*2.2}
+        if(inE(b,POND)){strokes++;b={...last};v={x:0,y:0};say('¡Al agua! Un golpe de penalización. Lord Peñas suspira.');sfx('down');phase='aim';break}
+        if(sp<14){v={x:0,y:0};phase='aim';ang=Math.atan2(HOLE.y-b.y,HOLE.x-b.x)+(Math.random()-.5)*.6;if(!msg.textContent||/OK/.test(msg.textContent))say(inE(b,BUNK)?'En el búnker… apuntad y OK':'Apuntad y pulsad OK');
+          if(strokes>=8){b={x:HOLE.x-90,y:HOLE.y+20};ang=Math.atan2(HOLE.y-b.y,HOLE.x-b.x);say('Lord Peñas acerca la bola al hoyo, con mucha dignidad.')}break}}}
+    if(phase==='in'&&!done){done=true;draw();say('¡Dentro!');sfx('fanfare');const s=strokes;setTimeout(()=>{if(MG!==me)return;
+      miniEnd(s,s===1?'¡Hoyo en uno!':`Hoyo en ${s} golpes`,s===1?'Lord Peñas se quita el sombrero. Literalmente.':s<=3?'Par o mejor. Lord Peñas asiente con aprobación.':s<=5?'Un poco por encima del par. «Para ser escritores, aceptable».':'«Lo importante es que la bola ha entrado», dice Lord Peñas, mirando al cielo.',{pareja:5,fama:s<=3?5:2},'golfStrokes')},1500);return}
+    draw();requestAnimationFrame(loop)})}
 function memoryGame(){setTheme('examen');$('mhead').innerHTML='<h2 class="deco">Memoria de la Victoria Regina</h2><p>Flechas para moverte · OK para dar la vuelta a una carta · encuentra las 6 parejas</p>';
   const FACES={erin:()=>person(PEOPLE.erin.d),javi:()=>person(PEOPLE.javi.d),gatos:()=>cats(),bunuelo:()=>ICONS.bunuelo,pulpo:()=>ICONS.pulpo,libro:()=>`<img src="${COVER}" style="height:92%;border-radius:6px">`};
   const deck=Object.keys(FACES).flatMap(k=>[k,k]).sort(()=>Math.random()-.5);let cur=0,open=[],tries=0,found=0,lock=false;
@@ -1015,7 +1055,7 @@ const SELLOS=[
  ['paella','Paella antes que nada',s=>s.flags.paella],['giannina','Rescate de Giannina',s=>s.flags.giannina],['vermut','Vermut en el Rita Cocó',s=>s.flags.vermut],
  ['pleno','Pleno de Lord Peñas',s=>qScore(s)>=3],['bunuelero','Buñuelero de honor',s=>(s.flags.catchScore||0)>=20],['utrera','Bienvenidos a Utrera',s=>s.flags.utrera],
  ['pareja','Pareja de espías',s=>(s.flags.cq||0)>=5],['javi','Javi Marcos derrotado',s=>s.boss<=0],['memoria','Memoria de espía',s=>s.flags.memTries&&s.flags.memTries<=9],
- ['erin','Abrazo a Erin Norton',s=>s.flags.erinAbrazo],['gatos','Gatos bajo control',s=>!s.flags.trastada],['best','Best-seller',s=>s.ventas>=10000],['llaves','Las llaves de Aigüesverds',s=>s.flags.llaves]];
+ ['erin','Abrazo a Erin Norton',s=>s.flags.erinAbrazo],['gatos','Gatos bajo control',s=>!s.flags.trastada],['best','Best-seller',s=>s.ventas>=10000],['llaves','Las llaves de Aigüesverds',s=>s.flags.llaves],['golf','Hoyo en uno',s=>s.flags.golfStrokes===1]];
 function showSellos(){mode='end';screen('end');$('end').style.background='';sfx('ok');let got=[];try{got=JSON.parse(localStorage.getItem('giraSellos'))||[]}catch(e){}
   const now=SELLOS.filter(x=>x[2](st)).map(x=>x[0]);if(!testing){now.forEach(k=>{if(!got.includes(k))got.push(k)});try{localStorage.setItem('giraSellos',JSON.stringify(got))}catch(e){}}
   $('end').innerHTML=`<h2 class="deco" style="font-size:88px">Pasaporte de la gira</h2><div class="lead" style="margin:6px 0 26px">Sellos conseguidos en esta partida: <b style="color:var(--gold)">${now.length} de ${SELLOS.length}</b>${got.length>now.length?` · en total: ${got.length}`:''}</div>
